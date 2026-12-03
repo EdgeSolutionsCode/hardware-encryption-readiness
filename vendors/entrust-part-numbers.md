@@ -8,32 +8,32 @@ Generated from [data/catalog/entrust.csv](../data/catalog/entrust.csv), [data/re
 
 A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
 
-| Model | Model name | Part numbers | PQC release | Newest release |
-|---|---|---|---|---|
-| nShield Connect XC Base | nShield Connect XC Base | NH2075-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC Base Serial Console | nShield Connect XC Base Serial Console | NH2089-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC Base eIDAS CC | nShield Connect XC Base eIDAS CC | NH2089-B-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC High | nShield Connect XC High | NH2075-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC High Serial Console | nShield Connect XC High Serial Console | NH2089-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC High eIDAS CC | nShield Connect XC High eIDAS CC | NH2089-H-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC Medium | nShield Connect XC Medium | NH2075-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC Medium Serial Console | nShield Connect XC Medium Serial Console | NH2089-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Connect XC Medium eIDAS CC | nShield Connect XC Medium eIDAS CC | NH2089-M-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield Solo XC Base | nShield Solo XC Base | NC3025E-B and NC4035E-B | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield Solo XC Base CC | nShield Solo XC Base CC | NC3025E-B-CC and NC4035E-B-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield Solo XC High | nShield Solo XC High | NC3025E-H and NC4035E-H | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield Solo XC High CC | nShield Solo XC High CC | NC3025E-H-CC and NC4035E-H-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield Solo XC Medium | nShield Solo XC Medium | NC3025E-M and NC4035E-M | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield Solo XC Medium CC | nShield Solo XC Medium CC | NC3025E-M-CC and NC4035E-M-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |
-| nShield 5c Base | nShield 5c Base | NH2096-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield 5c High | nShield 5c High | NH2096-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield 5c Medium | nShield 5c Medium | NH2096-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |
-| nShield 5s Base | nShield 5s Base | NC5536E-B | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |
-| nShield 5s High | nShield 5s High | NC5536E-H | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |
-| nShield 5s Medium | nShield 5s Medium | NC5536E-M | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |
-| nShield 5c 10G Base | nShield 5c 10G Base | NH3010-B, NH3010-B-CC and NH3010-B-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |
-| nShield 5c 10G High | nShield 5c 10G High | NH3010-H, NH3010-H-CC and NH3010-H-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |
-| nShield 5c 10G Medium | nShield 5c 10G Medium | NH3010-M, NH3010-M-CC and NH3010-M-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |
+| Model | Model name | Part numbers | PQC release | Newest release | End of support |
+|---|---|---|---|---|---|
+| nShield Connect XC Base | nShield Connect XC Base | NH2075-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC Base Serial Console | nShield Connect XC Base Serial Console | NH2089-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC Base eIDAS CC | nShield Connect XC Base eIDAS CC | NH2089-B-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield Connect XC High | nShield Connect XC High | NH2075-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC High Serial Console | nShield Connect XC High Serial Console | NH2089-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC High eIDAS CC | nShield Connect XC High eIDAS CC | NH2089-H-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield Connect XC Medium | nShield Connect XC Medium | NH2075-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC Medium Serial Console | nShield Connect XC Medium Serial Console | NH2089-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 | 2027-12-31 |
+| nShield Connect XC Medium eIDAS CC | nShield Connect XC Medium eIDAS CC | NH2089-M-CC | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield Solo XC Base | nShield Solo XC Base | NC3025E-B and NC4035E-B | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 | 2027-12-31 |
+| nShield Solo XC Base CC | nShield Solo XC Base CC | NC3025E-B-CC and NC4035E-B-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |  |
+| nShield Solo XC High | nShield Solo XC High | NC3025E-H and NC4035E-H | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 | 2027-12-31 |
+| nShield Solo XC High CC | nShield Solo XC High CC | NC3025E-H-CC and NC4035E-H-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |  |
+| nShield Solo XC Medium | nShield Solo XC Medium | NC3025E-M and NC4035E-M | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 | 2027-12-31 |
+| nShield Solo XC Medium CC | nShield Solo XC Medium CC | NC3025E-M-CC and NC4035E-M-CC | nShield Firmware 13.8.3 | nShield Firmware 13.8.5 |  |
+| nShield 5c Base | nShield 5c Base | NH2096-B | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield 5c High | nShield 5c High | NH2096-H | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield 5c Medium | nShield 5c Medium | NH2096-M | nShield Connect Image 13.9.0 | nShield Connect Image 13.9.8 |  |
+| nShield 5s Base | nShield 5s Base | NC5536E-B | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |  |
+| nShield 5s High | nShield 5s High | NC5536E-H | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |  |
+| nShield 5s Medium | nShield 5s Medium | NC5536E-M | nShield Firmware 13.8.4 | nShield Firmware 13.8.6 |  |
+| nShield 5c 10G Base | nShield 5c 10G Base | NH3010-B, NH3010-B-CC and NH3010-B-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |  |
+| nShield 5c 10G High | nShield 5c 10G High | NH3010-H, NH3010-H-CC and NH3010-H-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |  |
+| nShield 5c 10G Medium | nShield 5c 10G Medium | NH3010-M, NH3010-M-CC and NH3010-M-NTS | nShield Connect Image 14.0.4 | nShield Connect Image 14.0.4 |  |
 
 ## Needs replacement (15 models)
 

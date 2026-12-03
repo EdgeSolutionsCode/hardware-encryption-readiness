@@ -8,64 +8,64 @@ Generated from [data/catalog/cisco.csv](../data/catalog/cisco.csv), [data/releas
 
 A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
 
-| Model | Model name | Part numbers | PQC release | Newest release |
-|---|---|---|---|---|
-| C9350-12Y | Catalyst 9350-12Y |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9350-24HX | Catalyst 9350-24HX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-24P | Catalyst 9350-24P |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-24S | Catalyst 9350-24S |  | IOS XE 26.1.2 | IOS XE 26.2.1 |
-| C9350-24T | Catalyst 9350-24T |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-24U | Catalyst 9350-24U |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-24Y | Catalyst 9350-24Y |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9350-48HM | Catalyst 9350-48HM |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9350-48HX | Catalyst 9350-48HX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-48HXN | Catalyst 9350-48HXN |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-48P | Catalyst 9350-48P |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-48S | Catalyst 9350-48S |  | IOS XE 26.1.2 | IOS XE 26.2.1 |
-| C9350-48T | Catalyst 9350-48T |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-48TX | Catalyst 9350-48TX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9350-48U | Catalyst 9350-48U |  | IOS XE 26.1.1 | IOS XE 26.2.1 |
-| C9500-24Y4C | Catalyst 9500-24Y4C | C9500-24Y4C-E and C9500-24Y4C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9500-32C | Catalyst 9500-32C | C9500-32C-E and C9500-32C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9500-32QC | Catalyst 9500-32QC | C9500-32QC-E and C9500-32QC-A | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9500-48Y4C | Catalyst 9500-48Y4C | C9500-48Y4C-E and C9500-48Y4C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9600-SUP-1 | Catalyst 9600 Series Supervisor 1 | C9600-SUP-1/2 | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9606R | Catalyst 9606R |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| CW9800L | CW9800L |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| CW9800M | Catalyst CW9800M |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| CW9800H1 | Catalyst CW9800H1 |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| CW9800H2 | Catalyst CW9800H2 |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9800-L-C-K9 | Catalyst 9800-L (copper uplink) |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9800-L-F-K9 | Catalyst 9800-L (fiber uplink) |  | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9800-40-K9 | Catalyst 9800-40 | C9800-40-SLR-K9 and C9800-40-2K-SLR-K9 | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C9800-80-K9 | Catalyst 9800-80 | C9800-80-SLR-K9 | IOS XE 26.2.1 | IOS XE 26.2.1 |
-| C8130-G2 | Cisco C8130-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8130-VAI-G2 | Cisco C8130-VAI-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8130-VAP-G2 | Cisco C8130-VAP-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8130H-G2 | Cisco C8130H-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
-| C8131-G2 | Cisco C8131-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8140-G2 | Cisco C8140-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8151-CVAI-G2 | Cisco C8151-CVAI-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8151-CVAP-G2 | Cisco C8151-CVAP-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8151-G2 | Cisco C8151-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8151H-C-G2 | Cisco C8151H-C-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
-| C8161-G2 | Cisco C8161-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8211-G2 | Cisco C8211-G2 Secure Router |  | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |
-| C8221-G2 | Cisco C8221-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
-| C8221L-G2 | Cisco C8221L-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
-| C8225-G2 | Cisco C8225-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
-| C8231-E-G2 | Cisco C8231-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8231-G2 | Cisco C8231-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8235-E-G2 | Cisco C8235-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8235-G2 | Cisco C8235-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8255-G2-UCSXE | Cisco C8255-G2-UCSXE Secure Router |  | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |
-| C8355-G2 | Cisco C8355-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8375-E-G2 | Cisco C8375-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8455-G2 | Cisco C8455-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8475-G2 | Cisco C8475-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8550-G2 | Cisco C8550-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8570-G2 | Cisco C8570-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
-| C8650-G2 | Cisco C8650-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| Model | Model name | Part numbers | PQC release | Newest release | End of support |
+|---|---|---|---|---|---|
+| C9350-12Y | Catalyst 9350-12Y |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9350-24HX | Catalyst 9350-24HX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-24P | Catalyst 9350-24P |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-24S | Catalyst 9350-24S |  | IOS XE 26.1.2 | IOS XE 26.2.1 |  |
+| C9350-24T | Catalyst 9350-24T |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-24U | Catalyst 9350-24U |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-24Y | Catalyst 9350-24Y |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9350-48HM | Catalyst 9350-48HM |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9350-48HX | Catalyst 9350-48HX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-48HXN | Catalyst 9350-48HXN |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-48P | Catalyst 9350-48P |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-48S | Catalyst 9350-48S |  | IOS XE 26.1.2 | IOS XE 26.2.1 |  |
+| C9350-48T | Catalyst 9350-48T |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-48TX | Catalyst 9350-48TX |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9350-48U | Catalyst 9350-48U |  | IOS XE 26.1.1 | IOS XE 26.2.1 |  |
+| C9500-24Y4C | Catalyst 9500-24Y4C | C9500-24Y4C-E and C9500-24Y4C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9500-32C | Catalyst 9500-32C | C9500-32C-E and C9500-32C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9500-32QC | Catalyst 9500-32QC | C9500-32QC-E and C9500-32QC-A | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9500-48Y4C | Catalyst 9500-48Y4C | C9500-48Y4C-E and C9500-48Y4C-A | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9600-SUP-1 | Catalyst 9600 Series Supervisor 1 | C9600-SUP-1/2 | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9606R | Catalyst 9606R |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| CW9800L | CW9800L |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| CW9800M | Catalyst CW9800M |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| CW9800H1 | Catalyst CW9800H1 |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| CW9800H2 | Catalyst CW9800H2 |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9800-L-C-K9 | Catalyst 9800-L (copper uplink) |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9800-L-F-K9 | Catalyst 9800-L (fiber uplink) |  | IOS XE 26.2.1 | IOS XE 26.2.1 |  |
+| C9800-40-K9 | Catalyst 9800-40 | C9800-40-SLR-K9 and C9800-40-2K-SLR-K9 | IOS XE 26.2.1 | IOS XE 26.2.1 | 2030-12-31 |
+| C9800-80-K9 | Catalyst 9800-80 | C9800-80-SLR-K9 | IOS XE 26.2.1 | IOS XE 26.2.1 | 2030-12-31 |
+| C8130-G2 | Cisco C8130-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8130-VAI-G2 | Cisco C8130-VAI-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8130-VAP-G2 | Cisco C8130-VAP-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8130H-G2 | Cisco C8130H-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
+| C8131-G2 | Cisco C8131-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8140-G2 | Cisco C8140-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8151-CVAI-G2 | Cisco C8151-CVAI-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8151-CVAP-G2 | Cisco C8151-CVAP-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8151-G2 | Cisco C8151-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8151H-C-G2 | Cisco C8151H-C-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
+| C8161-G2 | Cisco C8161-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8211-G2 | Cisco C8211-G2 Secure Router |  | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |  |
+| C8221-G2 | Cisco C8221-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
+| C8221L-G2 | Cisco C8221L-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
+| C8225-G2 | Cisco C8225-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
+| C8231-E-G2 | Cisco C8231-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8231-G2 | Cisco C8231-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8235-E-G2 | Cisco C8235-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8235-G2 | Cisco C8235-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8255-G2-UCSXE | Cisco C8255-G2-UCSXE Secure Router |  | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |  |
+| C8355-G2 | Cisco C8355-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8375-E-G2 | Cisco C8375-E-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8455-G2 | Cisco C8455-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8475-G2 | Cisco C8475-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8550-G2 | Cisco C8550-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8570-G2 | Cisco C8570-G2 Secure Router |  | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |  |
+| C8650-G2 | Cisco C8650-G2 Secure Router |  | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |  |
 
 ## Needs replacement (208 models)
 
@@ -290,94 +290,94 @@ No general release list here names this model, the vendor names only other model
 |---|---|---|---|---|
 | C8200-UCPE-1N8 | Catalyst 8200 Edge uCPE |  | 2026-01-26 | No supported-release list in this repository names this model. Catalog note: Cisco's datasheet names NFVIS as the platform software, with Catalyst 8000V as the router VNF; the hardware is not listed in the Catalyst 8200 and 8300 IOS XE release notes. Dates are the End-of-Sale Date and Last Date of Support in Cisco's end-of-sale and end-of-life bulletin for this model; the bulletin names no migration product. |
 | C8300-UCPE-1N20 | Catalyst 8300 Edge uCPE |  | 2026-08-01 | No supported-release list in this repository names this model. Catalog note: Cisco's datasheet names NFVIS as the platform software, with Catalyst 8000V as the router VNF; the hardware is not listed in the Catalyst 8200 and 8300 IOS XE release notes. Dates are the End-of-Sale Date and Last Date of Support in Cisco's end-of-sale and end-of-life bulletin for this model; the bulletin names no migration product. |
-| C9200CX-8P-2XGH | Catalyst 9200CX-8P-2XGH | C9200CX-8P-2XGH-E and C9200CX-8P-2XGH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-8PT-2G | Catalyst 9200CX-8PT-2G | C9200CX-8PT-2G-E and C9200CX-8PT-2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-8UXG-2X | Catalyst 9200CX-8UXG-2X | C9200CX-8UXG-2X-E and C9200CX-8UXG-2X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-8UXG-2XH | Catalyst 9200CX-8UXG-2XH | C9200CX-8UXG-2XH-E and C9200CX-8UXG-2XH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-8P-2X2G | Catalyst 9200CX-8P-2X2G | C9200CX-8P-2X2G-E and C9200CX-8P-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-12P-2XGH | Catalyst 9200CX-12P-2XGH | C9200CX-12P-2XGH-E and C9200CX-12P-2XGH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-12P-2X2G | Catalyst 9200CX-12P-2X2G | C9200CX-12P-2X2G-E and C9200CX-12P-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200CX-12T-2X2G | Catalyst 9200CX-12T-2X2G | C9200CX-12T-2X2G-E and C9200CX-12T-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-24P | Catalyst 9200-24P | C9200-24P-A and C9200-24P-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-24PB | Catalyst 9200-24PB | C9200-24PB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-24PXG | Catalyst 9200-24PXG | C9200-24PXG-E and C9200-24PXG-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-24T | Catalyst 9200-24T | C9200-24T-A and C9200-24T-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24PXG-2Y | Catalyst 9200L-24PXG-2Y | C9200L-24PXG-2Y-E and C9200L-24PXG-2Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24P-4G | Catalyst 9200L-24P-4G | C9200L-24P-4G-A and C9200L-24P-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24P-4X | Catalyst 9200L-24P-4X | C9200L-24P-4X-A and C9200L-24P-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24PXG-4X | Catalyst 9200L-24PXG-4X | C9200L-24PXG-4X-E and C9200L-24PXG-4X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24T-4G | Catalyst 9200L-24T-4G | C9200L-24T-4G-A and C9200L-24T-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-24T-4X | Catalyst 9200L-24T-4X | C9200L-24T-4X-A and C9200L-24T-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-48P | Catalyst 9200-48P | C9200-48P-A and C9200-48P-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-48PB | Catalyst 9200-48PB | C9200-48PB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-48PL | Catalyst 9200-48PL | C9200-48PL-A and C9200-48PL-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-48PXG | Catalyst 9200-48PXG | C9200-48PXG-E and C9200-48PXG-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200-48T | Catalyst 9200-48T | C9200-48T-A and C9200-48T-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48PXG-2Y | Catalyst 9200L-48PXG-2Y | C9200L-48PXG-2Y-E and C9200L-48PXG-2Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48P-4G | Catalyst 9200L-48P-4G | C9200L-48P-4G-A and C9200L-48P-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48P-4X | Catalyst 9200L-48P-4X | C9200L-48P-4X-A and C9200L-48P-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48PL-4G | Catalyst 9200L-48PL-4G | C9200L-48PL-4G-A and C9200L-48PL-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48PL-4X | Catalyst 9200L-48PL-4X | C9200L-48PL-4X-A and C9200L-48PL-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48PXG-4X | Catalyst 9200L-48PXG-4X | C9200L-48PXG-4X-E and C9200L-48PXG-4X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48T-4G | Catalyst 9200L-48T-4G | C9200L-48T-4G-A and C9200L-48T-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9200L-48T-4X | Catalyst 9200L-48T-4X | C9200L-48T-4X-A and C9200L-48T-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-12Y | Catalyst 9300X-12Y | C9300X-12Y-E, C9300X-12Y-A and C9300X-12Y-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24H | Catalyst 9300-24H | C9300-24H-E and C9300-24H-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24P | Catalyst 9300-24P | C9300-24P-E, C9300-24P-A and C9300-24P-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24S | Catalyst 9300-24S | C9300-24S-E, C9300-24S-A and C9300-24S-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24T | Catalyst 9300-24T | C9300-24T-E, C9300-24T-A and C9300-24T-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24U | Catalyst 9300-24U | C9300-24U-E, C9300-24U-A, C9300-24U-M and 2 more |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24UB | Catalyst 9300-24UB | C9300-24UB-E and C9300-24UB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24UX | Catalyst 9300-24UX | C9300-24UX-E, C9300-24UX-A and C9300-24UX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-24UXB | Catalyst 9300-24UXB | C9300-24UXB-E and C9300-24UXB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-24HX | Catalyst 9300X-24HX | C9300X-24HX-E, C9300X-24HX-A and C9300X-24HX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-24Y | Catalyst 9300X-24Y | C9300X-24Y-E, C9300X-24Y-A and C9300X-24Y-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24UXG-2Q | Catalyst 9300L-24UXG-2Q | C9300L-24UXG-2Q-E and C9300L-24UXG-2Q-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24P-4G | Catalyst 9300L-24P-4G | C9300L-24P-4G-E and C9300L-24P-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24P-4X | Catalyst 9300L-24P-4X | C9300L-24P-4X-E, C9300L-24P-4X-A and C9300L-24P-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24T-4G | Catalyst 9300L-24T-4G | C9300L-24T-4G-E and C9300L-24T-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24T-4X | Catalyst 9300L-24T-4X | C9300L-24T-4X-E, C9300L-24T-4X-A and C9300L-24T-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-24UXG-4X | Catalyst 9300L-24UXG-4X | C9300L-24UXG-4X-E, C9300L-24UXG-4X-A and C9300L-24UXG-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300LM-24U-4Y | Catalyst 9300LM-24U-4Y | C9300LM-24U-4Y-E and C9300LM-24U-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48H | Catalyst 9300-48H | C9300-48H-E and C9300-48H-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48P | Catalyst 9300-48P | C9300-48P-E, C9300-48P-A and C9300-48P-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48S | Catalyst 9300-48S | C9300-48S-E, C9300-48S-A and C9300-48S-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48T | Catalyst 9300-48T | C9300-48T-E, C9300-48T-A and C9300-48T-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48U | Catalyst 9300-48U | C9300-48U-E, C9300-48U-A, C9300-48U-M and 2 more |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48UB | Catalyst 9300-48UB | C9300-48UB-E and C9300-48UB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48UN | Catalyst 9300-48UN | C9300-48UN-E, C9300-48UN-A and C9300-48UN-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300-48UXM | Catalyst 9300-48UXM | C9300-48UXM-E, C9300-48UXM-A and C9300-48UXM-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-48HX | Catalyst 9300X-48HX | C9300X-48HX-E, C9300X-48HX-A and C9300X-48HX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-48HXN | Catalyst 9300X-48HXN | C9300X-48HXN-E, C9300X-48HXN-A and C9300X-48HXN-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300X-48TX | Catalyst 9300X-48TX | C9300X-48TX-E, C9300X-48TX-A and C9300X-48TX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48UXG-2Q | Catalyst 9300L-48UXG-2Q | C9300L-48UXG-2Q-E and C9300L-48UXG-2Q-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48P-4G | Catalyst 9300L-48P-4G | C9300L-48P-4G-E and C9300L-48P-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48P-4X | Catalyst 9300L-48P-4X | C9300L-48P-4X-E, C9300L-48P-4X-A and C9300L-48P-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48PF-4G | Catalyst 9300L-48PF-4G | C9300L-48PF-4G-E and C9300L-48PF-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48PF-4X | Catalyst 9300L-48PF-4X | C9300L-48PF-4X-E, C9300L-48PF-4X-A and C9300L-48PF-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48T-4G | Catalyst 9300L-48T-4G | C9300L-48T-4G-E and C9300L-48T-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48T-4X | Catalyst 9300L-48T-4X | C9300L-48T-4X-E, C9300L-48T-4X-A and C9300L-48T-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300L-48UXG-4X | Catalyst 9300L-48UXG-4X | C9300L-48UXG-4X-E, C9300L-48UXG-4X-A and C9300L-48UXG-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300LM-48T-4Y | Catalyst 9300LM-48T-4Y | C9300LM-48T-4Y-E and C9300LM-48T-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300LM-48U-4Y | Catalyst 9300LM-48U-4Y | C9300LM-48U-4Y-E and C9300LM-48U-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9300LM-48UX-4Y | Catalyst 9300LM-48UX-4Y | C9300LM-48UX-4Y-E and C9300LM-48UX-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
+| C9200CX-8P-2XGH | Catalyst 9200CX-8P-2XGH | C9200CX-8P-2XGH-E and C9200CX-8P-2XGH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-8PT-2G | Catalyst 9200CX-8PT-2G | C9200CX-8PT-2G-E and C9200CX-8PT-2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-8UXG-2X | Catalyst 9200CX-8UXG-2X | C9200CX-8UXG-2X-E and C9200CX-8UXG-2X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-8UXG-2XH | Catalyst 9200CX-8UXG-2XH | C9200CX-8UXG-2XH-E and C9200CX-8UXG-2XH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-8P-2X2G | Catalyst 9200CX-8P-2X2G | C9200CX-8P-2X2G-E and C9200CX-8P-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-12P-2XGH | Catalyst 9200CX-12P-2XGH | C9200CX-12P-2XGH-E and C9200CX-12P-2XGH-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-12P-2X2G | Catalyst 9200CX-12P-2X2G | C9200CX-12P-2X2G-E and C9200CX-12P-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200CX-12T-2X2G | Catalyst 9200CX-12T-2X2G | C9200CX-12T-2X2G-E and C9200CX-12T-2X2G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-24P | Catalyst 9200-24P | C9200-24P-A and C9200-24P-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-24PB | Catalyst 9200-24PB | C9200-24PB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-24PXG | Catalyst 9200-24PXG | C9200-24PXG-E and C9200-24PXG-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-24T | Catalyst 9200-24T | C9200-24T-A and C9200-24T-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24PXG-2Y | Catalyst 9200L-24PXG-2Y | C9200L-24PXG-2Y-E and C9200L-24PXG-2Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24P-4G | Catalyst 9200L-24P-4G | C9200L-24P-4G-A and C9200L-24P-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24P-4X | Catalyst 9200L-24P-4X | C9200L-24P-4X-A and C9200L-24P-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24PXG-4X | Catalyst 9200L-24PXG-4X | C9200L-24PXG-4X-E and C9200L-24PXG-4X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24T-4G | Catalyst 9200L-24T-4G | C9200L-24T-4G-A and C9200L-24T-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-24T-4X | Catalyst 9200L-24T-4X | C9200L-24T-4X-A and C9200L-24T-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-48P | Catalyst 9200-48P | C9200-48P-A and C9200-48P-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-48PB | Catalyst 9200-48PB | C9200-48PB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-48PL | Catalyst 9200-48PL | C9200-48PL-A and C9200-48PL-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-48PXG | Catalyst 9200-48PXG | C9200-48PXG-E and C9200-48PXG-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200-48T | Catalyst 9200-48T | C9200-48T-A and C9200-48T-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48PXG-2Y | Catalyst 9200L-48PXG-2Y | C9200L-48PXG-2Y-E and C9200L-48PXG-2Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48P-4G | Catalyst 9200L-48P-4G | C9200L-48P-4G-A and C9200L-48P-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48P-4X | Catalyst 9200L-48P-4X | C9200L-48P-4X-A and C9200L-48P-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48PL-4G | Catalyst 9200L-48PL-4G | C9200L-48PL-4G-A and C9200L-48PL-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48PL-4X | Catalyst 9200L-48PL-4X | C9200L-48PL-4X-A and C9200L-48PL-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48PXG-4X | Catalyst 9200L-48PXG-4X | C9200L-48PXG-4X-E and C9200L-48PXG-4X-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48T-4G | Catalyst 9200L-48T-4G | C9200L-48T-4G-A and C9200L-48T-4G-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9200L-48T-4X | Catalyst 9200L-48T-4X | C9200L-48T-4X-A and C9200L-48T-4X-E |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-12Y | Catalyst 9300X-12Y | C9300X-12Y-E, C9300X-12Y-A and C9300X-12Y-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24H | Catalyst 9300-24H | C9300-24H-E and C9300-24H-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24P | Catalyst 9300-24P | C9300-24P-E, C9300-24P-A and C9300-24P-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24S | Catalyst 9300-24S | C9300-24S-E, C9300-24S-A and C9300-24S-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24T | Catalyst 9300-24T | C9300-24T-E, C9300-24T-A and C9300-24T-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24U | Catalyst 9300-24U | C9300-24U-E, C9300-24U-A, C9300-24U-M and 2 more |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24UB | Catalyst 9300-24UB | C9300-24UB-E and C9300-24UB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24UX | Catalyst 9300-24UX | C9300-24UX-E, C9300-24UX-A and C9300-24UX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-24UXB | Catalyst 9300-24UXB | C9300-24UXB-E and C9300-24UXB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-24HX | Catalyst 9300X-24HX | C9300X-24HX-E, C9300X-24HX-A and C9300X-24HX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-24Y | Catalyst 9300X-24Y | C9300X-24Y-E, C9300X-24Y-A and C9300X-24Y-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24UXG-2Q | Catalyst 9300L-24UXG-2Q | C9300L-24UXG-2Q-E and C9300L-24UXG-2Q-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24P-4G | Catalyst 9300L-24P-4G | C9300L-24P-4G-E and C9300L-24P-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24P-4X | Catalyst 9300L-24P-4X | C9300L-24P-4X-E, C9300L-24P-4X-A and C9300L-24P-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24T-4G | Catalyst 9300L-24T-4G | C9300L-24T-4G-E and C9300L-24T-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24T-4X | Catalyst 9300L-24T-4X | C9300L-24T-4X-E, C9300L-24T-4X-A and C9300L-24T-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-24UXG-4X | Catalyst 9300L-24UXG-4X | C9300L-24UXG-4X-E, C9300L-24UXG-4X-A and C9300L-24UXG-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300LM-24U-4Y | Catalyst 9300LM-24U-4Y | C9300LM-24U-4Y-E and C9300LM-24U-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48H | Catalyst 9300-48H | C9300-48H-E and C9300-48H-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48P | Catalyst 9300-48P | C9300-48P-E, C9300-48P-A and C9300-48P-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48S | Catalyst 9300-48S | C9300-48S-E, C9300-48S-A and C9300-48S-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48T | Catalyst 9300-48T | C9300-48T-E, C9300-48T-A and C9300-48T-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48U | Catalyst 9300-48U | C9300-48U-E, C9300-48U-A, C9300-48U-M and 2 more |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48UB | Catalyst 9300-48UB | C9300-48UB-E and C9300-48UB-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48UN | Catalyst 9300-48UN | C9300-48UN-E, C9300-48UN-A and C9300-48UN-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300-48UXM | Catalyst 9300-48UXM | C9300-48UXM-E, C9300-48UXM-A and C9300-48UXM-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-48HX | Catalyst 9300X-48HX | C9300X-48HX-E, C9300X-48HX-A and C9300X-48HX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-48HXN | Catalyst 9300X-48HXN | C9300X-48HXN-E, C9300X-48HXN-A and C9300X-48HXN-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300X-48TX | Catalyst 9300X-48TX | C9300X-48TX-E, C9300X-48TX-A and C9300X-48TX-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48UXG-2Q | Catalyst 9300L-48UXG-2Q | C9300L-48UXG-2Q-E and C9300L-48UXG-2Q-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48P-4G | Catalyst 9300L-48P-4G | C9300L-48P-4G-E and C9300L-48P-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48P-4X | Catalyst 9300L-48P-4X | C9300L-48P-4X-E, C9300L-48P-4X-A and C9300L-48P-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48PF-4G | Catalyst 9300L-48PF-4G | C9300L-48PF-4G-E and C9300L-48PF-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48PF-4X | Catalyst 9300L-48PF-4X | C9300L-48PF-4X-E, C9300L-48PF-4X-A and C9300L-48PF-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48T-4G | Catalyst 9300L-48T-4G | C9300L-48T-4G-E and C9300L-48T-4G-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48T-4X | Catalyst 9300L-48T-4X | C9300L-48T-4X-E, C9300L-48T-4X-A and C9300L-48T-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300L-48UXG-4X | Catalyst 9300L-48UXG-4X | C9300L-48UXG-4X-E, C9300L-48UXG-4X-A and C9300L-48UXG-4X-M |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300LM-48T-4Y | Catalyst 9300LM-48T-4Y | C9300LM-48T-4Y-E and C9300LM-48T-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300LM-48U-4Y | Catalyst 9300LM-48U-4Y | C9300LM-48U-4Y-E and C9300LM-48U-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9300LM-48UX-4Y | Catalyst 9300LM-48UX-4Y | C9300LM-48UX-4Y-E and C9300LM-48UX-4Y-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
 | C9350-48HXG | Catalyst 9350-48HXG |  |  | No supported-release list in this repository names this model. Catalog note: Product number from the C9350 Series ordering guide, switch table. Cisco's end-of-sale listing for the series names no hardware bulletin for this model. The IOS XE release notes for 17.18, 26.1 and 26.2 do not list this model. |
-| C9400X-SUP-2 | Catalyst 9400X Supervisor 2 | C9400X-SUP-2/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9400X-SUP-2XL | Catalyst 9400X Supervisor 2XL | C9400X-SUP-2XL/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9404R | Catalyst 9404R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9407R | Catalyst 9407R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9410R | Catalyst 9410R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9500X-28C8D | Catalyst 9500X-28C8D | C9500X-28C8D-E and C9500X-28C8D-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9500X-60L4D | Catalyst 9500X-60L4D | C9500X-60L4D-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9550-24L4CD | Catalyst 9550-24L4CD |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9550-32C | Catalyst 9550-32C |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9550-48L4CD | Catalyst 9550-48L4CD |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9550-64C-XL | Catalyst 9550-64C-XL |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9550-96L4D | Catalyst 9550-96L4D |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9600X-SUP-2 | Catalyst 9600X Series Supervisor Engine 2 | C9600X-SUP-2/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9610R | Catalyst 9610R |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9610-SUP-3 | Catalyst 9610 Supervisor 3 |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
-| C9610-SUP-3XL | Catalyst 9610 Supervisor 3XL |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is 26.2.1. |
+| C9400X-SUP-2 | Catalyst 9400X Supervisor 2 | C9400X-SUP-2/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9400X-SUP-2XL | Catalyst 9400X Supervisor 2XL | C9400X-SUP-2XL/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9404R | Catalyst 9404R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9407R | Catalyst 9407R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9410R | Catalyst 9410R |  |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9500X-28C8D | Catalyst 9500X-28C8D | C9500X-28C8D-E and C9500X-28C8D-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9500X-60L4D | Catalyst 9500X-60L4D | C9500X-60L4D-A |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9550-24L4CD | Catalyst 9550-24L4CD |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9550-32C | Catalyst 9550-32C |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9550-48L4CD | Catalyst 9550-48L4CD |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9550-64C-XL | Catalyst 9550-64C-XL |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9550-96L4D | Catalyst 9550-96L4D |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9600X-SUP-2 | Catalyst 9600X Series Supervisor Engine 2 | C9600X-SUP-2/2 |  | IOS XE 26.2.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9610R | Catalyst 9610R |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9610-SUP-3 | Catalyst 9610 Supervisor 3 |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
+| C9610-SUP-3XL | Catalyst 9610 Supervisor 3XL |  |  | IOS XE 26.1.1 has an ML-KEM key exchange for MACsec on the models the vendor names, and this model is not among them, though its newest release is IOS XE 26.2.1. |
 | CW9800L-MCG | CW9800L-MCG Campus Gateway |  |  | No supported-release list in this repository names this model. Catalog note: Cisco's Wireless Ordering Guide lists this part number in its Campus Gateway Series. Release notes for the Catalyst 9800 train do not name it. No end-of-sale announcement for this model appears on Cisco's Catalyst 9800 end-of-life and end-of-sale listing page. |
 | CW9800H1-MCG | CW9800H1-MCG Campus Gateway |  |  | No supported-release list in this repository names this model. Catalog note: Cisco's Wireless Ordering Guide lists this part number in its Campus Gateway Series. Release notes for the Catalyst 9800 train do not name it. No end-of-sale announcement for this model appears on Cisco's Catalyst 9800 end-of-life and end-of-sale listing page. |
 | Firepower 1010 | Firepower 1010 | FPR1010-ASA-K9, FPR1010-FTD-HA-BUN and FPR1010-NGFW-K9 |  | Cisco has no generally available ML-KEM key exchange for Secure Firewall ASA and Secure Firewall Threat Defense (FTD) yet. Announced or in preview: Cisco Secure Firewall Threat Defense, Cisco Secure Firewall ASA and Cisco Secure Firewall Threat Defense and ASA. |

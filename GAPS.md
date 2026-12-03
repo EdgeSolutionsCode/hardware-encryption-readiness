@@ -72,13 +72,13 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## Check Point
 
-- No public PQC information found for Quantum Security Gateway, Harmony Endpoint (VPN client) and Quantum Security Gateway (PKI and certificates). Is PQC supported or planned, and from which release?
+- No public PQC information found for Quantum Maestro and ElasticXL (Security Groups), Quantum Security Gateway, Harmony Endpoint (VPN client) and Quantum Security Gateway (PKI and certificates). Is PQC supported or planned, and from which release?
 - Quantum Security Gateway, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
-- Quantum Maestro and ElasticXL (Security Groups), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway on virtual machines and open servers, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
+- Quantum Scalable Chassis, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway (R82 release), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway (HTTPS Inspection), TLS: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
-- Quantum Security Gateway, Quantum Maestro and ElasticXL (Security Groups), Quantum Security Gateway on virtual machines and open servers and Quantum Security Gateway (R82 release) use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
+- Quantum Security Gateway, Quantum Security Gateway on virtual machines and open servers, Quantum Scalable Chassis and Quantum Security Gateway (R82 release) use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
 
 ## Ciena
 

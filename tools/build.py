@@ -1300,8 +1300,19 @@ def part_key(text):
 
 
 def version_key(text):
-    """The numbers in a release name, to order releases of one product: 7.6.10 after 7.6.9, 10.2.4-h3 after 10.2.4."""
-    return tuple(int(n) for n in re.findall(r"\d+", text or ""))
+    """The numbers in a release name, to order releases of one product: 7.6.10 after 7.6.9, 10.2.4-h3 after 10.2.4.
+    A hotfix the release needs ("R82 with Jumbo Hotfix Take 41") is not part of the release."""
+    return tuple(int(n) for n in re.findall(r"\d+", HOTFIX_RE.sub("", text or "")))
+
+
+# A hotfix written after a first release: "R82 with Jumbo Hotfix Take 41".
+HOTFIX_RE = re.compile(r"\s+with\s+jumbo hotfix.*$", re.I)
+
+# Release names a vendor uses for the numbers in its release files: Check Point's Gaia 82.0 is R82.
+RELEASE_NAMES = {
+    "Gaia": lambda v: re.sub(r"^(\d+)\.(\d+)$", lambda m: "R" + m.group(1) + ("" if m.group(2) == "0" else
+                                                                                "." + m.group(2)), v),
+}
 
 
 def in_branch(release, branch):
@@ -1528,6 +1539,8 @@ def reach(min_version, rel_row):
     A feature is taken to stay in every later branch; a product row that names a model records an exception.
     With releases listed, only those count: a release whose list leaves the model out is skipped."""
     need, branch = version_key(min_version), version_key(rel_row["branch"])[:2]
+    if len(need) == 1:
+        need += (0,)  # R82 is 82.0
     if not need or len(branch) < 2:
         return None
     first = rel_row["first_release"] or rel_row["branch"]
@@ -1592,6 +1605,8 @@ def release_name(software, version, vendor_name=""):
     """A release as an answer prints it: the software's name, then the version. A version that already starts
     with the software's name, with or without the vendor's name in front ("EOS 4.35.1F" for EOS, "IOS XE 26.1"
     for Cisco IOS XE), prints as it is."""
+    if software in RELEASE_NAMES:
+        return RELEASE_NAMES[software](bare_release(software, version, vendor_name))
     if not software or bare_release(software, version, vendor_name) != version or (
             version.lower() in [n.lower() for n in software_names(software, vendor_name)]):
         return version
@@ -1635,7 +1650,8 @@ def note_text(rel_row):
     return rel_row["notes"].strip().rstrip(".") + "."
 
 
-def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=(), tops=None):
+def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=(), tops=None,
+                unstated=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier. current maps each
     product line and software to the newest branch any model runs on a general release, and that branch's
@@ -1693,7 +1709,7 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             prefix = "This model runs only a special build of %s or later so far. " % rn(version, software)
         elif rel_row["source_url"] == part["lifecycle_url"]:
             # The vendor's lifecycle page, not a supported-model list, names the release for this model.
-            text, last = lifecycle_release(software, version, rel_row, current, vendor_name)
+            text, last = lifecycle_release(software, rel_row["last_release"], rel_row, current, vendor_name)
             why = ("%s %s an ML-KEM key exchange for %s, and the %s lifecycle page %s (%s)." % (
                 rn(f["min_version"], software), "adds" if version == f["min_version"] else "added", area,
                 vendor_name, text, rel_row["source_url"]))
@@ -1724,6 +1740,11 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
                 vendor_name, lifecycle_release(newest["software"], newest["last_release"], newest, current,
                                                vendor_name)[0], newest["source_url"])
         out["What to do"] = prefix + f["customer_action"]
+        if part["end_of_support"] and part["end_of_support"] < part["checked_date"]:
+            out["Why"] += " Its end of support, %s, had passed when its catalog row was checked on %s." % (
+                part["end_of_support"], part["checked_date"])
+            out["What to do"] = ("The vendor's support for this model ended on %s; plan its replacement. " %
+                                 part["end_of_support"]) + out["What to do"]
         out["Limits"] = " ".join(x for x in (scope_text(f), out["Limits"]) if x)
         return out
     kem_lines = [f for f in kem_all if f["product_line"] in lines] or [
@@ -1816,7 +1837,7 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         out["Why"] = ("%s has an ML-KEM key exchange for %s on the models the vendor names, and this model is not "
                       "among them, though its newest release is %s." % (
                           rn(first["min_version"]), label(FEATURE_AREA, first["feature_area"]),
-                          newest["last_release"]))
+                          rn(newest["last_release"], newest["software"])))
         out["What to do"] = "Ask the vendor whether this model gets the ML-KEM key exchange, and in which release."
         out["PQC source"] = first["source_url"]
     elif kem_lines:
@@ -1828,6 +1849,9 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         out["Why"] = "%s has no generally available ML-KEM key exchange for %s yet." % (
             vendor_name, name_list(unique(r["product_line"] for r in rels)))
         out["What to do"] = "Watch the vendor page; ask the vendor for a release and date."
+        # A vendor-file row that finds no statement for this line says what it does and does not rest on.
+        for f in [f for f in unstated if f["product_line"] in lines and f["notes"]][:1]:
+            out["Why"] += " " + first_sentence(f["notes"])
         planned = [f for f in planned if f["product_line"] in lines]
         if planned:
             out["Why"] += " Announced or in preview: %s." % name_list(
@@ -1895,12 +1919,14 @@ def part_answers(registry, data, catalog, releases):
                         if r["availability"] == "ga" and has_pqc_feature(r) and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
+            unstated = [r for r in mine if r["availability"] == "none-found"
+                        and r["pqc_key_exchange"] != "n/a"]
             eol = [dict(r, _named=r in mine) for r in general + mine
                    if r["availability"] == "not-supported" and r["upgrade_path"] in NO_UPGRADE
                    and r["source_access"] == "public"
                    and r["source_type"] in ("vendor-docs", "vendor-announcement")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned, kem_all, current, eol, tops))
+                                   registry[slug]["vendor"], planned, kem_all, current, eol, tops, unstated))
     return out
 
 
@@ -1929,7 +1955,7 @@ def parts_page(slug, entry, answers):
     if gates:
         out += ["End-of-sale and end-of-support dates are behind a %s." % md("; ".join(gates)), ""]
     sections = [("update", "Can get it by a software update", ["Model", "Model name", "Part numbers", "PQC release",
-                                                                "Newest release", "Limits"]),
+                                                                "Newest release", "End of support", "Limits"]),
                 ("replace", "Needs replacement", ["Model", "Model name", "Part numbers", "Newest release",
                                                   "End of support", "Why"]),
                 ("unknown", "Unknown", ["Model", "Model name", "Part numbers", "End of sale", "Why"])]
