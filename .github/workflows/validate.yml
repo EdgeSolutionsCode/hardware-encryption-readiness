@@ -1,0 +1,22 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the vendor files
+        run: python3 tools/build.py validate
+      # Maintainers regenerate the summaries after merging, so a pull request
+      # only has to validate. On main the generated files must be current.
+      - name: Check the generated files are current
+        if: github.event_name == 'push'
+        run: python3 tools/build.py check
