@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Check an inventory of your gear against this repository's vendor data.
+
+    python3 tools/match_inventory.py my-inventory.csv
+    python3 tools/match_inventory.py my-inventory.csv --csv > results.csv
+
+Start from templates/inventory-template.csv. Standard library only, Python 3.8 or
+later. It reads your inventory and the files in this repository, and sends
+nothing anywhere.
+
+Each inventory line gets one answer:
+
+  ready    A PQC feature is generally available at your version and on by default.
+  enable   Your version has it, but it has to be turned on.
+  update   A software or firmware update adds it.
+  replace  This model or version will not get it: the vendor says so, or it is
+           end of life or needs newer hardware.
+  unknown  Nothing here settles it. Ask the vendor.
+
+Lines are matched by vendor name, then by the model, part number and version on
+each line. The match is a starting point. Read the linked source before you act:
+vendors change PQC support often, and their own documentation wins.
+"""
+
+import argparse
+import csv
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build  # noqa: E402
+
+VERDICTS = ("ready", "enable", "update", "replace", "unknown")
+
+# Inventory headers, matched without case, spaces or punctuation.
+FIELDS = {
+    "vendor": ("vendor", "manufacturer", "make"),
+    "model": ("modelorseries", "model", "series", "productname", "product"),
+    "part": ("partnumber", "part", "sku", "productnumber"),
+    "version": ("firmwareorsoftwareversion", "firmwareorosversion", "firmwareversion", "softwareversion",
+                "osversion", "firmware", "version"),
+    "quantity": ("quantity", "qty", "count"),
+    "location": ("location", "site"),
+}
+
+# Names people use for a vendor that differ from the registry name.
+VENDOR_ALIASES = {
+    "hewlettpackardenterprise": ["hpe"], "aruba": ["hpe"], "arubanetworks": ["hpe"], "hpearuba": ["hpe"],
+    "hp": ["hp-inc"], "hewlettpackard": ["hp-inc", "hpe"],
+    "vmware": ["broadcom"], "brocade": ["broadcom"], "emulex": ["broadcom"],
+    "veritas": ["cohesity", "arctera"], "netbackup": ["cohesity"], "backupexec": ["arctera"],
+    "purestorage": ["everpure"], "pure": ["everpure"],
+    "emc": ["dell"], "dellemc": ["dell"],
+    "meraki": ["cisco"], "splunk": ["cisco"],
+    "netscaler": ["citrix"], "venafi": ["cyberark"], "hashicorp": ["hashicorp-vault"],
+    "gcp": ["google-cloud"], "google": ["google-cloud", "chrome-chromium"], "chrome": ["chrome-chromium"],
+    "amazon": ["aws"], "amazonwebservices": ["aws"],
+    "mozilla": ["mozilla-firefox-nss"], "firefox": ["mozilla-firefox-nss"],
+    "cradlepoint": ["ericsson-cradlepoint"], "ericsson": ["ericsson-cradlepoint"],
+    "symantec": ["symantec-enterprise"], "zerto": ["zerto-hpe"], "quest": ["quest-software"],
+    "trendai": ["trend-micro"], "java": ["openjdk", "oracle"],
+}
+
+STOP = {"and", "or", "the", "of", "for", "with", "series", "model", "models", "all", "on", "in", "to", "an", "by",
+        "only", "incl", "including", "edition", "version", "versions", "platform", "appliance", "appliances",
+        "software", "hardware", "firmware", "os", "system", "systems", "server", "servers", "device", "devices",
+        "legacy", "later", "earlier", "than", "from", "before", "after", "new", "line", "lines", "gen"}
+
+
+def squash(text):
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def tokens(text):
+    """Words and model numbers; FG-60E gives fg, 60e and fg60e."""
+    out = set()
+    for chunk in re.findall(r"[a-z0-9]+(?:[-_/.][a-z0-9]+)*", text.lower()):
+        parts = [p for p in re.split(r"[-_/.]", chunk) if p]
+        out.update(parts)
+        if len(parts) > 1 and not all(p.isdigit() for p in parts):
+            out.add("".join(parts))
+    return {t for t in out if t not in STOP and (len(t) > 1 or t.isdigit())}
+
+
+def is_model_number(token):
+    has_digit = any(c.isdigit() for c in token)
+    return has_digit and (any(c.isalpha() for c in token) or len(token) >= 3)
+
+
+def version_tuple(text):
+    """The first dotted number, or a lone number of two or more digits that is not a year."""
+    for m in re.finditer(r"\d+(?:\.\d+)*", text or ""):
+        parts = tuple(int(x) for x in m.group(0).split("."))
+        if len(parts) > 1 or (len(m.group(0)) >= 2 and not 1990 <= parts[0] <= 2100):
+            return parts
+    return None
+
+
+def at_or_past(have, need):
+    """True or False when both versions read as numbers on the same scale, else None.
+    With several versions listed (one per branch, or per feature), use the one on
+    your branch, or else the highest."""
+    h = version_tuple(have)
+    if not h:
+        return None
+    # Windows update numbers and release names (KB5067036, 24H2) are not versions to compare.
+    listed = [version_tuple(part) for part in re.split(r"[;/,]| and | or ", need or "")
+              if not re.search(r"\bKB\d+|\b\d{2}H[12]\b", part)]
+    listed = [n for n in listed if n and abs(h[0] - n[0]) <= 50]
+    if not listed:
+        return None
+    branch = [n for n in listed if n[:2] == h[:2]]
+    return h >= (min(branch) if branch else max(listed))
+
+
+def version_prefixes(version):
+    t = version_tuple(version)
+    return [".".join(map(str, t[:i])) for i in range(len(t), 1, -1)] if t else []
+
+
+def read_inventory(path):
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.reader(handle)
+        header = next(reader, [])
+        where = {}
+        for i, name in enumerate(header):
+            key = squash(name)
+            for field, names in FIELDS.items():
+                if key in names and field not in where:
+                    where[field] = i
+        if "vendor" not in where or "model" not in where:
+            raise SystemExit("%s: needs at least the Vendor and Model or series columns "
+                             "(see templates/inventory-template.csv)" % path)
+        for number, values in enumerate(reader, 2):
+            line = {f: (values[i].strip() if i < len(values) else "") for f, i in where.items()}
+            for f in FIELDS:
+                line.setdefault(f, "")
+            if line["vendor"] or line["model"] or line["part"]:
+                yield number, line
+
+
+def find_vendors(name, registry):
+    key = squash(name)
+    if not key:
+        return []
+    if key in VENDOR_ALIASES:
+        return [s for s in VENDOR_ALIASES[key] if s in registry]
+    exact = [s for s, e in registry.items() if key in (squash(e["vendor"]), squash(s))]
+    if exact:
+        return exact
+    return [s for s, e in registry.items() if len(key) >= 3 and (
+        squash(e["vendor"]).startswith(key) or (len(squash(e["vendor"])) >= 3 and key.startswith(squash(e["vendor"]))))]
+
+
+def score(line, row):
+    """How well a row fits the line, and whether a model, part number or version named it.
+    A row that names only other models scores nothing."""
+    points, specific = 0, False
+    row_models = row["model_or_series"] + " " + row["hardware_generation"] + " " + row["part_number"]
+    model_tokens, line_tokens = tokens(row_models), tokens(row["product_line"])
+    part = squash(line["part"])
+    if len(part) >= 4 and part in squash(row["part_number"] + " " + row["model_or_series"]):
+        points, specific = points + 100, True
+    for t in tokens(line["model"]) | tokens(line["part"]):
+        strong = is_model_number(t)
+        if t in model_tokens:
+            points += 10 if strong else 3
+            specific = specific or strong
+        elif t in line_tokens:
+            points += 6 if strong else 3
+        elif strong and len(t) >= 3 and any(m.endswith(t) or m.startswith(t)
+                                             for m in model_tokens if is_model_number(m)):
+            points, specific = points + 5, True
+    for prefix in version_prefixes(line["version"]):
+        if re.search(r"(?<![\d.])%s(?![\d])" % re.escape(prefix), row_models):
+            points, specific = points + 8, True
+            break
+    asked = {t for t in tokens(line["model"]) | tokens(line["part"]) if is_model_number(t)}
+    named = {t for t in model_tokens if is_model_number(t)}
+    if asked and not specific and named:
+        return 0, False
+    # A different number in the same family (Gen10 against Gen12, EX4600 against EX4300) rules the row out.
+    for t in asked - named:
+        family = re.match(r"[a-z]{2,}(?=\d)", t)
+        if family and any(n != t and re.match(family.group(0) + r"\d", n) for n in named):
+            return 0, False
+    return points, specific
+
+
+def row_verdict(row, version):
+    """Verdict and reason for one row at the inventory's version. Only an ML-KEM row can be ready."""
+    verdict, why = feature_verdict(row, version)
+    if verdict not in ("ready", "enable", "update"):
+        return verdict, why
+    if row["pqc_key_exchange"] == "non-standard-pqc":
+        return "unknown", "Its post-quantum key exchange is not ML-KEM. Ask whether an update moves it to ML-KEM."
+    if row["pqc_key_exchange"] == "no":
+        if verdict == "ready":
+            return "unknown", "Its key exchange is classical, so it is not post-quantum ready. Check the vendor page."
+        return verdict, why + " Its key exchange stays classical."
+    return verdict, why
+
+
+def feature_verdict(row, version):
+    """Verdict and reason for the row's PQC feature, before the key-exchange test."""
+    path = row["upgrade_path"]
+    needed = "" if row["min_version"].lower() in ("", "unknown", "n/a") else row["min_version"]
+    if row["availability"] == "not-supported" or path in build.NO_UPGRADE:
+        if path in build.NO_UPGRADE:
+            return "replace", build.label(build.UPGRADE_PATH, path) + "."
+        if path in ("software-update", "firmware-update"):
+            return "update", "Not supported at this version; a newer release has it."
+        return "unknown", "Not supported, and no upgrade path is announced."
+    if row["feature_area"] == "crypto-inventory":
+        return "unknown", "Detection tooling: it finds old cryptography but adds no PQC itself."
+    if row["availability"] in ("preview", "announced"):
+        when = " (%s)" % build.display_date(row["announced_date"]) if row["announced_date"] else ""
+        return "unknown", "%s%s, not generally available." % (build.label(build.AVAILABILITY, row["availability"]), when)
+    if row["availability"] != "ga":
+        return "unknown", "Nothing public found."
+    switch = row["default_state"] == "opt-in" or path == "enable-setting"
+    state = at_or_past(version, needed)
+    if state is False:
+        return "update", "Needs %s or later; you have %s." % (needed, version)
+    if state is True:
+        if switch:
+            return "enable", "In your version; it has to be turned on."
+        if row["default_state"] == "on":
+            return "ready", "In your version, on by default."
+        if row["default_state"] == "n/a":
+            return "ready", "In your version; nothing to switch on."
+        return "enable", "In your version; whether it is on by default is not stated, so check the setting."
+    if needed:
+        hint = "your version is not in the inventory" if not version else "compare it with your version (%s)" % version
+        return ("enable" if switch and path == "enable-setting" else "update",
+                "Needs %s or later; %s." % (needed, hint))
+    if switch:
+        return "enable", "Available; it has to be turned on."
+    if row["default_state"] == "on":
+        return "ready", "Available and on by default."
+    if row["default_state"] == "n/a":
+        return "ready", "Available; nothing to switch on."
+    if path in ("software-update", "firmware-update"):
+        return "update", "A software or firmware update adds it."
+    return "unknown", "Available, but how to get it is not stated."
+
+
+def describe(row):
+    what = build.label(build.FEATURE_AREA, row["feature_area"])
+    algorithms = build.algorithm_text(row)
+    return what + (" (%s)" % algorithms if algorithms else "")
+
+
+def match(line, registry, data):
+    slugs = find_vendors(line["vendor"], registry)
+    if not slugs:
+        return {"verdict": "unknown", "why": "This vendor is not in the data yet. Ask the vendor; CONTRIBUTING.md "
+                "explains how to add it.", "row": None, "slug": "", "also": ""}
+    scored = [(score(line, r), slug, r) for slug in slugs for r in data.get(slug, [])]
+    best = max((p for (p, _), _, _ in scored), default=0)
+    if best < 3:
+        return {"verdict": "unknown", "why": "No product row matches this model. Check the vendor page.",
+                "row": None, "slug": slugs[0], "also": ""}
+    top = [(sp, slug, r) for (p, sp), slug, r in scored if p == best]
+    shipping = [(slug, r) for sp, slug, r in top if r in build.shipping_rows([r])]
+    blocked = [(slug, r) for sp, slug, r in top if r in build.no_upgrade_rows([r])]
+    others = [(slug, r) for sp, slug, r in top if (slug, r) not in shipping and (slug, r) not in blocked]
+    order = {v: i for i, v in enumerate(VERDICTS)}
+    if shipping:
+        # Prefer rows with a post-quantum key exchange, then the furthest-along verdict.
+        # A row with a stated first version is more specific than one without.
+        ranked = sorted(shipping, key=lambda sr: (sr[1]["pqc_key_exchange"] != "yes",
+                                                  version_tuple(sr[1]["min_version"]) is None,
+                                                  order[row_verdict(sr[1], line["version"])[0]]))
+        slug, row = ranked[0]
+        rest = [r for _, r in ranked[1:]] + [r for _, r in others]
+    else:
+        pool = blocked or others
+        slug, row = sorted(pool, key=lambda sr: order[row_verdict(sr[1], line["version"])[0]])[0]
+        rest = [r for _, r in pool if r is not row]
+    verdict, why = row_verdict(row, line["version"])
+    also = []
+    for r in rest:
+        v, _ = row_verdict(r, line["version"])
+        note = "%s: %s" % (describe(r), v)
+        if note not in also and describe(r) != describe(row):
+            also.append(note)
+    if shipping and blocked:
+        also.append("some versions or configurations can't be upgraded (see the vendor page)")
+    return {"verdict": verdict, "why": why, "row": row, "slug": slug, "also": "; ".join(also[:4])}
+
+
+def source(row):
+    return row["source_url"] or row["kb_url"] or row["announcement_url"] if row else ""
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("inventory", help="your inventory CSV, in the columns of templates/inventory-template.csv")
+    parser.add_argument("--csv", action="store_true", help="print the results as CSV instead of text")
+    args = parser.parse_args(argv)
+    registry, data, problems = build.load_all()
+    if problems:
+        raise SystemExit("the vendor data does not validate; run: python3 tools/build.py validate")
+    results = []
+    for number, line in read_inventory(args.inventory):
+        m = match(line, registry, data)
+        results.append((number, line, m))
+    if args.csv:
+        out = csv.writer(sys.stdout, lineterminator="\n")
+        out.writerow(["Line", "Vendor", "Model or series", "Part number", "Firmware or software version", "Quantity",
+                      "Location", "Answer", "Why", "Matched product", "Feature", "What to do", "Claim check",
+                      "Also on this product", "Source", "Vendor page"])
+        for number, line, m in results:
+            row = m["row"]
+            out.writerow([number, line["vendor"], line["model"], line["part"], line["version"], line["quantity"],
+                          line["location"], m["verdict"], m["why"], build.short_name(row) if row else "",
+                          describe(row) if row else "", row["customer_action"] if row else "",
+                          row["claim_check"] if row else "", m["also"], source(row),
+                          "vendors/%s.md" % m["slug"] if m["slug"] else ""])
+    else:
+        for number, line, m in results:
+            row = m["row"]
+            what = " ".join(v for v in (line["vendor"], line["model"], line["part"], line["version"]) if v)
+            extra = ", ".join(v for v in (("x" + line["quantity"]) if line["quantity"] else "", line["location"]) if v)
+            print("Line %d: %s%s" % (number, what, " (%s)" % extra if extra else ""))
+            print("  %s. %s" % (m["verdict"].upper(), m["why"]))
+            if row:
+                print("  Matched: %s, %s." % (build.short_name(row), describe(row)))
+                print("  What to do: " + row["customer_action"])
+                if row["claim_check"]:
+                    print("  Claim check: " + row["claim_check"])
+            if m["also"]:
+                print("  Also on this product: " + m["also"] + ".")
+            if source(row):
+                print("  Source: " + source(row))
+            if m["slug"]:
+                print("  Vendor page: vendors/%s.md" % m["slug"])
+            print()
+        lines = Counter(m["verdict"] for _, _, m in results)
+        units = Counter()
+        for _, line, m in results:
+            units[m["verdict"]] += int(line["quantity"]) if line["quantity"].isdigit() else 1
+        print("Lines: " + ", ".join("%s %d" % (v, lines[v]) for v in VERDICTS if lines[v]))
+        print("Units: " + ", ".join("%s %d" % (v, units[v]) for v in VERDICTS if units[v]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

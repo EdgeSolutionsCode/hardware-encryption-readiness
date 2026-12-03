@@ -146,14 +146,14 @@ NOT_SUPPORTED_BASIS = (
 )
 PQC_KEY_EXCHANGE = vocab(
     ("yes", "Post-quantum ready", "Session keys come from ML-KEM, alone or in a hybrid with a classical algorithm."),
-    ("no", "Not post-quantum ready", "Session keys come from classical key exchange only, whatever the bulk cipher. "
-                                     "AES-256 over classical key exchange is not post-quantum ready."),
+    ("no", "Classical only", "Session keys come from classical key exchange only, whatever the bulk cipher. "
+                             "AES-256 over classical key exchange is not post-quantum ready."),
     ("non-standard-pqc", "Post-quantum, not ML-KEM", "A post-quantum key exchange that is not ML-KEM: a draft Kyber "
                                      "group, or a KEM that is not a NIST standard, such as NTRU Prime "
                                      "(sntrup761x25519, OpenSSH's long-standing default). It does not interoperate "
                                      "with ML-KEM peers and does not meet the ML-KEM test."),
     ("n/a", "Not applicable", "No key exchange on the row, such as firmware signing."),
-    ("unknown", "Unknown", "The sources do not say."),
+    ("unknown", "Not stated", "The sources do not say."),
 )
 IMPLEMENTATION = vocab(
     ("hardware", "Hardware", "PQC runs in dedicated hardware, such as a crypto engine or ASIC."),
@@ -928,6 +928,15 @@ def long_date(iso):
     return "%s %d, %d" % (day.strftime("%B"), day.day, day.year)
 
 
+def display_date(value):
+    """A date as people read it (May 18, 2026); a target release or quarter as written."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return long_date(value)
+    if re.fullmatch(r"\d{4}-\d{2}", value):
+        return datetime.date.fromisoformat(value + "-01").strftime("%B %Y")
+    return value
+
+
 def row_links(row, prefix=""):
     links = []
     if row["source_url"]:
@@ -996,7 +1005,8 @@ def feature_line(row):
     if row["min_version"]:
         facts.append("From " + row["min_version"])
     if row["availability"] in ("preview", "announced"):
-        facts.append(label(AVAILABILITY, row["availability"]) + (" for " + row["announced_date"] if row["announced_date"] else ""))
+        facts.append(label(AVAILABILITY, row["availability"])
+                     + (" (%s)" % display_date(row["announced_date"]) if row["announced_date"] else ""))
     if row["feature_area"] != "crypto-inventory":
         facts += [PHRASES[c][row[c]] for c in PHRASES if row[c] in PHRASES[c]]
     path = row["upgrade_path"]
@@ -1162,9 +1172,14 @@ def readme_blocks(registry, data):
 
     def tally(column, vocabulary):
         c = Counter(r[column] for r in ga)
-        return ", ".join("%s %d" % (words.get(v, vocabulary[v]["label"].lower()), c[v]) for v in vocabulary if c.get(v))
+        def word(v):
+            text = vocabulary[v]["label"]
+            return words.get(v, text[0].lower() + text[1:])
+        return ", ".join("%s %d" % (word(v), c[v]) for v in vocabulary if c.get(v))
     built = ["",
              "Across the %d generally available PQC product rows (detection tooling left out):" % len(ga), "",
+             "- On by default or opt-in: " + tally("default_state", DEFAULT_STATE) + ".",
+             "- In FIPS mode: " + tally("fips_interaction", FIPS_INTERACTION) + ".",
              "- Algorithm family: " + tally("algorithm_family", ALGORITHM_FAMILY) + ".",
              "- Hybrid with a classical algorithm: " + tally("hybrid", HYBRID) + ".",
              "- How installed gear gets it: " + tally("upgrade_path", UPGRADE_PATH) + ".",
@@ -1172,6 +1187,9 @@ def readme_blocks(registry, data):
              "- Where the PQC runs: " + tally("implementation", IMPLEMENTATION) + ".",
              ""]
     every = [r for rows in data.values() for r in rows]
+    checked = [slug for slug, rows in data.items() for r in rows if r["claim_check"]]
+    built += ["Claim checks, where a vendor's wording and its documentation differ: %d rows from %d vendors."
+              % (len(checked), len(set(checked))), ""]
     kx = Counter(r["pqc_key_exchange"] for r in every)
     built += ["Key exchange across all %d product rows, including rows with no PQC feature:" % len(every), ""]
     built += ["- %s: %d" % (PQC_KEY_EXCHANGE[v]["label"], kx[v]) for v in PQC_KEY_EXCHANGE if kx.get(v)]
