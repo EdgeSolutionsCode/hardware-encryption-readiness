@@ -1279,7 +1279,8 @@ PART_ANSWER = vocab(
     ("update", "Update", "A release whose supported-model list names this model adds an ML-KEM key exchange. Most "
                          "such features are opt-in, so turn them on after the update."),
     ("replace", "Replace", "The newest release whose supported-model list names this model is older than the "
-                           "vendor's first release with an ML-KEM key exchange."),
+                           "vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the "
+                           "model or its whole product line at end of life or says it needs new hardware for PQC."),
     ("unknown", "Unknown", "No general release list here names this model, the vendor names only other models for "
                            "its ML-KEM key exchange, or the vendor has not released one for this product line."),
 )
@@ -1564,10 +1565,12 @@ def reached_features(features, rows):
     return found
 
 
-def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None):
+def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier. current maps each
-    product line and software to the newest branch any model runs on a general release."""
+    product line and software to the newest branch any model runs on a general release, and that branch's
+    newest list. eol holds vendor-file rows, from the vendor's own public pages, that mark this model or its
+    product line not supported and end of life or needing new hardware."""
     out = OrderedDict((c, "") for c in PARTS_COLUMNS)
     out.update({"Vendor": vendor_name, "Part number": part["part_number"], "Kind": label(PART_KIND, part["kind"]),
                 "Model": part["model"], "Model name": part["model_name"], "Model family": part["model_family"],
@@ -1646,6 +1649,22 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             if lifecycle_text(part) else "")
         out["What to do"] = ("Replace it with a model that runs %s %s or later to get an ML-KEM key exchange.%s"
                              % (software, first["min_version"], support))
+        return out
+    eol = [r for r in eol if r["product_line"] in lines | {part["product_line"]}] or [
+        r for r in eol if r.get("_named")]
+    if eol:
+        row = eol[0]
+        state = {"end-of-life": "end of life, with no PQC", "replace-hardware": "needing new hardware for PQC"}
+        basis = first_sentence(row["notes"]) if row["notes"].startswith("Basis:") else ""
+        out.update({"Answer": "replace", "PQC source": row["source_url"],
+                    "Release source": newest["source_url"] if newest else ""})
+        out["Why"] = "%s lists %s as %s.%s" % (
+            vendor_name, (row["model_or_series"] or row["product_line"]).rstrip("."), state[row["upgrade_path"]],
+            " " + basis if basis else "")
+        support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
+            " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
+            if lifecycle_text(part) else "")
+        out["What to do"] = "Replace it with a current model that has an ML-KEM key exchange.%s" % support
         return out
     out["Answer"] = "unknown"
     if not rels:
@@ -1727,8 +1746,14 @@ def part_answers(registry, data, catalog, releases):
                         and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
+            # A row with a min_version marks one release the model cannot run, which the release rows already
+            # decide; a row without one is the vendor's statement about the model or line as a whole.
+            eol = [dict(r, _named=r in mine) for r in general + mine
+                   if r["availability"] == "not-supported" and r["upgrade_path"] in NO_UPGRADE
+                   and not r["min_version"] and r["source_access"] == "public"
+                   and r["source_type"] in ("vendor-docs", "vendor-announcement")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned, kem_all, current))
+                                   registry[slug]["vendor"], planned, kem_all, current, eol))
     return out
 
 
@@ -1759,7 +1784,7 @@ def parts_page(slug, entry, answers):
     sections = [("update", "Can get it by a software update", ["Model", "Model name", "Part numbers", "PQC release",
                                                                 "Newest release", "Limits"]),
                 ("replace", "Needs replacement", ["Model", "Model name", "Part numbers", "Newest release",
-                                                  "End of support"]),
+                                                  "End of support", "Why"]),
                 ("unknown", "Unknown", ["Model", "Model name", "Part numbers", "End of sale", "Why"])]
     for answer, title, columns in sections:
         groups = [g for g in by_model.values() if g[0]["Answer"] == answer]

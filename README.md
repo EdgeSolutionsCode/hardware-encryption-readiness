@@ -54,7 +54,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |
-| [Thales](vendors/thales-part-numbers.md) | 38 | 56 | 22 |  | 16 |
+| [Thales](vendors/thales-part-numbers.md) | 38 | 56 | 22 | 10 | 6 |
 | [Utimaco](vendors/utimaco-part-numbers.md) | 14 | 14 |  |  | 14 |
 
 Update, Replace and Unknown count models.

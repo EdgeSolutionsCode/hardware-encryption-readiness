@@ -175,85 +175,85 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (75 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange.
+The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
 
-| Model | Model name | Newest release |
-|---|---|---|
-| FG-30D | FortiGate 30D | FortiOS 6.0.18 |
-| FG-30D-POE | FortiGate 30D-POE | FortiOS 6.0.18 |
-| FG-30E | FortiGate 30E | FortiOS 6.2.17 |
-| FG-30E-MG | FortiGate 30E-MG | FortiOS 6.2.17 |
-| FG-30E\_3G4G\_INTL | FortiGate 30E-3G4G-INTL | FortiOS 6.2.17 |
-| FG-30E\_3G4G\_NAM | FortiGate 30E-3G4G-NAM | FortiOS 6.2.17 |
-| FG-50E | FortiGate 50E | FortiOS 6.2.17 |
-| FG-51E | FortiGate 51E | FortiOS 6.2.17 |
-| FG-52E | FortiGate 52E | FortiOS 6.2.17 |
-| FG-60D | FortiGate 60D | FortiOS 6.0.18 |
-| FG-60D-POE | FortiGate 60D-POE | FortiOS 6.0.18 |
-| FG-60E | FortiGate 60E | FortiOS 7.4.14 |
-| FG-60E-DSL | FortiGate 60E-DSL | FortiOS 7.4.14 |
-| FG-60E-DSLJ | FortiGate 60E-DSLJ | FortiOS 7.4.14 |
-| FG-60E-POE | FortiGate 60E-POE | FortiOS 7.4.14 |
-| FG-61E | FortiGate 61E | FortiOS 7.4.14 |
-| FG-70D | FortiGate 70D | FortiOS 6.0.18 |
-| FG-70D-POE | FortiGate 70D-POE | FortiOS 6.0.18 |
-| FG-80D | FortiGate 80D | FortiOS 6.2.7 |
-| FG-80E | FortiGate 80E | FortiOS 7.4.14 |
-| FG-80E-POE | FortiGate 80E-POE | FortiOS 7.4.14 |
-| FG-81E | FortiGate 81E | FortiOS 7.4.14 |
-| FG-81E-POE | FortiGate 81E-POE | FortiOS 7.4.14 |
-| FG-90D | FortiGate 90D | FortiOS 6.0.18 |
-| FG-90D-POE | FortiGate 90D-POE | FortiOS 6.0.18 |
-| FG-90E | FortiGate 90E | FortiOS 7.4.14 |
-| FG-91E | FortiGate 91E | FortiOS 7.4.14 |
-| FG-92D | FortiGate 92D | FortiOS 6.2.17 |
-| FG-94D-POE | FortiGate 94D-POE | FortiOS 6.0.18 |
-| FG-98D-POE | FortiGate 98D-POE | FortiOS 6.0.18 |
-| FG-100D | FortiGate 100D | FortiOS 6.2.17 |
-| FG-100E | FortiGate 100E | FortiOS 7.2.14 |
-| FG-100EF | FortiGate 100EF | FortiOS 7.2.14 |
-| FG-101E | FortiGate 101E | FortiOS 7.2.14 |
-| FG-140D | FortiGate 140D | FortiOS 6.2.17 |
-| FG-140D-POE | FortiGate 140D-POE | FortiOS 6.2.17 |
-| FG-140E | FortiGate 140E | FortiOS 7.4.14 |
-| FG-140E-POE | FortiGate 140E-POE | FortiOS 7.4.14 |
-| FG-200D | FortiGate 200D | FortiOS 6.0.18 |
-| FG-200D-POE | FortiGate 200D-POE | FortiOS 6.0.18 |
-| FG-240D | FortiGate 240D | FortiOS 6.0.18 |
-| FG-240D-POE | FortiGate 240D-POE | FortiOS 6.0.18 |
-| FG-280D-POE | FortiGate 280D-POE | FortiOS 6.0.18 |
-| FG-300D | FortiGate 300D | FortiOS 6.4.16 |
-| FG-400D | FortiGate 400D | FortiOS 6.4.16 |
-| FG-500D | FortiGate 500D | FortiOS 6.4.16 |
-| FG-600D | FortiGate 600D | FortiOS 6.4.16 |
-| FG-1200D | FortiGate 1200D | FortiOS 7.0.19 |
-| FG-1500D | FortiGate 1500D | FortiOS 7.2.14 |
-| FG-1500DT | FortiGate 1500DT | FortiOS 7.2.14 |
-| FG-3800D | FortiGate 3800D | FortiOS 7.0.19 |
-| FG-3810D | FortiGate 3810D | FortiOS 6.4.16 |
-| FG-3815D | FortiGate 3815D | FortiOS 6.4.16 |
-| FG-5001D | FortiGate 5001D | FortiOS 6.4.16 |
-| FGR-30D | FortiGate Rugged 30D | FortiOS 6.2.17 |
-| FGR-35D | FortiGate Rugged 35D | FortiOS 6.2.17 |
-| FGR-60D | FortiGate Rugged 60D | FortiOS 6.0.18 |
-| FGR-90D | FortiGate Rugged 90D | FortiOS 6.2.17 |
-| FWF-30D | FortiWiFi 30D | FortiOS 6.0.18 |
-| FWF-30D-POE | FortiWiFi 30D-POE | FortiOS 6.0.18 |
-| FWF-30E | FortiWiFi 30E | FortiOS 6.2.17 |
-| FWF-30E\_3G4G\_INTL | FortiWiFi 30E-3G4G-INTL | FortiOS 6.2.17 |
-| FWF-30E\_3G4G\_NAM | FortiWiFi 30E-3G4G-NAM | FortiOS 6.2.17 |
-| FWF-50E | FortiWiFi 50E | FortiOS 6.2.17 |
-| FWF-50E-2R | FortiWiFi 50E-2R | FortiOS 6.2.17 |
-| FWF-51E | FortiWiFi 51E | FortiOS 6.2.17 |
-| FWF-60D | FortiWiFi 60D | FortiOS 6.0.18 |
-| FWF-60D-POE | FortiWiFi 60D-POE | FortiOS 6.0.18 |
-| FWF-60E | FortiWiFi 60E | FortiOS 7.4.14 |
-| FWF-60E-DSL | FortiWiFi 60E-DSL | FortiOS 7.4.14 |
-| FWF-60E-DSLJ | FortiWiFi 60E-DSLJ | FortiOS 7.4.14 |
-| FWF-61E | FortiWiFi 61E | FortiOS 7.4.14 |
-| FWF-90D | FortiWiFi 90D | FortiOS 6.0.18 |
-| FWF-90D-POE | FortiWiFi 90D-POE | FortiOS 6.0.18 |
-| FWF-92D | FortiWiFi 92D | FortiOS 6.0.18 |
+| Model | Model name | Newest release | Why |
+|---|---|---|---|
+| FG-30D | FortiGate 30D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-30D-POE | FortiGate 30D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-30E | FortiGate 30E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-30E-MG | FortiGate 30E-MG | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-30E\_3G4G\_INTL | FortiGate 30E-3G4G-INTL | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-30E\_3G4G\_NAM | FortiGate 30E-3G4G-NAM | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-50E | FortiGate 50E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-51E | FortiGate 51E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-52E | FortiGate 52E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60D | FortiGate 60D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60D-POE | FortiGate 60D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60E | FortiGate 60E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60E-DSL | FortiGate 60E-DSL | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60E-DSLJ | FortiGate 60E-DSLJ | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-60E-POE | FortiGate 60E-POE | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-61E | FortiGate 61E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-70D | FortiGate 70D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-70D-POE | FortiGate 70D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-80D | FortiGate 80D | FortiOS 6.2.7 | The newest FortiOS whose supported-model list names this model is 6.2.7; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-80E | FortiGate 80E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-80E-POE | FortiGate 80E-POE | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-81E | FortiGate 81E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-81E-POE | FortiGate 81E-POE | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-90D | FortiGate 90D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-90D-POE | FortiGate 90D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-90E | FortiGate 90E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-91E | FortiGate 91E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-92D | FortiGate 92D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-94D-POE | FortiGate 94D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-98D-POE | FortiGate 98D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-100D | FortiGate 100D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-100E | FortiGate 100E | FortiOS 7.2.14 | The newest FortiOS whose supported-model list names this model is 7.2.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-100EF | FortiGate 100EF | FortiOS 7.2.14 | The newest FortiOS whose supported-model list names this model is 7.2.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-101E | FortiGate 101E | FortiOS 7.2.14 | The newest FortiOS whose supported-model list names this model is 7.2.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-140D | FortiGate 140D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-140D-POE | FortiGate 140D-POE | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-140E | FortiGate 140E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-140E-POE | FortiGate 140E-POE | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-200D | FortiGate 200D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-200D-POE | FortiGate 200D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-240D | FortiGate 240D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-240D-POE | FortiGate 240D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-280D-POE | FortiGate 280D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-300D | FortiGate 300D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-400D | FortiGate 400D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-500D | FortiGate 500D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-600D | FortiGate 600D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-1200D | FortiGate 1200D | FortiOS 7.0.19 | The newest FortiOS whose supported-model list names this model is 7.0.19; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-1500D | FortiGate 1500D | FortiOS 7.2.14 | The newest FortiOS whose supported-model list names this model is 7.2.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-1500DT | FortiGate 1500DT | FortiOS 7.2.14 | The newest FortiOS whose supported-model list names this model is 7.2.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-3800D | FortiGate 3800D | FortiOS 7.0.19 | The newest FortiOS whose supported-model list names this model is 7.0.19; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-3810D | FortiGate 3810D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-3815D | FortiGate 3815D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FG-5001D | FortiGate 5001D | FortiOS 6.4.16 | The newest FortiOS whose supported-model list names this model is 6.4.16; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FGR-30D | FortiGate Rugged 30D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FGR-35D | FortiGate Rugged 35D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FGR-60D | FortiGate Rugged 60D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FGR-90D | FortiGate Rugged 90D | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-30D | FortiWiFi 30D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-30D-POE | FortiWiFi 30D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-30E | FortiWiFi 30E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-30E\_3G4G\_INTL | FortiWiFi 30E-3G4G-INTL | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-30E\_3G4G\_NAM | FortiWiFi 30E-3G4G-NAM | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-50E | FortiWiFi 50E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-50E-2R | FortiWiFi 50E-2R | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-51E | FortiWiFi 51E | FortiOS 6.2.17 | The newest FortiOS whose supported-model list names this model is 6.2.17; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-60D | FortiWiFi 60D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-60D-POE | FortiWiFi 60D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-60E | FortiWiFi 60E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-60E-DSL | FortiWiFi 60E-DSL | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-60E-DSLJ | FortiWiFi 60E-DSLJ | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-61E | FortiWiFi 61E | FortiOS 7.4.14 | The newest FortiOS whose supported-model list names this model is 7.4.14; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-90D | FortiWiFi 90D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-90D-POE | FortiWiFi 90D-POE | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
+| FWF-92D | FortiWiFi 92D | FortiOS 6.0.18 | The newest FortiOS whose supported-model list names this model is 6.0.18; ML-KEM key exchange starts at FortiOS 7.6.1. |
 
 ## Unknown (134 models)
 

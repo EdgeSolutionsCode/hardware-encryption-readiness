@@ -37,25 +37,25 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (15 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange.
+The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
 
-| Model | Model name | Part numbers | Newest release |
-|---|---|---|---|
-| nShield Connect CLX Base | nShield Connect CLX Base | NH3003-B | nShield Connect Image 13.3.2 |
-| nShield Connect CLX High | nShield Connect CLX High | NH3003-H | nShield Connect Image 13.3.2 |
-| nShield Connect CLX Medium | nShield Connect CLX Medium | NH3003-M | nShield Connect Image 13.3.2 |
-| nShield Edge | nShield Edge |  | nShield Firmware 12.72.2 |
-| nShield Solo 10+ | nShield Solo 10+ |  | nShield Firmware 12.50.2 |
-| nShield Connect 500 | nShield Connect 500 |  | nShield Connect Image 12.50.4 |
-| nShield Connect Plus 500 | nShield Connect Plus 500 |  | nShield Connect Image 13.3.2 |
-| nShield Solo 500 | nShield Solo 500 |  | nShield Firmware 12.50.2 |
-| nShield Solo Plus 500 | nShield Solo Plus 500 |  | nShield Firmware 13.3.1 |
-| nShield Connect 1500 | nShield Connect 1500 |  | nShield Connect Image 12.50.4 |
-| nShield Connect Plus 1500 | nShield Connect Plus 1500 |  | nShield Connect Image 13.3.2 |
-| nShield Connect 6000 | nShield Connect 6000 |  | nShield Connect Image 12.50.4 |
-| nShield Connect Plus 6000 | nShield Connect Plus 6000 |  | nShield Connect Image 13.3.2 |
-| nShield Solo 6000 | nShield Solo 6000 |  | nShield Firmware 12.50.2 |
-| nShield Solo Plus 6000 | nShield Solo Plus 6000 |  | nShield Firmware 13.3.1 |
+| Model | Model name | Part numbers | Newest release | Why |
+|---|---|---|---|---|
+| nShield Connect CLX Base | nShield Connect CLX Base | NH3003-B | nShield Connect Image 13.3.2 | The newest nShield Connect Image whose supported-model list names this model is 13.3.2; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect CLX High | nShield Connect CLX High | NH3003-H | nShield Connect Image 13.3.2 | The newest nShield Connect Image whose supported-model list names this model is 13.3.2; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect CLX Medium | nShield Connect CLX Medium | NH3003-M | nShield Connect Image 13.3.2 | The newest nShield Connect Image whose supported-model list names this model is 13.3.2; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Edge | nShield Edge |  | nShield Firmware 12.72.2 | The newest nShield Firmware whose supported-model list names this model is 12.72.2; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Solo 10+ | nShield Solo 10+ |  | nShield Firmware 12.50.2 | The newest nShield Firmware whose supported-model list names this model is 12.50.2; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect 500 | nShield Connect 500 |  | nShield Connect Image 12.50.4 | The newest nShield Connect Image whose supported-model list names this model is 12.50.4; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect Plus 500 | nShield Connect Plus 500 |  | nShield Connect Image 13.3.2 | The Entrust lifecycle page names nShield Connect Image 13.3.2 as the last release for this model; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Solo 500 | nShield Solo 500 |  | nShield Firmware 12.50.2 | The newest nShield Firmware whose supported-model list names this model is 12.50.2; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Solo Plus 500 | nShield Solo Plus 500 |  | nShield Firmware 13.3.1 | The Entrust lifecycle page names nShield Firmware 13.3.1 as the last release for this model; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect 1500 | nShield Connect 1500 |  | nShield Connect Image 12.50.4 | The newest nShield Connect Image whose supported-model list names this model is 12.50.4; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect Plus 1500 | nShield Connect Plus 1500 |  | nShield Connect Image 13.3.2 | The Entrust lifecycle page names nShield Connect Image 13.3.2 as the last release for this model; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect 6000 | nShield Connect 6000 |  | nShield Connect Image 12.50.4 | The newest nShield Connect Image whose supported-model list names this model is 12.50.4; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Connect Plus 6000 | nShield Connect Plus 6000 |  | nShield Connect Image 13.3.2 | The Entrust lifecycle page names nShield Connect Image 13.3.2 as the last release for this model; ML-KEM key exchange starts at nShield Connect Image Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Solo 6000 | nShield Solo 6000 |  | nShield Firmware 12.50.2 | The newest nShield Firmware whose supported-model list names this model is 12.50.2; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
+| nShield Solo Plus 6000 | nShield Solo Plus 6000 |  | nShield Firmware 13.3.1 | The Entrust lifecycle page names nShield Firmware 13.3.1 as the last release for this model; ML-KEM key exchange starts at nShield Firmware Firmware 13.8.0 (nCore); 13.8.3 (PKCS#11); Security World 13.9.9 (JCE). |
 
 ## Unknown (7 models)
 

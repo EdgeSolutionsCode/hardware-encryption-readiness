@@ -88,39 +88,39 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (32 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange.
+The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
 
-| Model | Model name | Part numbers | Newest release | End of support |
-|---|---|---|---|---|
-| PA-200 | PA-200 |  | PAN-OS 8.1 | 2023-10-31 |
-| PA-220 | PA-220 |  | PAN-OS 10.2.18-h15 | 2028-01-31 |
-| PA-220R | PA-220R |  | PAN-OS 10.2.18-h15 | 2030-01-31 |
-| PA-500 | PA-500 |  | PAN-OS 8.1 | 2023-10-31 |
-| PA-820 | PA-820 | PA-820-ZTP | PAN-OS 11.1.16-h6 | 2029-08-31 |
-| PA-850 | PA-850 | PA-850-ZTP | PAN-OS 11.1.16-h6 | 2029-08-31 |
-| PA-2020 | PA-2020 |  | PAN-OS 7.1 | 2020-04-30 |
-| PA-2050 | PA-2050 |  | PAN-OS 7.1 | 2020-04-30 |
-| PA-3020 | PA-3020 |  | PAN-OS 9.1 | 2024-10-31 |
-| PA-3050 | PA-3050 |  | PAN-OS 9.1 | 2024-10-31 |
-| PA-3060 | PA-3060 |  | PAN-OS 9.1 | 2024-10-31 |
-| PA-3220 | PA-3220 | PA-3220-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 |
-| PA-3250 | PA-3250 | PA-3250-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 |
-| PA-3260 | PA-3260 | PA-3260-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 |
-| PA-4020 | PA-4020 |  | PAN-OS 7.1 | 2019-04-30 |
-| PA-4050 | PA-4050 |  | PAN-OS 7.1 | 2019-04-30 |
-| PA-4060 | PA-4060 |  | PAN-OS 7.1 | 2019-04-30 |
-| PA-5020 | PA-5020 |  | PAN-OS 8.1 | 2024-01-31 |
-| PA-5050 | PA-5050 |  | PAN-OS 8.1 | 2024-01-31 |
-| PA-5060 | PA-5060 |  | PAN-OS 8.1 | 2024-01-31 |
-| PA-5280-K2 | PA-5280-K2 |  | PAN-OS 10.1 | 2026-02-28 |
-| PAN-PA-7000-LPC | PAN-PA-7000-LPC |  | PAN-OS 10.1.14-h20 | 2026-02-28 |
-| PA-7000-20G-NPC | PA-7000-20G-NPC |  | PAN-OS 10.0 | 2024-01-31 |
-| PA-7000-20GQ-NPC | PA-7000-20GQ-NPC |  | PAN-OS 10.0 | 2024-01-31 |
-| PAN-PA-7000-20GQXM-NPC | PAN-PA-7000-20GQXM-NPC |  | PAN-OS 10.1.14-h20 | 2026-05-08 |
-| PAN-PA-7000-20GXM-NPC | PAN-PA-7000-20GXM-NPC |  | PAN-OS 10.1.14-h20 | 2026-05-08 |
-| PAN-PA-7050-SMC | PAN-PA-7050-SMC |  | PAN-OS 10.1.14-h20 | 2026-02-28 |
-| PA-7050-K2 | PA-7050-K2 |  | PAN-OS 10.1 | 2026-02-28 |
-| PAN-PA-7050-SMC (v2) | PAN-PA-7050-SMC (v2) |  | PAN-OS 10.1.14-h20 | 2026-02-28 |
-| PAN-PA-7080-SMC | PAN-PA-7080-SMC |  | PAN-OS 10.1.14-h20 | 2026-02-28 |
-| PA-7080-K2 | PA-7080-K2 |  | PAN-OS 10.1 | 2026-02-28 |
-| PAN-PA-7080-SMC (v2) | PAN-PA-7080-SMC (v2) |  | PAN-OS 10.1.14-h20 | 2026-02-28 |
+| Model | Model name | Part numbers | Newest release | End of support | Why |
+|---|---|---|---|---|---|
+| PA-200 | PA-200 |  | PAN-OS 8.1 | 2023-10-31 | The Palo Alto Networks lifecycle page names PAN-OS 8.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-220 | PA-220 |  | PAN-OS 10.2.18-h15 | 2028-01-31 | The newest PAN-OS whose supported-model list names this model is 10.2.18-h15; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-220R | PA-220R |  | PAN-OS 10.2.18-h15 | 2030-01-31 | The newest PAN-OS whose supported-model list names this model is 10.2.18-h15; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-500 | PA-500 |  | PAN-OS 8.1 | 2023-10-31 | The Palo Alto Networks lifecycle page names PAN-OS 8.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-820 | PA-820 | PA-820-ZTP | PAN-OS 11.1.16-h6 | 2029-08-31 | The newest PAN-OS whose supported-model list names this model is 11.1.16-h6; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-850 | PA-850 | PA-850-ZTP | PAN-OS 11.1.16-h6 | 2029-08-31 | The newest PAN-OS whose supported-model list names this model is 11.1.16-h6; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-2020 | PA-2020 |  | PAN-OS 7.1 | 2020-04-30 | The Palo Alto Networks lifecycle page names PAN-OS 7.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-2050 | PA-2050 |  | PAN-OS 7.1 | 2020-04-30 | The Palo Alto Networks lifecycle page names PAN-OS 7.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3020 | PA-3020 |  | PAN-OS 9.1 | 2024-10-31 | The Palo Alto Networks lifecycle page names PAN-OS 9.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3050 | PA-3050 |  | PAN-OS 9.1 | 2024-10-31 | The Palo Alto Networks lifecycle page names PAN-OS 9.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3060 | PA-3060 |  | PAN-OS 9.1 | 2024-10-31 | The Palo Alto Networks lifecycle page names PAN-OS 9.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3220 | PA-3220 | PA-3220-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 | The newest PAN-OS whose supported-model list names this model is 11.1.16-h6; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3250 | PA-3250 | PA-3250-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 | The newest PAN-OS whose supported-model list names this model is 11.1.16-h6; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-3260 | PA-3260 | PA-3260-ZTP | PAN-OS 11.1.16-h6 | 2028-08-31 | The newest PAN-OS whose supported-model list names this model is 11.1.16-h6; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-4020 | PA-4020 |  | PAN-OS 7.1 | 2019-04-30 | The Palo Alto Networks lifecycle page names PAN-OS 7.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-4050 | PA-4050 |  | PAN-OS 7.1 | 2019-04-30 | The Palo Alto Networks lifecycle page names PAN-OS 7.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-4060 | PA-4060 |  | PAN-OS 7.1 | 2019-04-30 | The Palo Alto Networks lifecycle page names PAN-OS 7.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-5020 | PA-5020 |  | PAN-OS 8.1 | 2024-01-31 | The Palo Alto Networks lifecycle page names PAN-OS 8.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-5050 | PA-5050 |  | PAN-OS 8.1 | 2024-01-31 | The Palo Alto Networks lifecycle page names PAN-OS 8.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-5060 | PA-5060 |  | PAN-OS 8.1 | 2024-01-31 | The Palo Alto Networks lifecycle page names PAN-OS 8.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-5280-K2 | PA-5280-K2 |  | PAN-OS 10.1 | 2026-02-28 | The Palo Alto Networks lifecycle page names PAN-OS 10.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7000-LPC | PAN-PA-7000-LPC |  | PAN-OS 10.1.14-h20 | 2026-02-28 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-7000-20G-NPC | PA-7000-20G-NPC |  | PAN-OS 10.0 | 2024-01-31 | The Palo Alto Networks lifecycle page names PAN-OS 10.0 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-7000-20GQ-NPC | PA-7000-20GQ-NPC |  | PAN-OS 10.0 | 2024-01-31 | The Palo Alto Networks lifecycle page names PAN-OS 10.0 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7000-20GQXM-NPC | PAN-PA-7000-20GQXM-NPC |  | PAN-OS 10.1.14-h20 | 2026-05-08 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7000-20GXM-NPC | PAN-PA-7000-20GXM-NPC |  | PAN-OS 10.1.14-h20 | 2026-05-08 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7050-SMC | PAN-PA-7050-SMC |  | PAN-OS 10.1.14-h20 | 2026-02-28 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-7050-K2 | PA-7050-K2 |  | PAN-OS 10.1 | 2026-02-28 | The Palo Alto Networks lifecycle page names PAN-OS 10.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7050-SMC (v2) | PAN-PA-7050-SMC (v2) |  | PAN-OS 10.1.14-h20 | 2026-02-28 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7080-SMC | PAN-PA-7080-SMC |  | PAN-OS 10.1.14-h20 | 2026-02-28 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PA-7080-K2 | PA-7080-K2 |  | PAN-OS 10.1 | 2026-02-28 | The Palo Alto Networks lifecycle page names PAN-OS 10.1 as the last release for this model; ML-KEM key exchange starts at PAN-OS 11.2. |
+| PAN-PA-7080-SMC (v2) | PAN-PA-7080-SMC (v2) |  | PAN-OS 10.1.14-h20 | 2026-02-28 | The newest PAN-OS whose supported-model list names this model is 10.1.14-h20; ML-KEM key exchange starts at PAN-OS 11.2. |

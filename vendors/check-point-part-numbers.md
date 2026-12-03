@@ -68,24 +68,24 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (14 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange.
+The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
 
-| Model | Model name | Part numbers | Newest release | End of support |
-|---|---|---|---|---|
-| 2200 | Check Point 2200 Appliance | CPAP-SG2205, CPAP-SG2200-NGFW, CPAP-SG2200-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 4200 | Check Point 4200 Appliance | CPAP-SG4205, CPAP-SG4207, CPAP-SG4208 and 1 more | Gaia 80.40 | 2022-06-30 |
-| 4400 | Check Point 4400 Appliance | CPAP-SG4400-NGFW, CPAP-SWG4400, CPAP-SG4400-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 4600 | Check Point 4600 Appliance | CPAP-SG4600-NGFW, CPAP-SWG4600, CPAP-SG4600-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 4800 | Check Point 4800 Appliance | CPAP-SG4800-NGFW, CPAP-SWG4800, CPAP-SG4800-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 12200 | Check Point 12200 Appliance | CPAP-SG12200-NGFW, CPAP-SWG12200, CPAP-SG12200-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 12400 | Check Point 12400 Appliance | CPAP-SG12400-NGFW, CPAP-SWG12400, CPAP-SG12400-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 12600 | Check Point 12600 Appliance | CPAP-SG12600-NGFW, CPAP-SWG12600, CPAP-SG12600-NGDP and 1 more | Gaia 80.40 | 2022-06-30 |
-| 13500 |  |  | Gaia 80.40 | 2022-06-30 |
-| 13800 |  |  | Gaia 80.40 | 2022-06-30 |
-| 21400 | Check Point 21400 Appliance | CPAP-SG21412, CPAP-SG21407, CPAP-SG21407-SAM-BUN and 3 more | Gaia 80.40 | 2022-06-30 |
-| 21600 | Check Point 21600 Appliance | CPAP-SG21612, CPAP-SG21607, CPAP-SG21607-SAM-BUN and 3 more | Gaia 80.30 | 2019-10-31 |
-| 21700 | Check Point 21700 Appliance | CPAP-SG21700-NGFW, CPAP-SG21700-NGFW-SAM-BUN, CPAP-SWG21700 and 2 more | Gaia 80.40 | 2022-06-30 |
-| 21800 |  |  | Gaia 80.40 | 2022-06-30 |
+| Model | Model name | Part numbers | Newest release | End of support | Why |
+|---|---|---|---|---|---|
+| 2200 | Check Point 2200 Appliance | CPAP-SG2205, CPAP-SG2200-NGFW, CPAP-SG2200-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 4200 | Check Point 4200 Appliance | CPAP-SG4205, CPAP-SG4207, CPAP-SG4208 and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 4400 | Check Point 4400 Appliance | CPAP-SG4400-NGFW, CPAP-SWG4400, CPAP-SG4400-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 4600 | Check Point 4600 Appliance | CPAP-SG4600-NGFW, CPAP-SWG4600, CPAP-SG4600-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 4800 | Check Point 4800 Appliance | CPAP-SG4800-NGFW, CPAP-SWG4800, CPAP-SG4800-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 12200 | Check Point 12200 Appliance | CPAP-SG12200-NGFW, CPAP-SWG12200, CPAP-SG12200-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 12400 | Check Point 12400 Appliance | CPAP-SG12400-NGFW, CPAP-SWG12400, CPAP-SG12400-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 12600 | Check Point 12600 Appliance | CPAP-SG12600-NGFW, CPAP-SWG12600, CPAP-SG12600-NGDP and 1 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 13500 |  |  | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 13800 |  |  | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 21400 | Check Point 21400 Appliance | CPAP-SG21412, CPAP-SG21407, CPAP-SG21407-SAM-BUN and 3 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 21600 | Check Point 21600 Appliance | CPAP-SG21612, CPAP-SG21607, CPAP-SG21607-SAM-BUN and 3 more | Gaia 80.30 | 2019-10-31 | The Check Point lifecycle page names Gaia 80.30 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 21700 | Check Point 21700 Appliance | CPAP-SG21700-NGFW, CPAP-SG21700-NGFW-SAM-BUN, CPAP-SWG21700 and 2 more | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
+| 21800 |  |  | Gaia 80.40 | 2022-06-30 | The Check Point lifecycle page names Gaia 80.40 as the last release for this model; ML-KEM key exchange starts at Gaia R82. |
 
 ## Unknown (9 models)
 
