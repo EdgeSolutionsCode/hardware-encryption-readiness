@@ -1,6 +1,6 @@
 # What the US government recommends
 
-This page lists what each US government body tells organizations to do about post-quantum cryptography (PQC), in plain steps, with a link to the official page. We opened every page on December 3, 2026. Where a body says nothing on a point, we say nothing.
+This page lists what each US government body tells organizations to do about post-quantum cryptography (PQC), in plain steps, with a link to the official page. Sources checked December 3, 2026. Where a body says nothing on a point, we say nothing.
 
 Read the "who it binds" line first. Most of these documents are requirements for federal agencies or national security systems. For everyone else they are the best public guidance on what to do, and they set the dates vendors build to. See [deadlines](deadlines.md) for the dates.
 
@@ -13,7 +13,7 @@ Read the "who it binds" line first. Most of these documents are requirements for
 | [NIST IR 8547 and FIPS 203, 204, 205](#nist-ir-8547-and-the-fips-standards) | October 2026; August 13, 2024 | NIST standards and guidelines, which federal agencies follow. |
 | [CISA, NSA and NIST quantum-readiness fact sheet](#quantum-readiness-fact-sheet) | August 21, 2023 | No one. Encourages organizations, especially critical infrastructure. |
 | [CISA product categories list](#cisa-product-categories) | January 23, 2026 | Written for federal civilian acquisitions. A guide for others. |
-| [ACSC, CISA and NSA vendor questions](#vendor-questions) | November 2026 | No one. A set of questions to use. |
+| [ACSC, CISA and NSA vendor questions](#vendor-questions) | July 2026, updated November 2026 | No one. A set of questions to use. |
 | [G7 call to action](#g7-call-to-action) | September 3, 2026 | No one. |
 
 ## NSA advisory and press release
@@ -108,7 +108,7 @@ CISA adds that a purchased PQC-capable product may still need non-PQC algorithms
 
 ## Vendor questions
 
-The Australian Signals Directorate's Australian Cyber Security Centre wrote "Post-quantum questions to ask your vendors" with CISA and NSA, published in November 2026. It binds no one. It gives vendor-neutral questions in five stages: locate cryptographic dependencies, assess risk, triage, implement, and communicate. Its points on hybrid are that it is a temporary transition mechanism and that vendors should have a plan to move to PQC-only. Our [buying checklist](buying-checklist.md) uses its questions.
+The Australian Signals Directorate's Australian Cyber Security Centre wrote "Post-quantum questions to ask your vendors" with CISA and NSA, published in July 2026 and updated in November 2026. It binds no one. It gives vendor-neutral questions in five stages: locate cryptographic dependencies, assess risk, triage, implement, and communicate. Its points on hybrid are that it is a temporary transition mechanism and that vendors should have a plan to move to PQC-only. Our [buying checklist](buying-checklist.md) uses its questions.
 
 - ASD's ACSC: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
 - CISA's copy: <https://www.cisa.gov/resources-tools/resources/post-quantum-questions-ask-your-vendors>

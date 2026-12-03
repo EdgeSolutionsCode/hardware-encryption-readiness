@@ -2,7 +2,7 @@
 
 Use this before you buy, renew or extend support on anything that encrypts traffic, stores keys or signs firmware. Ask the questions in writing and keep the answers with the purchase record. Ask for the release number, the document that describes the feature, and the date.
 
-The two tests behind these questions are in [reading vendor claims](reading-vendor-claims.md). The questions follow the vendor-neutral list that the Australian Cyber Security Centre, CISA and NSA published in November 2026, adjusted for people who buy hardware. That list is worth reading in full: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>.
+The two tests behind these questions are in [reading vendor claims](reading-vendor-claims.md). The questions follow the vendor-neutral list that the Australian Cyber Security Centre, CISA and NSA published in July 2026 and updated in November 2026, adjusted for people who buy hardware. That list is worth reading in full: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>.
 
 Ask by model and part number, not by product family. A feature on one model does not carry across a family.
 
@@ -54,15 +54,15 @@ Why the Security Policy matters: NIST's FIPS 140-3 Implementation Guidance (C.B,
 
 Mark each answer green (shipping and documented), amber (dated commitment) or red (no answer, no date or needs new hardware). Anything red on the key-exchange or upgrade-path questions, for gear you plan to keep past 2030, is a reason to change the purchase, shorten the term or add an exit.
 
-Treat these as signs of a weak answer, using the November 2026 vendor list's wording: general assurances in place of specifics, unclear or deferred timelines, proprietary or opaque cryptography, PQC sold as an optional or premium feature, and heavy reliance on compensating controls.
+The vendor list names these common concerns in vendor responses. Treat them as signs of a weak answer: "limited visibility of cryptographic use," "reliance on general assurances," "unclear or deferred PQC transition timelines," "use of proprietary or opaque cryptography," "treatment of PQC as an optional or premium function," "over-reliance on compensating security controls," and "lack of governance or ownership."
 
 If you already own the gear, use the same questions at renewal, and run the [inventory](inventory.md) first so you know what to ask about.
 
 ## Sources
 
-All pages were opened on December 3, 2026.
+Sources checked December 3, 2026.
 
-- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
+- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
 - NIST, FIPS 140-3 Implementation Guidance, August 19, 2026 revision (IG C.B): <https://csrc.nist.gov/csrc/media/Projects/cryptographic-module-validation-program/documents/fips%20140-3/Archived/FIPS%20140-3%20IG%20%5B2026-08-19%5D.pdf>. NIST's announcements page notes later revisions: <https://csrc.nist.gov/Projects/cryptographic-module-validation-program/fips-140-3-ig-announcements>
 - NIST CMVP, validated modules search: <https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search>
 - NSA, "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems," December 2, 2026: <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>

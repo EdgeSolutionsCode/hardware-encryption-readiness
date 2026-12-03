@@ -6,7 +6,7 @@ If your boss read about the December 2, 2026 news and asked what you are doing a
 
 A large enough quantum computer would break the public-key algorithms that set up almost every secure connection today: RSA, elliptic-curve Diffie-Hellman (ECDH), the elliptic-curve signature algorithm (ECDSA) and finite-field Diffie-Hellman. NSA's CNSA 2.0 advisory says a cryptanalytically relevant quantum computer "would break public-key systems still used today," and that the new rules "effectively deprecate" RSA, Diffie-Hellman and elliptic-curve cryptography.
 
-It does not break everything. The symmetric algorithms that encrypt the bulk of your data, AES with 256-bit keys, and the SHA-384 and SHA-512 hashes, are still on NSA's approved list for the post-quantum era. The weak point is the handshake that agrees on the key, not the cipher that uses it. A connection with AES-256 and a classical key exchange is still exposed. See [reading vendor claims](reading-vendor-claims.md).
+It does not break everything. The symmetric algorithms that encrypt the bulk of your data, AES with 256-bit keys, and the SHA-384 and SHA-512 hashes, are still on NSA's approved list for the post-quantum era. The weak point is the handshake that negotiates the key, not the cipher that uses it. A connection with AES-256 and a classical key exchange is still exposed. See [reading vendor claims](reading-vendor-claims.md).
 
 The replacements are the NIST standards ML-KEM (FIPS 203) for key exchange and ML-DSA (FIPS 204) for signatures. See the terms list in the [README](../README.md).
 
@@ -21,7 +21,7 @@ Signatures are different. A forged signature has to be made while the quantum co
 ## The order
 
 **1. Key exchange on internet-facing VPN and TLS.**
-Anything an outsider can record: remote-access and site-to-site VPNs, web servers, load balancers, reverse proxies, mail gateways, SSH jump hosts. Configure TLS 1.3 and turn on a hybrid ML-KEM group where the product offers one. X25519MLKEM768 is the common TLS choice and is defined in RFC 10024 (August 2026). SSH has a standard hybrid, mlkem768x25519-sha256 (RFC 10042), which OpenSSH has used by default since version 10.0. For IPsec, IKEv2 can carry an extra key exchange under RFC 9370; the ML-KEM profile for it was still an IETF draft in the RFC Editor queue on December 3, 2026, so ask each vendor which draft or version it implements. If a product has no option, that is a finding to take to the vendor.
+Anything an outsider can record: remote-access and site-to-site VPNs, web servers, load balancers, reverse proxies, mail gateways, SSH jump hosts. Configure TLS 1.3 and turn on a hybrid ML-KEM group where the product offers one. X25519MLKEM768 is the common TLS choice and is defined in RFC 10024 (August 2026). SSH has a published hybrid, mlkem768x25519-sha256 (RFC 10042, an Informational RFC, not a standards-track one), which OpenSSH has used by default since version 10.0. For IPsec, IKEv2 can carry an extra key exchange under RFC 9370; the ML-KEM profile for it was still an IETF draft in the RFC Editor queue on December 3, 2026, so ask each vendor which draft or version it implements. If a product has no option, that is a finding to take to the vendor.
 
 **2. Data in transit to the cloud, backup and replication.**
 The links that carry a copy of everything: site-to-cloud tunnels, backup to a repository or vendor cloud, storage replication, database replication, and SaaS exports. Backup and replication traffic is high value because it is a complete copy and it stays on the wire for hours. Several backup and storage vendors document that PQC and FIPS mode cannot run together yet, so check before you turn on both. The [vendor list](../README.md#vendors) records what we found.
@@ -54,7 +54,7 @@ Hybrid has trade-offs. NSA does not require hybrids for national security system
 ## A plan you can show your boss
 
 1. Inventory: list models, firmware versions and the cryptography in use (see [inventory](inventory.md)).
-2. Match the list against the vendor data in this repository and mark each item upgradable, upgradable with a purchase, or end of life.
+2. Match the list against the vendor data in this repository. Each item gets one answer: ready, enable, update, replace or unknown.
 3. Turn on hybrid key exchange where it already exists, internet-facing first.
 4. Put the [buying checklist](buying-checklist.md) into every purchase and renewal now.
 5. Ask the vendors with no public position for a dated answer.
@@ -62,7 +62,7 @@ Hybrid has trade-offs. NSA does not require hybrids for national security system
 
 ## Sources
 
-All pages were opened on December 3, 2026.
+Sources checked December 3, 2026.
 
 - NSA, "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems," December 2, 2026: <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>
 - NSA, "Immediate Actions to Push Toward Post-Quantum" (advisory): <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
@@ -75,4 +75,4 @@ All pages were opened on December 3, 2026.
 - NIST IR 8547, "Transition to Post-Quantum Cryptography Standards" (final, October 2026), on harvest now, decrypt later and on key establishment as the priority in TLS and IKE: <https://csrc.nist.gov/pubs/ir/8547/final>
 - CIRG, "Initial Assessment of Anthropic's Findings on Lattice Cryptography": <https://cirg.org/statements/1/>
 - ONCD, NSA and CISA, joint statement, December 2, 2026: <https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities>
-- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
+- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>

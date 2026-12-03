@@ -70,7 +70,7 @@ Three statements came out on December 2, 2026. None of them sets a new date.
 | A federal contractor | A final FAR rule, if one is issued, with a December 31, 2030 date | Customer contract terms may ask for it sooner |
 | Anyone else | Nothing in these documents | Vendors build to the federal dates, and customers and auditors ask the same questions |
 
-The last row is our reading, not a quote from any source. The federal dates tell vendors when to ship PQC and when to stop selling gear that cannot support it. A private company that buys from those vendors, or sells to federal customers, will see the same product roadmaps and the same procurement questions. NSA's own advisory says that failing to require quantum-resistant protections at purchase "could create persistent vulnerabilities and require costly hardware replacement."
+The last row is our reading, not a quote from any source. The federal dates tell vendors when to ship PQC and when to stop selling gear that cannot support it. A private company that buys from those vendors, or sells to federal customers, will see the same product roadmaps and the same procurement questions. NSA's press release says: "Failing to implement quantum-resistant protections during acquisition could create persistent vulnerabilities and require costly hardware replacement."
 
 ## What we left out
 
@@ -80,7 +80,7 @@ The last row is our reading, not a quote from any source. The federal dates tell
 
 ## Sources
 
-All pages were opened on December 3, 2026.
+Sources checked December 3, 2026.
 
 - Executive Order 14412, "Securing the Nation Against Advanced Cryptographic Attacks," June 22, 2026: <https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/>
 - NSA, "CNSA 2.0 and Quantum Computing FAQ," October 2026: <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF>
@@ -89,4 +89,4 @@ All pages were opened on December 3, 2026.
 - NSA advisory, "Immediate Actions to Push Toward Post-Quantum": <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
 - ONCD, NSA and CISA, "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities," December 2, 2026: <https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities>
 - Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, "Joint statement on transition to post-quantum cryptography," December 2, 2026: <https://www.anthropic.com/news/joint-statement-post-quantum-cryptography>
-- Australian Signals Directorate's Australian Cyber Security Centre, CISA and NSA, "Post-quantum questions to ask your vendors," November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
+- Australian Signals Directorate's Australian Cyber Security Centre, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>

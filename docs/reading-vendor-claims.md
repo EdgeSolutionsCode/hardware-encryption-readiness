@@ -6,7 +6,7 @@ Two tests decide whether a product is ready for post-quantum cryptography (PQC).
 
 A product is post-quantum ready for confidentiality only if its session keys come from a post-quantum key-encapsulation mechanism (KEM). That means ML-KEM on its own, or a hybrid that pairs ML-KEM with a classical exchange such as X25519. If the keys come from RSA, ECDH or finite-field Diffie-Hellman, the product is not ready, however strong the cipher that uses them.
 
-The reason is in the public standards. NIST IR 8547 lists RSA, ECDSA, EdDSA, finite-field Diffie-Hellman and elliptic-curve Diffie-Hellman as vulnerable to Shor's algorithm on a cryptanalytically relevant quantum computer. AES is not on that list. A tunnel that agrees its key with ECDH and then encrypts with AES-256 can be recorded now and opened later, because the attacker attacks the key agreement and never touches the cipher. See [where to start](where-to-start.md) for harvest now, decrypt later.
+The reason is in the public standards. NIST IR 8547 lists RSA, ECDSA, EdDSA, finite-field Diffie-Hellman and elliptic-curve Diffie-Hellman as vulnerable to Shor's algorithm on a cryptanalytically relevant quantum computer. AES is not on that list. A tunnel that negotiates its key with ECDH and then encrypts with AES-256 can be recorded now and opened later, because the attacker attacks the key agreement and never touches the cipher. See [where to start](where-to-start.md) for harvest now, decrypt later.
 
 So "quantum-safe AES-256" over a classical key exchange is not ready.
 
@@ -15,7 +15,7 @@ So "quantum-safe AES-256" over a classical key exchange is not ready.
 | What the vendor says | What to ask |
 |---|---|
 | "Quantum-safe" or "quantum-resistant encryption" | Which algorithm sets up the session key, and is it ML-KEM? |
-| "AES-256 encryption" | The cipher is not the question. What agrees the key? |
+| "AES-256 encryption" | The cipher is not the question. What negotiates the key? |
 | "Supports ML-DSA" or "PQC signatures" | Signatures prove who signed. They do not protect recorded traffic. Is there an ML-KEM key exchange too? |
 | "Quantum-resistant firmware signing" | Good for the device's own update chain. It says nothing about the key exchange on the network side. |
 | "Supports Kyber" or "Dilithium" | Those are the pre-standard names. Is it the final ML-KEM and ML-DSA, and can an update move you to them? Pre-standard versions do not interoperate with the standards. |
@@ -44,19 +44,19 @@ Vendors have published a few figures. They differ because the math runs in diffe
 - Fortinet documents the mechanism for IPsec. Its FortiOS 8.0.3 hardware acceleration guide says the FortiGate CPU applies ML-KEM and ML-DSA during IKE tunnel setup, that this "introduces a per-negotiation delay that can reduce tunnel setup and rekey performance," and that once the tunnel is up, traffic encryption "is fully offloaded by NP processors." It gives no numbers.
 - Size is a separate cost. A hybrid key share adds about 1.2 kB to the first handshake message, which can split it across packets and break older devices (Cloudflare, 2023). ML-DSA signatures and public keys are much larger than ECDSA or Ed25519 equivalents, and Cloudflare estimates that switching a certificate chain to ML-DSA-44 adds about 15 kB per handshake (October 2025).
 
-Read together, the effect depends on the product. Tests on general-purpose servers show a small cost. Appliances built around crypto hardware can pay more, because the handshake falls to a general CPU while the offload hardware sits idle for that step. Expect the cost in tunnel setup and rekey rates, new-connection rates, handshakes that must be terminated and re-created (for example TLS inspection), and links that fail on larger packets. Bulk encryption of established sessions on offload hardware is the part least likely to suffer. We found no published handshake-rate numbers for ASIC-based firewalls, and we cannot say whether other vendors behave like the ones that document it.
+Read together, the effect depends on the product. Tests on general-purpose servers show a small cost. Appliances built around crypto hardware can pay more, because the handshake falls to a general CPU while the offload hardware sits idle for that step. Expect the cost in tunnel setup and rekey rates, new-connection rates, handshakes that must be terminated and re-created (for example TLS inspection), and links that fail on larger packets. Bulk encryption of established sessions on offload hardware is the part least likely to suffer. We found no handshake-rate numbers published by a firewall vendor. One sponsored third-party article about Fortinet (Security Boulevard, May 27, 2026) says a standard ML-KEM tunnel "causes roughly a 10% degradation in the initial tunnel setup rate"; Fortinet's own pages give no figure. We cannot say whether other vendors behave like the ones that document it.
 
 What to do with that: PQC can reduce handshake and rekey rates on gear whose crypto hardware does not support it. Ask for measured rates with PQC enabled, on the model you will buy, at your connection and tunnel counts. A vendor that cannot give them has not tested it.
 
 ## Other signs in a vendor answer
 
-The Australian Cyber Security Centre, CISA and NSA published a list of vendor questions in November 2026 that also names these concerns in vendor responses: limited visibility of cryptographic use, general assurances in place of specifics, unclear or deferred timelines, proprietary or opaque cryptography, PQC treated as an optional or premium feature, and heavy reliance on compensating controls.
+The Australian Cyber Security Centre, CISA and NSA published a list of vendor questions in July 2026 (updated November 2026). It lists these common concerns in vendor responses: "limited visibility of cryptographic use," "reliance on general assurances," "unclear or deferred PQC transition timelines," "use of proprietary or opaque cryptography," "treatment of PQC as an optional or premium function," "over-reliance on compensating security controls," and "lack of governance or ownership."
 
 CISA's product-category list (January 23, 2026) puts networking hardware such as firewalls, routers and switches in the group of products still "transitioning" to PQC, not the group where PQC-capable products are widely available. Expect uneven answers from network vendors, and check the exact model.
 
 ## Sources
 
-All pages were opened on December 3, 2026.
+Sources checked December 3, 2026.
 
 - NIST IR 8547, final, October 2026: <https://csrc.nist.gov/pubs/ir/8547/final>
 - NSA, "CNSA 2.0 and Quantum Computing FAQ," October 2026 (full and partial quantum resistance; hybrid solutions): <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF>
@@ -67,7 +67,8 @@ All pages were opened on December 3, 2026.
 - Cloudflare, "Post-quantum to origins," September 29, 2023: <https://blog.cloudflare.com/post-quantum-to-origins/>
 - Cloudflare, "State of the post-quantum Internet in 2025," October 28, 2025: <https://blog.cloudflare.com/pq-2025/>
 - Fortinet, FortiOS 8.0.3 Hardware Acceleration guide, section "Post-Quantum readiness and NP processors": <https://fortinetweb.s3.amazonaws.com/docs.fortinet.com/v2/attachments/560489c6-e8ee-11f1-831c-8acd96f18539/fortios-hardware-acceleration-803.pdf>
+- Tom Hollingsworth, "Facing Quantum Uncertainty with Fortinet," Security Boulevard, May 27, 2026 (sponsored third-party article; source of the 10% figure): <https://securityboulevard.com/2026/05/facing-quantum-uncertainty-with-fortinet/>
 - Tenable, plugin 277653, "Remote Services Using Post-Quantum Ciphers": <https://www.tenable.com/plugins/nessus/277653>
 - nmap, `ssl-enum-ciphers`: <https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html>; `ssh2-enum-algos`: <https://nmap.org/nsedoc/scripts/ssh2-enum-algos.html>
-- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
+- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
 - CISA, "Product Categories for Technologies That Use Post-Quantum Cryptography Standards," January 23, 2026: <https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards>

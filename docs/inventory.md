@@ -27,7 +27,7 @@ Start from the systems that already keep this list. Compare them, because each m
 | HPE OneView | A PowerShell cmdlet that builds a firmware compliance report and can export it to CSV. | [Show-OVFirmwareReport](https://hewlettpackard.github.io/POSH-HPEOneView-docs/10.00/cmdlets/servers/show-ovfirmwarereport) |
 | Redfish (DMTF) | A standard server API. Its SoftwareInventory resource can list BIOS, BMC firmware and device firmware. Which models support it depends on the vendor. | [Redfish Resource and Schema Guide](https://www.dmtf.org/sites/default/files/standards/documents/DSP2046_2023.2.pdf) |
 
-Whatever the source, record at least: vendor, model, part number, serial number, firmware or software version, role, location, owner, and end-of-support date. Switch to each vendor's own support portal for part numbers the consoles do not show.
+Whatever the source, record at least: vendor, model, part number, serial number, firmware or software version, quantity, role, location, owner, and end-of-support date. Switch to each vendor's own support portal for part numbers the consoles do not show.
 
 The inventory template in this repository, `templates/inventory-template.csv`, holds those columns. The script `tools/match_inventory.py` matches a filled-in template against the vendor data and reports what each row means for you. Fill the template from the sources above, run the script, and check the result against the [buying checklist](buying-checklist.md) questions for anything marked as needing an upgrade.
 
@@ -63,7 +63,7 @@ Microsoft says hybrid ML-KEM key exchange in Schannel is off by default on Windo
 
 ### Cryptographic bills of materials
 
-A cryptographic bill of materials (CBOM) lists the cryptographic assets inside software: algorithms, keys, certificates and how they relate to components. CycloneDX defines the format. [CycloneDX CBOM](https://cyclonedx.org/capabilities/cbom/). IBM's open-source CBOMkit scans source code repositories and produces a CBOM; it reads source, so it does not show what a network appliance negotiates. [CBOMkit](https://github.com/IBM/cbomkit). Ask your software vendors for a CBOM. The November 2026 vendor-question list from the Australian Cyber Security Centre, CISA and NSA includes that request.
+A cryptographic bill of materials (CBOM) lists the cryptographic assets inside software: algorithms, keys, certificates and how they relate to components. CycloneDX defines the format. [CycloneDX CBOM](https://cyclonedx.org/capabilities/cbom/). The open-source CBOMkit scans source code repositories and produces a CBOM; it reads source, so it does not show what a network appliance negotiates. [CBOMkit](https://github.com/cbomkit/cbomkit). Ask your software vendors for a CBOM. The vendor-question list from the Australian Cyber Security Centre, CISA and NSA (published July 2026, updated November 2026) includes that request.
 
 CISA, NSA and NIST say cryptographic discovery tools "should be used to identify quantum-vulnerable algorithms" in network protocols and in assets on end-user systems and servers, including applications and libraries. CISA's strategy for automated discovery and inventory tools explains how federal agencies approach it. [Strategy](https://www.cisa.gov/resources-tools/resources/strategy-migrating-automated-post-quantum-cryptography-discovery-and-inventory-tools).
 
@@ -73,9 +73,9 @@ A scan shows what a service offers or negotiates today. It does not show the fir
 
 ## Sources
 
-All pages were opened on December 3, 2026. Product names appear because the pages describe what each product does. We have not tested them, and the list is not exhaustive or ranked.
+Sources checked December 3, 2026. Product names appear because the pages describe what each product does. We have not tested them, and the list is not exhaustive or ranked.
 
 - NSA advisory, "Immediate Actions to Push Toward Post-Quantum": <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
 - CISA, NSA and NIST, "Quantum-Readiness: Migration to Post-Quantum Cryptography," August 21, 2023: <https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography>
-- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
+- ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
 - The product and standard pages linked in the tables above.
