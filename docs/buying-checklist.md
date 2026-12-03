@@ -19,11 +19,11 @@ Ask by model and part number, not by product family. A feature on one model does
 
 | Question | What a good answer looks like |
 |---|---|
-| Is the module FIPS 140-3 validated, and does the validated configuration include ML-KEM and ML-DSA? | A certificate number you can look up in the NIST validated-modules search, with ML-KEM or ML-DSA listed in the Security Policy against algorithm validation numbers. |
+| Is the module FIPS 140-3 validated, and does the validated configuration include ML-KEM and ML-DSA? | A certificate number you can look up in NIST's list of validated modules, with ML-KEM or ML-DSA listed in the Security Policy against algorithm validation numbers. |
 | Can PQC run while the product is in FIPS mode? | Yes, on a named release. Several vendors in our [list](../README.md) say they cannot yet. |
 | If PQC is not in the certificate, when will it be? | A date, or an honest "not yet." |
 
-Why the Security Policy matters: NIST's FIPS 140-3 Implementation Guidance (C.B, August 19, 2026 revision) says an algorithm implementation inside a module that has not been tested through the Cryptographic Algorithm Validation Program (CAVP) "shall not be used in an approved mode of operation," except where specific provisions are met, and that an untested algorithm is listed as non-approved in the Security Policy. A product can be in FIPS mode for AES and SHA and still run an ML-KEM that was never tested. That is our reading of the guidance. We found no source that states it in one sentence, so check the certificate yourself.
+Why the Security Policy matters: NIST's FIPS 140-3 Implementation Guidance (C.B, August 19, 2026 revision) says an algorithm implementation inside a module that has not been tested through the Cryptographic Algorithm Validation Program (CAVP) "shall not be used in an approved mode of operation," except where specific provisions are met, and that an untested algorithm is listed as non-approved in the Security Policy. A product can be in FIPS mode for AES and SHA and still run an ML-KEM that was never tested. No source states this in one sentence, so check the certificate yourself.
 
 ## Upgrade path
 
@@ -64,7 +64,7 @@ Sources checked December 3, 2026.
 
 - ASD's ACSC, CISA and NSA, "Post-quantum questions to ask your vendors," published July 2026, updated November 2026: <https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors>
 - NIST, FIPS 140-3 Implementation Guidance, August 19, 2026 revision (IG C.B): <https://csrc.nist.gov/csrc/media/Projects/cryptographic-module-validation-program/documents/fips%20140-3/Archived/FIPS%20140-3%20IG%20%5B2026-08-19%5D.pdf>. NIST's announcements page notes later revisions: <https://csrc.nist.gov/Projects/cryptographic-module-validation-program/fips-140-3-ig-announcements>
-- NIST CMVP, validated modules search: <https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search>
+- NIST CMVP, validated modules list: <https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search>
 - NSA, "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems," December 2, 2026: <https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/>
 - NSA, "CNSA 2.0 and Quantum Computing FAQ," October 2026: <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF>
 - IETF, RFC 10024 (TLS 1.3 hybrid key agreement), August 2026: <https://www.rfc-editor.org/info/rfc10024>

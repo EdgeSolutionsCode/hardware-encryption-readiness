@@ -70,7 +70,7 @@ Three statements came out on December 2, 2026. None of them sets a new date.
 | A federal contractor | A final FAR rule, if one is issued, with a December 31, 2030 date | Customer contract terms may ask for it sooner |
 | Anyone else | Nothing in these documents | Vendors build to the federal dates, and customers and auditors ask the same questions |
 
-The last row is our reading, not a quote from any source. The federal dates tell vendors when to ship PQC and when to stop selling gear that cannot support it. A private company that buys from those vendors, or sells to federal customers, will see the same product roadmaps and the same procurement questions. NSA's press release says: "Failing to implement quantum-resistant protections during acquisition could create persistent vulnerabilities and require costly hardware replacement."
+The last row is an interpretation, not a quote from any source. The federal dates tell vendors when to ship PQC and when to stop selling gear that cannot support it. A private company that buys from those vendors, or sells to federal customers, will see the same product roadmaps and the same procurement questions. NSA's press release says: "Failing to implement quantum-resistant protections during acquisition could create persistent vulnerabilities and require costly hardware replacement."
 
 ## Not covered
 
