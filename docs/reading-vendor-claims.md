@@ -1,6 +1,6 @@
 # Reading vendor claims
 
-Two tests decide whether a product is ready for post-quantum cryptography (PQC). Apply them to every claim before you believe it. Both tests come from Edge's networking chief architect. The public sources behind them are linked below.
+Two tests decide whether a product is ready for post-quantum cryptography (PQC). Apply them to every claim before you believe it. The public sources behind them are linked at the end.
 
 ## Test 1: where do the session keys come from?
 
@@ -35,17 +35,18 @@ An offered group is not a negotiated group. Confirm what two real endpoints agre
 
 ## Test 2: does the math run on hardware or on the CPU?
 
-Post-quantum algorithms are different work from the classical algorithms that crypto hardware was built for. If a product runs them in software on a general-purpose CPU instead of in its crypto hardware, that part of its performance can fall sharply. Ask where the math runs, and ask for the rate with PQC turned on.
+Post-quantum algorithms are different work from the classical algorithms that crypto hardware was built for. If a product runs them in software on a general-purpose CPU instead of in its crypto hardware, that part of its performance can drop. Ask where the math runs, and ask for the rate with PQC turned on.
 
-We looked for public measurements, and what we found is narrower than "performance collapses." We think you should know both what is documented and what is not:
+Vendors have published a few figures. They differ because the math runs in different places:
 
-- ML-KEM itself is fast on a general-purpose CPU. Cloudflare reports that ML-KEM, even at its largest size, is typically significantly faster than X25519 (March 2024). The cost is size. A hybrid key share adds about 1.2 kB to the first handshake message, which can split it across packets and break older devices (Cloudflare, 2023).
-- Signatures cost more. ML-DSA signatures and public keys are much larger than ECDSA or Ed25519 equivalents, and Cloudflare estimates that switching a certificate chain to ML-DSA-44 adds about 15 kB per handshake (October 2025).
-- One firewall vendor documents the hardware question directly. Fortinet's FortiOS 8.0.3 hardware acceleration guide says the FortiGate CPU applies ML-KEM and ML-DSA during IKE tunnel setup, that this "introduces a per-negotiation delay that can reduce tunnel setup and rekey performance," and that once the tunnel is up, traffic encryption "is fully offloaded by NP processors." It gives no numbers.
+- On a general-purpose CPU the cost is small. Microsoft's Windows TLS 1.3 and post-quantum FAQ (updated September 28, 2026) says X25519MLKEM768 against X25519 is "about a 3%-6% latency delta and less than 1% CPU hit" on Azure Linux with nginx, OpenSSL and SymCrypt, with similar results for the Windows Server 2025 kernel TLS stack (https.sys). Microsoft adds that it will publish more numbers. Cloudflare likewise reports that ML-KEM is typically faster than X25519 on the CPU (March 2024).
+- The same math can cost much more on a device whose crypto hardware does not do it. A NetScaler consultant's post (August 18, 2026) says the SSL chips in NetScaler's hardware appliances do not support ML-KEM, so the handshake moves to the CPU, and that Citrix's internal benchmarks under heavy load reached a CPU overhead of about 25% compared with traffic without PQC. That is secondhand. We found the 25% figure only in that post, not in a Citrix publication, and Citrix's own TLS best-practices paper (Q3 2026) shows how to enable the hybrid group without giving a performance figure.
+- Fortinet documents the mechanism for IPsec. Its FortiOS 8.0.3 hardware acceleration guide says the FortiGate CPU applies ML-KEM and ML-DSA during IKE tunnel setup, that this "introduces a per-negotiation delay that can reduce tunnel setup and rekey performance," and that once the tunnel is up, traffic encryption "is fully offloaded by NP processors." It gives no numbers.
+- Size is a separate cost. A hybrid key share adds about 1.2 kB to the first handshake message, which can split it across packets and break older devices (Cloudflare, 2023). ML-DSA signatures and public keys are much larger than ECDSA or Ed25519 equivalents, and Cloudflare estimates that switching a certificate chain to ML-DSA-44 adds about 15 kB per handshake (October 2025).
 
-Read together, the risk is real but sits in specific places: tunnel setup and rekey rates, new-connection rates, handshakes that must be terminated and re-created (for example TLS inspection), and links that fail on larger packets. Steady-state bulk encryption on offload hardware is the part least likely to suffer. We found no public handshake-rate numbers for ASIC-based firewalls, and we cannot say whether other vendors behave like the one that documents it.
+Read together, the effect depends on the product. Tests on general-purpose servers show a small cost. Appliances built around crypto hardware can pay more, because the handshake falls to a general CPU while the offload hardware sits idle for that step. Expect the cost in tunnel setup and rekey rates, new-connection rates, handshakes that must be terminated and re-created (for example TLS inspection), and links that fail on larger packets. Bulk encryption of established sessions on offload hardware is the part least likely to suffer. We found no published handshake-rate numbers for ASIC-based firewalls, and we cannot say whether other vendors behave like the ones that document it.
 
-What to do with that: ask for measured figures with PQC enabled, on the model you will buy, at your connection and tunnel counts. A vendor that cannot give them has not tested it.
+What to do with that: PQC can reduce handshake and rekey rates on gear whose crypto hardware does not support it. Ask for measured rates with PQC enabled, on the model you will buy, at your connection and tunnel counts. A vendor that cannot give them has not tested it.
 
 ## Other signs in a vendor answer
 
@@ -59,6 +60,9 @@ All pages were opened on December 3, 2026.
 
 - NIST IR 8547, final, October 2026: <https://csrc.nist.gov/pubs/ir/8547/final>
 - NSA, "CNSA 2.0 and Quantum Computing FAQ," October 2026 (full and partial quantum resistance; hybrid solutions): <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF>
+- Microsoft, "Windows, TLS 1.3 and Post Quantum Crypto FAQ," updated September 28, 2026 (question 23): <https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389>
+- Julian Jakob, "NetScaler - Performance Impact for Post-Quantum Cryptography (PQC)," August 18, 2026 (independent consultant; source of the 25% figure): <https://www.julianjakob.com/netscaler-performance-impact-for-post-quantum-cryptography-pqc/>
+- Citrix Community, "Networking SSL/TLS Best Practices (Q3 2026 Edition)" (no performance figure): <https://community.citrix.com/tech-zone/build/tech-papers/networking-tls-best-practices-2026/>
 - Cloudflare, "The state of the post-quantum Internet," March 5, 2024: <https://blog.cloudflare.com/pq-2024/>
 - Cloudflare, "Post-quantum to origins," September 29, 2023: <https://blog.cloudflare.com/post-quantum-to-origins/>
 - Cloudflare, "State of the post-quantum Internet in 2025," October 28, 2025: <https://blog.cloudflare.com/pq-2025/>
