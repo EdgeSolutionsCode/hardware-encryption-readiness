@@ -6,6 +6,8 @@ Category: Networking. Scope: Nokia IP routers and optical networking.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/nokia.csv](../data/vendors/nokia.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Nokia part numbers](nokia-part-numbers.md).
+
 ## Available now
 
 ### SR OS (IP routers)

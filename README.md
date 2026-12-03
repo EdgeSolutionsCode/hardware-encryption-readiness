@@ -53,6 +53,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 | [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
+| [Nokia](vendors/nokia-part-numbers.md) | 78 | 78 |  |  | 78 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |
 | [Thales](vendors/thales-part-numbers.md) | 38 | 56 | 22 | 10 | 6 |
 | [Utimaco](vendors/utimaco-part-numbers.md) | 14 | 14 |  |  | 14 |

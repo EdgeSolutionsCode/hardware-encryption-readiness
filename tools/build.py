@@ -1696,21 +1696,22 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             out["PQC source"] = planned[0]["source_url"]
     current = current or {}
     runs = unique((r["product_line"], r["software"]) for r in general if (r["product_line"], r["software"]) in current)
-    if runs and not any(current[(r["product_line"], r["software"])] == r["branch"] for r in general):
-        # A model left behind on every software it runs is less likely to get a later release.
+    if runs and not any(current[(r["product_line"], r["software"])][0] == r["branch"] for r in general):
+        # Say only what the lists show: the newest branch's list does not name the model. Whether the vendor
+        # dropped it or listed it elsewhere is not stated.
         out["_not_current"] = True
         mine = unique("%s %s" % (s, max((r["last_release"] for r in general if r["software"] == s), key=version_key))
                       for _, s in runs)
-        out["Why"] += " Not on a current branch: its newest %s %s, and the newest %s %s." % (
-            "release is" if len(mine) == 1 else "releases are", name_list(mine),
-            "branch is" if len(runs) == 1 else "branches are",
-            name_list(["%s %s" % (s, current[(line, s)]) for line, s in runs]))
+        lists = unique("%s %s list (%s)" % (s, current[(line, s)][0], current[(line, s)][1]) for line, s in runs)
+        out["Why"] += " Not on a current branch: the %s %s not name this model; its newest listed %s %s." % (
+            name_list(lists, limit=len(lists)), "does" if len(lists) == 1 else "do",
+            "release is" if len(mine) == 1 else "releases are", name_list(mine))
         dates = [("End of sale", part["end_of_sale"]), ("end of support", part["end_of_support"])]
         dates = ["%s %s" % d for d in dates if d[1]]
         if dates:
             out["Why"] += " %s." % "; ".join(dates)
-        out["What to do"] = ("Ask the vendor whether a release with an ML-KEM key exchange will support this model; "
-                             "it is not on a current branch.")
+        out["What to do"] = ("Ask the vendor whether this model is still supported and whether a release with an "
+                             "ML-KEM key exchange will support it.")
     return out
 
 
@@ -1728,11 +1729,12 @@ def part_answers(registry, data, catalog, releases):
         # first of them decides whether a model's newest release is too old.
         kem_all = [r for r in data.get(slug, []) if r["availability"] == "ga" and r["pqc_key_exchange"] == "yes"
                    and version_key(r["min_version"])]
-        current = {}
+        current = {}  # (product line, software): (newest branch, the list of its newest release)
         for r in releases.get(slug, []):
             line = (r["product_line"], r["software"])
-            if r["build"] == "general" and version_key(r["branch"]) > version_key(current.get(line, "")):
-                current[line] = r["branch"]
+            if r["build"] == "general" and (version_key(r["branch"]), version_key(r["last_release"])) > (
+                    version_key(current.get(line, ("", ""))[0]), version_key(current.get(line, ("", "", ""))[2])):
+                current[line] = (r["branch"], r["source_url"], r["last_release"])
         general, specific = [], {}
         for r in data.get(slug, []):
             named = named_models(r, keys, all_models)
