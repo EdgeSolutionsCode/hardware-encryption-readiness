@@ -170,12 +170,22 @@ def score(line, row):
             specific = specific or strong
         elif t in line_tokens:
             points += 6 if strong else 3
+            specific = specific or strong
         elif strong and len(t) >= 3 and any(m.endswith(t) or m.startswith(t)
                                              for m in model_tokens if is_model_number(m)):
             points, specific = points + 5, True
-    for prefix in version_prefixes(line["version"]):
+    for prefix in version_prefixes(line["version"]) if points else ():
         if re.search(r"(?<![\d.])%s(?![\d])" % re.escape(prefix), row_models):
             points, specific = points + 8, True
+            break
+    # A line that names the row's whole product line prefers that row to one picked by version alone;
+    # the fuller the name (with its words in brackets, or exactly as written), the stronger the preference.
+    words = tokens(line["model"]) | tokens(line["part"])
+    for name in (row["product_line"], re.sub(r"\([^)]*\)", " ", row["product_line"])):
+        own_line = tokens(name)
+        if points and own_line and own_line <= words:
+            points += (6 if name == row["product_line"] else 4) * len(own_line) + (
+                squash(row["product_line"]) == squash(line["model"]))
             break
     asked = {t for t in tokens(line["model"]) | tokens(line["part"]) if is_model_number(t)}
     named = {t for t in model_tokens if is_model_number(t)}
