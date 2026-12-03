@@ -6,6 +6,8 @@ Category: Network security.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/palo-alto-networks.csv](../data/vendors/palo-alto-networks.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Palo Alto Networks part numbers](palo-alto-networks-part-numbers.md).
+
 ## Available now
 
 ### PAN-OS NGFW

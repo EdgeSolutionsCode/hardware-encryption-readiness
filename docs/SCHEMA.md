@@ -138,7 +138,7 @@ One row per model, software branch and build.
 | `first_release` | Required. The first release on the branch whose list names the model. |
 | `last_release` | Required. The last release on the branch whose list names the model. |
 | `releases` | Every release whose list names the model, separated by `; `, oldest first, when the model skips any release between `first_release` and `last_release`. Empty when it is on every one. |
-| `source_url` | Required. The supported-model list of `last_release`. |
+| `source_url` | Required. The supported-model list of `last_release`. For an older model that no public supported-model list covers, the vendor's lifecycle or end-of-life page when it names the model's last supported release; such a model has one row, at that release. |
 | `source_access` | Required, and `public`. A release matrix behind a login is recorded in the vendor file's gaps instead. |
 | `checked_date` | Required. `YYYY-MM-DD` when the lists were last read. |
 | `notes` | Where `first_release` was read, and anything else about the lists. |
@@ -159,8 +159,9 @@ One row per model, software branch and build.
 For each part number, the build finds its model's release rows and the vendor-file rows for their product line. A feature is taken to carry into every later branch; a vendor-file row that names models records an exception or a limit, and those models' answers list it.
 
 - **Update:** a general release whose list names the model adds an ML-KEM key exchange. The answer gives the first such release for that model, which can be later than the vendor's first release with the feature, and the feature's source. A special build counts only for a model no general release lists, and the answer says so.
-- **Replace:** the model's newest general release is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on; the answer gives the newest release and, where public, the end-of-support date. Otherwise it links the lifecycle page and names its gate.
-- **Unknown:** no general release lists the model, or the vendor has no released ML-KEM key exchange for its product line. When the vendor has announced PQC for the product line, or has it in preview, the answer names that row and links its source.
+- **Replace:** the model's newest general release is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on; so is a lifecycle or end-of-life page that names a model's last supported release, and an answer that rests on that page says so. The answer gives the newest release and, where public, the end-of-support date. Otherwise it links the lifecycle page and names its gate.
+- **Unknown:** no general release lists the model, the vendor names only other models for its ML-KEM key exchange, or the vendor has no released ML-KEM key exchange for its product line. When the vendor has announced PQC for the product line, or has it in preview, the answer names that row and links its source.
+- **Not on a current branch:** an unknown model whose newest general release, on every software it runs, is on an older branch than the newest branch any model of that product line runs. The answer says so and gives its end-of-sale and end-of-support dates where they are public, because a later release with the feature is less likely to reach it.
 
 `tools/match_inventory.py` uses these answers for an inventory line whose part number or model is in a catalog, and then compares the line's version with the answer's release.
 

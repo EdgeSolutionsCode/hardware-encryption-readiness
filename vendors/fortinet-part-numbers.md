@@ -257,62 +257,62 @@ The newest release whose supported-model list names this model is older than the
 
 ## Unknown (134 models)
 
-No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line.
+No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line. 54 of these models are not on a current branch: their newest release is on an older branch than the newest one for their software.
 
 | Model | Model name | Why |
 |---|---|---|
-| FAP-14C | FortiAP 14C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-21D | FortiAP 21D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-23JF | FortiAP 23JF | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-14C | FortiAP 14C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-21D | FortiAP 21D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-23JF | FortiAP 23JF | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
 | FAP-23JK | FortiAP 23JK | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-24D | FortiAP 24D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-25D | FortiAP 25D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-112D | FortiAP 112D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-221C | FortiAP 221C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-24D | FortiAP 24D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-25D | FortiAP 25D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-112D | FortiAP 112D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-221C | FortiAP 221C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
 | FAP-221E | FortiAP 221E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-221K | FortiAP 221K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-222C | FortiAP 222C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-221K | FortiAP 221K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
+| FAP-222C | FortiAP 222C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
 | FAP-222E | FortiAP 222E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-222KL | FortiAP 222KL | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-223C | FortiAP 223C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-223C | FortiAP 223C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
 | FAP-223E | FortiAP 223E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-224D | FortiAP 224D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-224D | FortiAP 224D | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
 | FAP-224E | FortiAP 224E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-231E | FortiAP 231E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-231F | FortiAP 231F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-231F | FortiAP 231F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest releases are FortiAP 7.6.5 and FortiAP-W2 6.4.0, and the newest branches are FortiAP 8.0 and FortiAP-W2 7.4. |
 | FAP-231G | FortiAP 231G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-231K | FortiAP 231K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-233G | FortiAP 233G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-234F | FortiAP 234F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-234F | FortiAP 234F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
 | FAP-234G | FortiAP 234G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-241K | FortiAP 241K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-243K | FortiAP 243K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-244K | FortiAP 244K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-320C | FortiAP 320C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-321C | FortiAP 321C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-321E | FortiAP 321E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-421E | FortiAP 421E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-423E | FortiAP 423E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-431F | FortiAP 431F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-320C | FortiAP 320C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-321C | FortiAP 321C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 6.0.6, and the newest branch is FortiAP 8.0. |
+| FAP-321E | FortiAP 321E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-W2 6.4.10, and the newest branch is FortiAP-W2 7.4. |
+| FAP-421E | FortiAP 421E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-W2 6.4.10, and the newest branch is FortiAP-W2 7.4. |
+| FAP-423E | FortiAP 423E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-W2 6.4.10, and the newest branch is FortiAP-W2 7.4. |
+| FAP-431F | FortiAP 431F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest releases are FortiAP 7.6.5 and FortiAP-W2 6.4.0, and the newest branches are FortiAP 8.0 and FortiAP-W2 7.4. |
 | FAP-431G | FortiAP 431G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-432F | FortiAP 432F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-432FR | FortiAP 432FR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-432F | FortiAP 432F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
+| FAP-432FR | FortiAP 432FR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
 | FAP-432G | FortiAP 432G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-433F | FortiAP 433F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-433F | FortiAP 433F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest releases are FortiAP 7.6.5 and FortiAP-W2 6.4.0, and the newest branches are FortiAP 8.0 and FortiAP-W2 7.4. |
 | FAP-433G | FortiAP 433G | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-441K | FortiAP 441K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-443K | FortiAP 443K | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-831F | FortiAP 831F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-831F | FortiAP 831F | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP 7.6.5, and the newest branch is FortiAP 8.0. |
 | FAP-S221E | FortiAP S221E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-S223E | FortiAP S223E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S311C | FortiAP S311C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S313C | FortiAP S313C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S321C | FortiAP S321C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S321CR | FortiAP S321CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S322C | FortiAP S322C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S322CR | FortiAP S322CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S323C | FortiAP S323C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
-| FAP-S323CR | FortiAP S323CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
+| FAP-S311C | FortiAP S311C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S313C | FortiAP S313C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S321C | FortiAP S321C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S321CR | FortiAP S321CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S322C | FortiAP S322C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S322CR | FortiAP S322CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S323C | FortiAP S323C | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
+| FAP-S323CR | FortiAP S323CR | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). Not on a current branch: its newest release is FortiAP-S 6.0.6, and the newest branch is FortiAP-S 6.4. |
 | FAP-S421E | FortiAP S421E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-S422E | FortiAP S422E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
 | FAP-S423E | FortiAP S423E | Fortinet has no generally available ML-KEM key exchange for FortiAP yet. Announced or in preview: FortiAP / FortiWiFi (CAPWAP). |
@@ -321,16 +321,16 @@ No general release list here names this model, the vendor names only other model
 | FG-3001F-ACDC | FortiGate 3001F-ACDC | No general release lists this model; the vendor lists it only for a special build of FortiOS 7.0.12, which has no ML-KEM key exchange. |
 | FG-3960E-ACDC | FortiGate 3960E-ACDC | No general release lists this model; the vendor lists it only for a special build of FortiOS 6.4.8, which has no ML-KEM key exchange. |
 | FGR-50G | FortiGate Rugged 50G | No general release lists this model; the vendor lists it only for a special build of FortiOS 7.4.7, which has no ML-KEM key exchange. |
-| FS-108E | FortiSwitch 108E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-108E-FPOE | FortiSwitch 108E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-108E-POE | FortiSwitch 108E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-108E | FortiSwitch 108E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
+| FS-108E-FPOE | FortiSwitch 108E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
+| FS-108E-POE | FortiSwitch 108E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
 | FS-108F | FortiSwitch 108F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-108F-FPOE | FortiSwitch 108F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-108F-POE | FortiSwitch 108F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-110G-FPOE | FortiSwitch 110G-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-124E | FortiSwitch 124E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-124E-FPOE | FortiSwitch 124E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-124E-POE | FortiSwitch 124E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-124E | FortiSwitch 124E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-124E-FPOE | FortiSwitch 124E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-124E-POE | FortiSwitch 124E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
 | FS-124F | FortiSwitch 124F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-124F-FPOE | FortiSwitch 124F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-124F-POE | FortiSwitch 124F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
@@ -338,8 +338,8 @@ No general release list here names this model, the vendor names only other model
 | FS-124G-FPOE | FortiSwitch 124G-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-S124G | FortiSwitch S124G | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-S124G-FPOE | FortiSwitch S124G-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-148E | FortiSwitch 148E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-148E-POE | FortiSwitch 148E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-148E | FortiSwitch 148E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-148E-POE | FortiSwitch 148E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
 | FS-148F | FortiSwitch 148F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-148F-FPOE | FortiSwitch 148F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-148F-POE | FortiSwitch 148F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
@@ -356,42 +356,42 @@ No general release list here names this model, the vendor names only other model
 | FS-324G-FPOE-1G | FortiSwitch 324G-FPOE-1G | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-348G | FortiSwitch 348G | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-348G-FPOE | FortiSwitch 348G-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-424D | FortiSwitch 424D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-424D-FPOE | FortiSwitch 424D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-424D-POE | FortiSwitch 424D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-424D | FortiSwitch 424D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
+| FS-424D-FPOE | FortiSwitch 424D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
+| FS-424D-POE | FortiSwitch 424D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
 | FS-424E | FortiSwitch 424E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-424E-FIBER | FortiSwitch 424E-FIBER | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-424E-FPOE | FortiSwitch 424E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-424E-POE | FortiSwitch 424E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-M426E-FPOE | FortiSwitch M426E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-448D | FortiSwitch 448D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-448D-FPOE | FortiSwitch 448D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-448D-POE | FortiSwitch 448D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-448D | FortiSwitch 448D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
+| FS-448D-FPOE | FortiSwitch 448D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
+| FS-448D-POE | FortiSwitch 448D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
 | FS-448E | FortiSwitch 448E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-448E-FPOE | FortiSwitch 448E-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-448E-POE | FortiSwitch 448E-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-524D | FortiSwitch 524D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-524D-FPOE | FortiSwitch 524D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-548D | FortiSwitch 548D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-548D-FPOE | FortiSwitch 548D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-524D | FortiSwitch 524D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-524D-FPOE | FortiSwitch 524D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-548D | FortiSwitch 548D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
+| FS-548D-FPOE | FortiSwitch 548D-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.6.8, and the newest branch is FortiSwitchOS 8.0. |
 | FS-624F | FortiSwitch 624F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-624F-FPOE | FortiSwitch 624F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-648F | FortiSwitch 648F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-648F-FPOE | FortiSwitch 648F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-1024D | FortiSwitch 1024D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-1024D | FortiSwitch 1024D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
 | FS-1024E | FortiSwitch 1024E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-T1024E | FortiSwitch T1024E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-T1024F-FPOE | FortiSwitch T1024F-FPOE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-1048D | FortiSwitch 1048D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-1048D | FortiSwitch 1048D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
 | FS-1048E | FortiSwitch 1048E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-1048G | FortiSwitch 1048G | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-2048F | FortiSwitch 2048F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FS-3032D | FortiSwitch 3032D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FS-3032D | FortiSwitch 3032D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.0.12, and the newest branch is FortiSwitchOS 8.0. |
 | FS-3032E | FortiSwitch 3032E | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FS-3032G | FortiSwitch 3032G | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FSR-108F | FortiSwitch Rugged 108F | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FSR-112D-POE | FortiSwitch Rugged 112D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FSR-112D-POE | FortiSwitch Rugged 112D-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
 | FSR-112F-POE | FortiSwitch Rugged 112F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
-| FSR-124D | FortiSwitch Rugged 124D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
+| FSR-124D | FortiSwitch Rugged 124D | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). Not on a current branch: its newest release is FortiSwitchOS 7.4.10, and the newest branch is FortiSwitchOS 8.0. |
 | FSR-216F-POE | FortiSwitch Rugged 216F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |
 | FSR-424F-POE | FortiSwitch Rugged 424F-POE | Fortinet has no generally available ML-KEM key exchange for FortiSwitch yet. Announced or in preview: FortiSwitch (FortiSwitchOS). |

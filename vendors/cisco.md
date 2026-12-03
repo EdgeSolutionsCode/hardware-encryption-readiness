@@ -6,6 +6,8 @@ Category: Network security, Networking. Scope: Cisco networking and security pro
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/cisco.csv](../data/vendors/cisco.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Cisco part numbers](cisco-part-numbers.md).
+
 ## Available now
 
 ### Cisco 8000 Series Secure Routers (IOS XE)

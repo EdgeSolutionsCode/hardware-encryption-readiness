@@ -1564,9 +1564,10 @@ def reached_features(features, rows):
     return found
 
 
-def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=()):
+def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
-    model that has no general release, and are mentioned when they add the feature earlier."""
+    model that has no general release, and are mentioned when they add the feature earlier. current maps each
+    product line and software to the newest branch any model runs on a general release."""
     out = OrderedDict((c, "") for c in PARTS_COLUMNS)
     out.update({"Vendor": vendor_name, "Part number": part["part_number"], "Kind": label(PART_KIND, part["kind"]),
                 "Model": part["model"], "Model name": part["model_name"], "Model family": part["model_family"],
@@ -1632,8 +1633,14 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         out.update({"Answer": "replace", "Release source": newest["source_url"], "PQC source": first["source_url"],
                     "PQC feature": "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
                                                 algorithm_text(first) or first["algorithms"])})
-        out["Why"] = ("The newest %s whose supported-model list names this model is %s; ML-KEM key exchange "
-                      "starts at %s %s." % (software, newest["last_release"], software, first["min_version"]))
+        if newest["source_url"] == part["lifecycle_url"]:
+            # No supported-model list covers an older model; the vendor's lifecycle page names its last release.
+            out["Why"] = ("The %s lifecycle page names %s %s as the last release for this model; ML-KEM key "
+                          "exchange starts at %s %s." % (vendor_name, software, newest["last_release"], software,
+                                                          first["min_version"]))
+        else:
+            out["Why"] = ("The newest %s whose supported-model list names this model is %s; ML-KEM key exchange "
+                          "starts at %s %s." % (software, newest["last_release"], software, first["min_version"]))
         support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
             " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
             if lifecycle_text(part) else "")
@@ -1668,6 +1675,23 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             out["Why"] += " Announced or in preview: %s." % name_list(
                 unique(f["model_or_series"] or f["product_line"] for f in planned))
             out["PQC source"] = planned[0]["source_url"]
+    current = current or {}
+    runs = unique((r["product_line"], r["software"]) for r in general if (r["product_line"], r["software"]) in current)
+    if runs and not any(current[(r["product_line"], r["software"])] == r["branch"] for r in general):
+        # A model left behind on every software it runs is less likely to get a later release.
+        out["_not_current"] = True
+        mine = unique("%s %s" % (s, max((r["last_release"] for r in general if r["software"] == s), key=version_key))
+                      for _, s in runs)
+        out["Why"] += " Not on a current branch: its newest %s %s, and the newest %s %s." % (
+            "release is" if len(mine) == 1 else "releases are", name_list(mine),
+            "branch is" if len(runs) == 1 else "branches are",
+            name_list(["%s %s" % (s, current[(line, s)]) for line, s in runs]))
+        dates = [("End of sale", part["end_of_sale"]), ("end of support", part["end_of_support"])]
+        dates = ["%s %s" % d for d in dates if d[1]]
+        if dates:
+            out["Why"] += " %s." % "; ".join(dates)
+        out["What to do"] = ("Ask the vendor whether a release with an ML-KEM key exchange will support this model; "
+                             "it is not on a current branch.")
     return out
 
 
@@ -1685,6 +1709,11 @@ def part_answers(registry, data, catalog, releases):
         # first of them decides whether a model's newest release is too old.
         kem_all = [r for r in data.get(slug, []) if r["availability"] == "ga" and r["pqc_key_exchange"] == "yes"
                    and version_key(r["min_version"])]
+        current = {}
+        for r in releases.get(slug, []):
+            line = (r["product_line"], r["software"])
+            if r["build"] == "general" and version_key(r["branch"]) > version_key(current.get(line, "")):
+                current[line] = r["branch"]
         general, specific = [], {}
         for r in data.get(slug, []):
             named = named_models(r, keys, all_models)
@@ -1699,7 +1728,7 @@ def part_answers(registry, data, catalog, releases):
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned, kem_all))
+                                   registry[slug]["vendor"], planned, kem_all, current))
     return out
 
 
@@ -1731,7 +1760,7 @@ def parts_page(slug, entry, answers):
                                                                 "Newest release", "Limits"]),
                 ("replace", "Needs replacement", ["Model", "Model name", "Part numbers", "Newest release",
                                                   "End of support"]),
-                ("unknown", "Unknown", ["Model", "Model name", "Part numbers", "Why"])]
+                ("unknown", "Unknown", ["Model", "Model name", "Part numbers", "End of sale", "Why"])]
     for answer, title, columns in sections:
         groups = [g for g in by_model.values() if g[0]["Answer"] == answer]
         if not groups:
@@ -1742,10 +1771,15 @@ def parts_page(slug, entry, answers):
             rows.append({"Model": g[0]["Model"], "Model name": g[0]["Model name"],
                          "Part numbers": name_list(parts, limit=3) if parts else "",
                          "PQC release": g[0]["PQC release"], "Newest release": g[0]["Newest release"],
-                         "Limits": g[0]["Limits"], "End of support": g[0]["End of support"], "Why": g[0]["Why"]})
+                         "Limits": g[0]["Limits"], "End of sale": g[0]["End of sale"],
+                         "End of support": g[0]["End of support"], "Why": g[0]["Why"]})
         # A column with nothing in it for this vendor, such as gated end-of-support dates, is left out.
         columns = [c for c in columns if c == "Model" or any(r[c] for r in rows)]
-        out += ["## %s (%d models)" % (title, model_counts[answer]), "", PART_ANSWER[answer]["meaning"], "",
+        behind = sum(1 for g in groups if g[0].get("_not_current"))
+        meaning = PART_ANSWER[answer]["meaning"] + (
+            " %d of these models are not on a current branch: their newest release is on an older branch than "
+            "the newest one for their software." % behind if behind else "")
+        out += ["## %s (%d models)" % (title, model_counts[answer]), "", meaning, "",
                 "| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
         out += ["| " + " | ".join(md(r[c]) for c in columns) + " |" for r in rows]
         out.append("")
