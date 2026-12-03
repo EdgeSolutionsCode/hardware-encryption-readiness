@@ -33,7 +33,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
   What to do: Use PQC Labs only to practice issuing and installing test PQC certificates, and ask Sectigo which algorithms it currently issues.
   **Claim check:** The PQC Labs page says 'NIST's full PQC standards' and does not list the algorithms the sandbox issues. Hybrid is mentioned only under the SCM planning text.
   Vendor's wording: Not listed. Page names ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) as NIST standards but not which the sandbox issues
-  Notes: Sandbox 'isolated from live systems' for generating post-quantum certificates 'signed by the PQC private CA' in line with x509v3. The page says 'Create your PQC Labs account today!' (account at pqclabs.sectigo.com; ) and does not say whether it is free. The February 6, 2025 press release describes issuing pure PQC certificates and says production use is 'eventual'. Keys are stored with Crypto4A HSMs. No release notes or algorithm list for PQC Labs were found.
+  Notes: Sandbox 'isolated from live systems' for generating post-quantum certificates 'signed by the PQC private CA' in line with x509v3. The page says 'Create your PQC Labs account today!' (account at pqclabs.sectigo.com) and does not say whether it is free. The February 6, 2025 press release describes issuing pure PQC certificates and says production use is 'eventual'. Keys are stored with Crypto4A HSMs. No release notes or algorithm list for PQC Labs were found.
   [Source, vendor docs](https://www.sectigo.com/quantum-labs-pqc) · [Announcement](https://www.sectigo.com/resource-library/sectigo-unveils-pqc-labs-first-postquantum-cryptographic-sandbox)
 
 ## Detection tooling

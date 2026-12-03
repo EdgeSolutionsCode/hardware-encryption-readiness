@@ -331,7 +331,12 @@ RESEARCH_CLASSES = (
         r"|\bsitemaps?\b|\bscanned (?:all|every|\d)|\b(?:docs?|pages|sources|documents|sites?|URLs?) scanned\b"
         r"|\bgrep(?:ped|ping|s)?\b|\b(?:zero|no) hits\b|\bno matches\b|\blooked (?:at|for|through|up)\b"
         r"|\btext-extract\w*|\b(?:text|PDF) extraction\b|\bextracted (?:page )?text\b|\btext (?:was|were) extracted\b"
-        r"|\bdownloaded (?:PDF|copy|file)\b", re.I)),
+        r"|\bdownloaded (?:PDF|copy|file)\b"
+        r"|\b(?:page|content|text|copy)(?: content)? (?:was|were|is) (?:partly )?truncated\b|\btruncated in (?:the )?(?:\w+ )?text\b"
+        r"|\bnot (?:been )?reviewed\b|\breviewed (?:in full|against)\b|\b(?:in|as of|for|during) this check\b"
+        r"|\b(?:no )?content read\b|\bnot tried\b|\breturned only\b|\bURL patterns?\b|\bnot located\b"
+        r"|\b(?:could not|couldn't|cannot|can't) (?:be )?locate[d]?\b|\bverified by (?:a )?packet capture\b"
+        r"|\b30[0-8][- ]redirect\w*", re.I)),
     ("first person", "data", re.compile(r"\b(?:[Ww]e|[Oo]urs?|us)\b")),
     ("process marker", "everywhere", re.compile(
         r"\bround[- ][1-9]\b|\bthis round\b|\baddendum\b|\bwording (?:note|check)s?\b", re.I)),

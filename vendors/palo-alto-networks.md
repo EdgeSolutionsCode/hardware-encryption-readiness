@@ -136,7 +136,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 - **Other**. Announced (July 16, 2026). Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. How to get it: not stated.
   What to do: The vendor has only stated an intent to add PQC to Prisma SASE with no version or date; ask the vendor about Prisma Access.
   **Claim check:** The Jul 16, 2026 blog says PQC is being embedded as 'a native pillar of the Prisma SASE fabric' with no version, date or algorithm and does not name Prisma Access, while the GlobalProtect gateway page says IKEv2 (used for GlobalProtect PQC) is not supported on Prisma Access.
-  Notes: Jul 16, 2026 vendor blog (with a carrier partner) says the vendor is embedding PQC as a native pillar of the Prisma SASE fabric. No dates, versions or algorithms; Prisma Access is not named in the content read. Public statement of intent only.
+  Notes: Jul 16, 2026 vendor blog (with a carrier partner) says the vendor is embedding PQC as a native pillar of the Prisma SASE fabric. No dates, versions or algorithms; The blog does not name Prisma Access. Public statement of intent only.
   [Source, vendor announcement](https://www.paloaltonetworks.com/blog/2026/07/palo-alto-networks-and-att-delivering-quantum-resilient-sase-fabric.md/)
 
 ### Quantum-Safe Security (Strata Cloud Manager)

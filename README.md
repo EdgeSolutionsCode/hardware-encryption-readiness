@@ -61,8 +61,8 @@ More: [government guidance](docs/government-guidance.md), [where to start](docs/
 <!-- BEGIN GENERATED: status-counts -->
 | Status | Vendors | Meaning |
 |---|---|---|
-| Shipping in part | 67 | At least one generally available product has a PQC feature. Detection tooling does not count. |
-| Planned or in preview | 16 | No generally available PQC feature, but a preview or an announced plan. |
+| Shipping in part | 68 | At least one generally available product has a PQC feature. Detection tooling does not count. |
+| Planned or in preview | 15 | No generally available PQC feature, but a preview or an announced plan. |
 | Detection tooling only | 5 | Sells tooling that finds classical cryptography, but no PQC was found in the products themselves. |
 | No public position found | 51 | No PQC feature, plan or detection tooling found in public sources. |
 <!-- END GENERATED: status-counts -->
@@ -227,9 +227,9 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Check Point](vendors/check-point.md) | Network security | Shipping in part | 9 | 5 | 6 | [22 rows](data/vendors/check-point.csv) |
 | [Ciena](vendors/ciena.md) | Networking | Shipping in part | 2 | 3 |  | [10 rows](data/vendors/ciena.csv) |
 | [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 12 |  | [64 rows](data/vendors/cisco.csv) |
-| [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 16 | 1 | [21 rows](data/vendors/citrix.csv) |
+| [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 12 | 1 | [21 rows](data/vendors/citrix.csv) |
 | [Cloudflare](vendors/cloudflare.md) | Application delivery, Network security | Shipping in part | 13 | 3 |  | [25 rows](data/vendors/cloudflare.csv) |
-| [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 10 | 1 | [45 rows](data/vendors/cohesity.csv) |
+| [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 12 | 1 | [45 rows](data/vendors/cohesity.csv) |
 | [Commvault](vendors/commvault.md) | Backup | Shipping in part |  | 9 | 2 | [22 rows](data/vendors/commvault.csv) |
 | [CyberArk](vendors/cyberark.md) | Identity, Certificates | Shipping in part |  |  |  | [20 rows](data/vendors/cyberark.csv) |
 | [Delinea](vendors/delinea.md) | Identity | Shipping in part | 1 | 1 |  | [15 rows](data/vendors/delinea.csv) |
@@ -237,6 +237,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [DigiCert](vendors/digicert.md) | Certificates | Shipping in part | 1 |  |  | [31 rows](data/vendors/digicert.csv) |
 | [Elisity](vendors/elisity.md) | Network security | Shipping in part |  |  |  | [16 rows](data/vendors/elisity.csv) |
 | [Entrust](vendors/entrust.md) | Key management, Certificates | Shipping in part | 5 | 4 | 1 | [29 rows](data/vendors/entrust.csv) |
+| [Ericsson Cradlepoint](vendors/ericsson-cradlepoint.md) | Networking | Shipping in part | 2 |  | 6 | [27 rows](data/vendors/ericsson-cradlepoint.csv) |
 | [Everpure (formerly Pure Storage)](vendors/everpure.md) | Storage | Shipping in part | 1 |  |  | [13 rows](data/vendors/everpure.csv) |
 | [ExtraHop](vendors/extrahop.md) | Security operations | Shipping in part |  | 1 |  | [24 rows](data/vendors/extrahop.csv) |
 | [F5](vendors/f5.md) | Application delivery | Shipping in part | 14 | 2 | 2 | [50 rows](data/vendors/f5.csv) |
@@ -287,7 +288,6 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Arctic Wolf](vendors/arctic-wolf.md) | Security operations | Planned or in preview |  | 1 | 3 | [18 rows](data/vendors/arctic-wolf.csv) |
 | [BeyondTrust](vendors/beyondtrust.md) | Identity | Planned or in preview |  | 2 |  | [13 rows](data/vendors/beyondtrust.csv) |
 | [Bitdefender](vendors/bitdefender.md) | Endpoint security | Planned or in preview |  |  |  | [10 rows](data/vendors/bitdefender.csv) |
-| [Ericsson Cradlepoint](vendors/ericsson-cradlepoint.md) | Networking | Planned or in preview |  |  | 6 | [27 rows](data/vendors/ericsson-cradlepoint.csv) |
 | [GlobalSign](vendors/globalsign.md) | Certificates | Planned or in preview |  | 1 |  | [15 rows](data/vendors/globalsign.csv) |
 | [Hitachi Vantara](vendors/hitachi-vantara.md) | Storage | Planned or in preview |  |  |  | [15 rows](data/vendors/hitachi-vantara.csv) |
 | [Netskope](vendors/netskope.md) | Network security | Planned or in preview | 3 | 2 | 3 | [20 rows](data/vendors/netskope.csv) |
@@ -363,23 +363,23 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: method -->
-Across the 573 generally available PQC product rows (detection tooling left out):
+Across the 576 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 141, opt-in 251, not applicable 52, not stated 129.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 50, waiting on FIPS validation 26, not stated 455.
-- Algorithm family: lattice 393, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
-- Hybrid with a classical algorithm: yes 294, PQC only 159, not stated 120.
-- How installed gear gets it: turn on a setting 78, software update 378, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
-- Whether a later update can change the algorithm: by update 497, new hardware needed 14, not stated 62.
-- Where the PQC runs: hardware 64, software 319, not stated 190.
+- On by default or opt-in: on by default 141, opt-in 253, not applicable 52, not stated 130.
+- In FIPS mode: works in FIPS mode 42, off in FIPS mode 52, waiting on FIPS validation 26, not stated 456.
+- Algorithm family: lattice 396, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
+- Hybrid with a classical algorithm: yes 297, PQC only 159, not stated 120.
+- How installed gear gets it: turn on a setting 79, software update 380, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
+- Whether a later update can change the algorithm: by update 500, new hardware needed 14, not stated 62.
+- Where the PQC runs: hardware 64, software 321, not stated 191.
 
 Claim checks, where a claim about a product and the vendor's documentation differ: 401 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
 Key exchange across all 3039 product rows, including rows with no PQC feature:
 
-- Post-quantum ready: 284
-- Classical only: 391
-- Post-quantum, not ML-KEM: 28
+- Post-quantum ready: 286
+- Classical only: 387
+- Post-quantum, not ML-KEM: 30
 - Not applicable: 741
 - Not stated: 1595
 <!-- END GENERATED: method -->

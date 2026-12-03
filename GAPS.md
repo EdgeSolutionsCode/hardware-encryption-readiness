@@ -140,11 +140,12 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## Cohesity
 
-- No public PQC information found for NetBackup, NetBackup Appliance, NetBackup Flex, Cohesity Helios, Cohesity Data Cloud, Cohesity FortKnox, Cohesity appliances, Cohesity platform (FIPS modules), Veritas Backup Exec (now Arctera), Veritas Enterprise Vault (data compliance, now Arctera), Veritas Alta, NetBackup IT Analytics (formerly Veritas APTARE IT Analytics) and 11 more. Is PQC supported or planned, and from which release?
-- NetBackup, Backup transport: please confirm the first release that has it, whether PQC runs in hardware or software, and its throughput cost, which algorithms and whether ML-KEM sets the session keys.
+- No public PQC information found for NetBackup, NetBackup Appliance, Cohesity Helios, Cohesity Data Cloud, Cohesity FortKnox, Cohesity appliances, Cohesity platform (FIPS modules), Veritas Backup Exec (now Arctera), Veritas Enterprise Vault (data compliance, now Arctera), Veritas Alta, NetBackup Flex, NetBackup IT Analytics (formerly Veritas APTARE IT Analytics) and 11 more. Is PQC supported or planned, and from which release?
+- NetBackup, Backup transport: please confirm the first release that has it and whether PQC runs in hardware or software, and its throughput cost.
+- NetBackup Flex, Backup transport: please confirm the first release that has it.
 - Cohesity DataProtect, TLS: please confirm a target release or date and how installed gear gets it.
 - Cohesity platform (company strategy), Other: please confirm how installed gear gets it.
-- NetBackup use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
+- NetBackup and NetBackup Flex use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
 
 ## Commvault
 
@@ -209,6 +210,13 @@ For each vendor: the products with no public PQC information found, details behi
 - Entrust PKI as a Service (PKIaaS), Other: please confirm whether it is on by default, how it behaves in FIPS mode, whether PQC runs in hardware or software, and its throughput cost and how installed gear gets it.
 - Cryptographic Security Platform Vault (formerly KeyControl), Other: please confirm how it behaves in FIPS mode, whether it runs hybrid, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
 - Cryptographic Security Platform Vault (formerly KeyControl), TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
+
+## Ericsson Cradlepoint
+
+- No public PQC information found for NetCloud OS (NCOS), Cryptographic modules (FIPS 140-3), NetCloud Manager (NCM), NetCloud Exchange (NCX) Secure Connect and Service Gateway, NetCloud Exchange (NCX) SD-WAN, NetCloud Exchange (NCX) ZTNA, NetCloud SASE, E-series enterprise routers, R-series routers, S-series and IBR branch/mobile routers, AER series routers, W-series WWAN adapters and 2 more. Is PQC supported or planned, and from which release?
+- NetCloud OS (NCOS), IPsec / IKEv2: please confirm whether PQC runs in hardware or software, and its throughput cost.
+- NetCloud OS (NCOS), SSH: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
+- Ericsson corporate statement (not Cradlepoint-specific), Other: please confirm how installed gear gets it.
 
 ## Everpure (formerly Pure Storage)
 
@@ -705,11 +713,6 @@ For each vendor: the products with no public PQC information found, details behi
 
 - No public PQC information found for GravityZone Business Security Enterprise / Endpoint security agent (BEST), GravityZone Control Center (cloud console), GravityZone Security Server, GravityZone Extended Email Security, GravityZone Full Disk Encryption, GravityZone XDR / MDR (Extended Detection and Response, MDR PLUS), GravityZone PHASR (Proactive Hardening and Attack Surface Reduction), GravityZone Cloud Workload Security / Security for Storage / Patch Management and Bitdefender FIPS 140 validation (GravityZone modules). Is PQC supported or planned, and from which release?
 - GravityZone (portfolio-wide), Other: please confirm how installed gear gets it.
-
-## Ericsson Cradlepoint
-
-- No public PQC information found for NetCloud OS (NCOS), Cryptographic modules (FIPS 140-3), NetCloud Manager (NCM), NetCloud Exchange (NCX) Secure Connect and Service Gateway, NetCloud Exchange (NCX) SD-WAN, NetCloud Exchange (NCX) ZTNA, NetCloud SASE, E-series enterprise routers, R-series routers, S-series and IBR branch/mobile routers, AER series routers, W-series WWAN adapters and 2 more. Is PQC supported or planned, and from which release?
-- Ericsson corporate statement (not Cradlepoint-specific), Other: please confirm how installed gear gets it.
 
 ## GlobalSign
 
