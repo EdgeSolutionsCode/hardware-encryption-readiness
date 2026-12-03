@@ -53,6 +53,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 | [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
+| [NetApp](vendors/netapp-part-numbers.md) | 79 | 79 | 45 | 18 | 16 |
 | [Nokia](vendors/nokia-part-numbers.md) | 78 | 78 |  |  | 78 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |
 | [Thales](vendors/thales-part-numbers.md) | 38 | 56 | 22 | 10 | 6 |
@@ -298,7 +299,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Lenovo](vendors/lenovo.md) | Servers, Storage | Shipping in part | 4 | 6 |  | [24 rows](data/vendors/lenovo.csv) |
 | [Microsoft](vendors/microsoft.md) | Operating systems, Cloud | Shipping in part | 12 | 9 | 7 | [115 rows](data/vendors/microsoft.csv) |
 | [Mozilla Firefox and NSS](vendors/mozilla-firefox-nss.md) | Libraries and clients | Shipping in part | 9 | 5 | 2 | [23 rows](data/vendors/mozilla-firefox-nss.csv) |
-| [NetApp](vendors/netapp.md) | Storage | Shipping in part | 2 | 6 | 4 | [23 rows](data/vendors/netapp.csv) |
+| [NetApp](vendors/netapp.md) | Storage | Shipping in part | 2 | 6 | 4 | [24 rows](data/vendors/netapp.csv) |
 | [Netwrix](vendors/netwrix.md) | Identity, Data security | Shipping in part |  |  | 1 | [22 rows](data/vendors/netwrix.csv) |
 | [Nokia](vendors/nokia.md) | Networking | Shipping in part | 2 | 19 |  | [23 rows](data/vendors/nokia.csv) |
 | [NVIDIA](vendors/nvidia.md) | Networking, Servers | Shipping in part |  | 2 | 6 | [28 rows](data/vendors/nvidia.csv) |
@@ -410,13 +411,13 @@ Across the 578 generally available PQC product rows (detection tooling left out)
 
 Claim checks, where a claim about a product and the vendor's documentation differ: 398 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3036 product rows, including rows with no PQC feature:
+Key exchange across all 3037 product rows, including rows with no PQC feature:
 
 - Post-quantum ready: 288
 - Classical only: 387
 - Post-quantum, not ML-KEM: 30
 - Not applicable: 741
-- Not stated: 1590
+- Not stated: 1591
 <!-- END GENERATED: method -->
 
 The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](docs/COLLECTING.md) is the recipe for adding or refreshing a vendor.

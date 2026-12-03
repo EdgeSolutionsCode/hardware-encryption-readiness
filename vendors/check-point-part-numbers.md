@@ -24,10 +24,10 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 | 3200 | 3200 Security Gateway | CPAP-SG3200-NGTP-SSD and CPAP-SG3200-NGTX-SSD | Gaia 82.0 | Gaia 82.0 |
 | 3600 | Quantum 3600 Security Gateway | CPAP-SG3600-SNBT | Gaia 82.0 | Gaia 82.20 |
 | 3800 | Quantum 3800 Security Gateway | CPAP-SG3800-SNBT | Gaia 82.0 | Gaia 82.20 |
-| 3920 | Quantum Force 3920 | CPAP-SG3920-SNBT | Gaia 82.10 | Gaia 82.20 |
-| 3950 | Quantum Force 3950 | CPAP-SG3950-SNBT | Gaia 82.10 | Gaia 82.20 |
-| 3970 | Quantum Force 3970 | CPAP-SG3970-SNBT | Gaia 82.10 | Gaia 82.20 |
-| 3980 | Quantum Force 3980 | CPAP-SG3980-SNBT | Gaia 82.10 | Gaia 82.20 |
+| 3920 | Quantum Force 3920 | CPAP-SG3920-SNBT | Gaia R82.10 | Gaia 82.20 |
+| 3950 | Quantum Force 3950 | CPAP-SG3950-SNBT | Gaia R82.10 | Gaia 82.20 |
+| 3970 | Quantum Force 3970 | CPAP-SG3970-SNBT | Gaia R82.10 | Gaia 82.20 |
+| 3980 | Quantum Force 3980 | CPAP-SG3980-SNBT | Gaia R82.10 | Gaia 82.20 |
 | 5100 | 5100 Security Gateway | CPAP-SG5100-NGTP, CPAP-SG5100-NGTX, CPAP-SG5100-NGTP-HPP and 1 more | Gaia 82.0 | Gaia 82.0 |
 | 5200 | 5200 Security Gateway | CPAP-SG5200-NGTP, CPAP-SG5200-NGTX, CPAP-SG5200-NGTP-HPP and 1 more | Gaia 82.0 | Gaia 82.0 |
 | 5400 | 5400 Security Gateway | CPAP-SG5400-NGTP, CPAP-SG5400-NGTX, CPAP-SG5400-NGTP-HPP and 1 more | Gaia 82.0 | Gaia 82.0 |

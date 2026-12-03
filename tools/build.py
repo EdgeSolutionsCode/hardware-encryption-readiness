@@ -1565,6 +1565,15 @@ def reached_features(features, rows):
     return found
 
 
+def lifecycle_release(software, release, rel_row, current):
+    """What a lifecycle page says of a model's release: the last one, when the product line has a newer branch
+    the model is not on, or else only the newest one it lists."""
+    newest_branch = (current or {}).get((rel_row["product_line"], rel_row["software"]), ("",))[0]
+    if newest_branch and version_key(rel_row["branch"]) < version_key(newest_branch):
+        return "names %s %s as the last release for this model" % (software, release), True
+    return "lists %s %s as the newest release for this model" % (software, release), False
+
+
 def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier. current maps each
@@ -1615,6 +1624,14 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
                    "vendor lists it for a special build of %s %s." % (software, f["min_version"], area, software,
                                                                      version))
             prefix = "This model runs only a special build of %s %s or later so far. " % (software, version)
+        elif rel_row["source_url"] == part["lifecycle_url"]:
+            # The vendor's lifecycle page, not a supported-model list, names the release for this model.
+            text, last = lifecycle_release(software, version, rel_row, current)
+            why = ("%s %s %s an ML-KEM key exchange for %s, and the %s lifecycle page %s (%s)." % (
+                software, f["min_version"], "adds" if version == f["min_version"] else "added", area, vendor_name,
+                text, rel_row["source_url"]))
+            prefix = "%s %s is the last release for this model. " % (software, version) if last else (
+                "" if version == f["min_version"] else "This model needs %s %s or later. " % (software, version))
         elif version == f["min_version"]:
             why = "%s %s adds an ML-KEM key exchange for %s, and its supported-model list names this model." % (
                 software, version, area)
@@ -1627,6 +1644,12 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             why += " The vendor also lists this model for a special build of %s %s." % (
                 kem_special[0][2]["software"], kem_special[0][0])
         out["Why"] = why + state.get(f["default_state"], "")
+        if f["fips_interaction"] == "not-in-fips-mode":
+            out["Why"] += " It is off while FIPS mode is on."
+        if kem and newest is not rel_row and newest["source_url"] == part["lifecycle_url"]:
+            out["Why"] += " The %s lifecycle page %s (%s)." % (
+                vendor_name, lifecycle_release(newest["software"], newest["last_release"], newest, current)[0],
+                newest["source_url"])
         out["What to do"] = prefix + f["customer_action"]
         return out
     kem_lines = [f for f in kem_all if f["product_line"] in lines] or [
@@ -1744,7 +1767,7 @@ def part_answers(registry, data, catalog, releases):
                 general.append(r)
         for part in rows:
             mine = specific.get(part["model"], [])
-            features = [r for r in general + mine if r["availability"] == "ga" and has_pqc_feature(r)
+            features = [r for r in mine + general if r["availability"] == "ga" and has_pqc_feature(r)
                         and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]

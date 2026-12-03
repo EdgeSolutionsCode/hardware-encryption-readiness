@@ -6,6 +6,8 @@ Category: Storage.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/netapp.csv](../data/vendors/netapp.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [NetApp part numbers](netapp-part-numbers.md).
+
 ## Available now
 
 ### ONTAP
@@ -75,3 +77,4 @@ No public PQC statement was found for these vendors. That does not mean the vend
 - **E-Series / SANtricity (E-Series (EF-series, SANtricity OS))**: SANtricity 12.10 and 12.0 release notes list no PQC feature; the only TLS-related item is a server certificate SAN character restriction. No NetApp E-Series PQC page was found. [Source, vendor docs](https://docs.netapp.com/us-en/e-series-santricity/whats-new.html)
 - **BlueXP / NetApp Console (BlueXP / NetApp Console (SaaS and connector))**: No BlueXP or NetApp Console PQC statement found. TechTarget (April 29, 2025) mentions BlueXP only for ransomware updates, not PQC.
 - **NetApp Trident (Trident (Kubernetes CSI))**: No public NetApp Trident PQC statement was found.
+- **SANtricity (SANtricity OS on E-Series and EF-Series systems)**: NetApp's What's new pages for SANtricity OS 12.10, 12.0 and 11.90 list no ML-KEM, ML-DSA or other post-quantum feature. This row covers those three releases only. [Source, vendor docs](https://docs.netapp.com/us-en/e-series/whats-new.html)

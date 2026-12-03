@@ -493,7 +493,7 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## NetApp
 
-- No public PQC information found for ONTAP (SMB/CIFS data path), ONTAP (NFS over TLS), ONTAP (S3 object protocol), ONTAP, ONTAP (kernel crypto module CryptoMod 3.0), ONTAP (data at rest: NVE/NSE/aggregate encryption), ONTAP Select / Cloud Volumes ONTAP, StorageGRID, StorageGRID (kernel crypto module), E-Series / SANtricity, BlueXP / NetApp Console and NetApp Trident. Is PQC supported or planned, and from which release?
+- No public PQC information found for ONTAP (SMB/CIFS data path), ONTAP (NFS over TLS), ONTAP (S3 object protocol), ONTAP, ONTAP (kernel crypto module CryptoMod 3.0), ONTAP (data at rest: NVE/NSE/aggregate encryption), ONTAP Select / Cloud Volumes ONTAP, StorageGRID, StorageGRID (kernel crypto module), E-Series / SANtricity, BlueXP / NetApp Console, NetApp Trident and 1 more. Is PQC supported or planned, and from which release?
 - ONTAP, TLS: please confirm whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - ONTAP, IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - ONTAP, Management plane: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
