@@ -43,7 +43,7 @@ Vendors publish PQC support per software release, not per part number. For the v
 | replace | The newest release whose supported-model list names the model is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on. The answer gives the end-of-support date where it is public, and otherwise links the vendor's lifecycle page. |
 | unknown | No general release list here names the model, or the vendor has no released ML-KEM key exchange for that product line. |
 
-Part numbers come from the vendor's datasheets; a model with no public part number is listed by its model code. Fortinet's end-of-sale and end-of-support dates are behind its support portal, so the Fortinet answers link that page instead of giving dates.
+Part numbers come from each vendor's public pages: its datasheets, ordering guides, end-of-sale and end-of-life notices, knowledge-base articles and hardware guides; each catalog row cites its page. A model with no public part number is listed by its model code. Fortinet's end-of-sale and end-of-support dates are behind its support portal, so the Fortinet answers link that page instead of giving dates.
 
 <!-- BEGIN GENERATED: part-numbers -->
 | Vendor | Models | Part numbers and models | Update | Replace | Unknown |

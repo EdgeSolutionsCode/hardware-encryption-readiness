@@ -1854,8 +1854,17 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             out["Why"] += " " + first_sentence(f["notes"])
         planned = [f for f in planned if f["product_line"] in lines]
         if planned:
+            # A row with a first release names it, with its feature areas; one without names what it covers.
+            software_of = {r["product_line"]: r["software"] for r in rels}
+            areas = {}
+            for f in planned:
+                key = (rn(f["min_version"], software_of.get(f["product_line"], "")) if version_key(f["min_version"])
+                       else f["model_or_series"] or f["product_line"])
+                areas.setdefault(key, [])
+                if version_key(f["min_version"]):
+                    areas[key] = unique(areas[key] + [label(FEATURE_AREA, f["feature_area"])])
             out["Why"] += " Announced or in preview: %s." % name_list(
-                unique(f["model_or_series"] or f["product_line"] for f in planned))
+                ["%s (%s)" % (k, ", ".join(v)) if v else k for k, v in areas.items()])
             out["PQC source"] = planned[0]["source_url"]
     current = current or {}
     # A data sheet's minimum release says nothing about the newest branch's list.
