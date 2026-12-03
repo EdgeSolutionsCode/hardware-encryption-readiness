@@ -1,0 +1,1402 @@
+#!/usr/bin/env python3
+"""Validate the vendor files and rebuild the files generated from them.
+
+Standard library only; Python 3.8 or later.
+
+    python3 tools/build.py validate          check data/registry.csv and every vendor file
+    python3 tools/build.py fmt               rewrite vendor files in canonical CSV form
+    python3 tools/build.py build             validate, then rewrite every generated file,
+                                             including the vendor pages in vendors/
+    python3 tools/build.py check             validate, then fail if a generated file is stale
+    python3 tools/build.py gaps SLUG         print one vendor's open questions
+    python3 tools/build.py import FILE...    convert collector CSVs into vendor files
+
+Contributors edit data/vendors/<slug>.csv and run validate. Maintainers run build
+after merging. Field rules: docs/SCHEMA.md. Collection steps: docs/COLLECTING.md.
+"""
+
+import argparse
+import csv
+import datetime
+import io
+import re
+import sys
+from collections import Counter, OrderedDict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data" / "vendors"
+REGISTRY = ROOT / "data" / "registry.csv"
+README = ROOT / "README.md"
+VENDORS_CSV = ROOT / "vendors.csv"
+PRODUCTS_CSV = ROOT / "products.csv"
+GAPS_MD = ROOT / "GAPS.md"
+PAGES_DIR = ROOT / "vendors"
+SCHEMA_MD = ROOT / "docs" / "SCHEMA.md"
+
+# Columns of a vendor file. The first 27 are the collector format; the last two
+# are filled in the repo (pqc_algorithms by import or by hand). Import matches
+# collector files by header name, so their column order does not matter.
+COLUMNS = [
+    "vendor", "product_line", "model_or_series", "part_number", "hardware_generation",
+    "min_version", "feature_area", "algorithms", "default_state", "fips_interaction",
+    "availability", "announced_date", "source_url", "source_access", "checked_date",
+    "notes", "algorithm_family", "hybrid", "crypto_agility", "customer_action",
+    "source_type", "announcement_url", "kb_url", "upgrade_path",
+    "pqc_key_exchange", "implementation", "claim_check",
+    "pqc_algorithms", "partner_confirmed",
+]
+COLLECTOR_COLUMNS = COLUMNS[:27]
+BASE_COLUMNS = COLUMNS[:16]
+URL_COLUMNS = ("source_url", "announcement_url", "kb_url")
+REGISTRY_COLUMNS = ["slug", "vendor", "category", "domains", "scope"]
+
+
+def vocab(*rows):
+    return OrderedDict((value, {"label": label, "meaning": meaning}) for value, label, meaning in rows)
+
+
+FEATURE_AREA = vocab(
+    ("ipsec-ikev2", "IPsec / IKEv2", "Site-to-site VPN: IKEv2 key exchange and authentication."),
+    ("tls", "TLS", "TLS for services the product offers or proxies: web, API, load balancing, inspection, decryption."),
+    ("ssh", "SSH", "SSH key exchange, host keys or user authentication."),
+    ("macsec", "MACsec", "MACsec key agreement on network links."),
+    ("vpn-client", "VPN client", "Remote-access VPN: the client and the gateway it connects to."),
+    ("management-plane", "Management plane", "The product's own admin access: web UI, API and CLI sessions."),
+    ("firmware-signing", "Firmware signing", "Signatures on firmware, OS images or update packages."),
+    ("secure-boot", "Secure boot", "Signature checks in the boot chain."),
+    ("root-of-trust", "Root of trust", "The hardware or silicon root of trust that anchors those checks."),
+    ("data-at-rest", "Data at rest", "Stored-data encryption and the key exchange or key wrapping around it. AES-256 alone is not PQC."),
+    ("backup-transport", "Backup transport", "Backup data moving between backup components."),
+    ("crypto-inventory", "Crypto inventory", "Tooling that finds where classical cryptography is in use. Adds no PQC protection and does not count toward Shipping in part."),
+    ("other", "Other", "A PQC feature outside these areas, such as cryptographic libraries or Fibre Channel encryption. Say what it is in notes."),
+)
+DEFAULT_STATE = vocab(
+    ("on", "On by default", "Works after install or upgrade with no configuration."),
+    ("opt-in", "Opt-in", "Has to be enabled or configured."),
+    ("n/a", "Not applicable", "Nothing to switch on, or no PQC feature on this row."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+FIPS_INTERACTION = vocab(
+    ("compatible", "Works in FIPS mode", "The vendor says the feature works with FIPS mode on."),
+    ("not-in-fips-mode", "Off in FIPS mode", "FIPS mode turns the feature off or blocks it."),
+    ("pending-validation", "Waiting on FIPS validation", "The PQC code is outside the validated module, or the vendor holds it back until a validated version exists."),
+    ("n/a", "Not applicable", "No PQC feature on the row: nothing found, not supported, detection tooling, or only a mechanism such as preshared keys."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+AVAILABILITY = vocab(
+    ("ga", "Generally available", "In a released, supported version."),
+    ("preview", "Preview", "In a beta, preview, early-access or tech-preview release."),
+    ("announced", "Announced", "A public statement of plans only. Put the date or target release in announced_date."),
+    ("not-supported", "Not supported", "The vendor states this product, model or generation will not get the feature. Name the models and cite the statement."),
+    ("none-found", "None found", "Searched and found nothing public. This does not mean the vendor has no plan."),
+)
+NO_FEATURE = ("none-found", "not-supported")
+SOURCE_ACCESS = vocab(
+    ("public", "Public", "Anyone can read it without signing in."),
+    ("free-login", "Free account login", "Needs a free account anyone can create."),
+    ("partner-portal", "Partner portal", "Needs a reseller or partner login."),
+    ("customer-portal", "Customer support portal", "Needs a customer or support-contract login."),
+    ("nda", "NDA", "The vendor shares it only under a non-disclosure agreement."),
+    ("sales-contact", "Sales contact only", "The vendor says to ask sales or the account team."),
+    ("none-found", "None found", "No source found; source_url is empty."),
+)
+GATED_ACCESS = ("free-login", "partner-portal", "customer-portal", "nda", "sales-contact")
+ALGORITHM_FAMILY = vocab(
+    ("lattice", "Lattice", "ML-KEM, ML-DSA, FN-DSA and pre-standard Kyber, Dilithium, Falcon."),
+    ("hash-based", "Hash-based", "SLH-DSA, LMS, XMSS."),
+    ("code-based", "Code-based", "HQC and other code-based KEMs."),
+    ("mixed", "Mixed", "More than one family on the row."),
+    ("n/a", "Not applicable", "No PQC algorithm on the row, or a mechanism such as preshared keys."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+HYBRID = vocab(
+    ("yes", "Hybrid", "PQC combined with a classical algorithm, such as X25519MLKEM768."),
+    ("no", "PQC only", "PQC with no classical component."),
+    ("n/a", "Not applicable", "No PQC feature on the row."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+CRYPTO_AGILITY = vocab(
+    ("field-updatable", "Software or firmware update", "The algorithm can change through a software or firmware update."),
+    ("hardware-bound", "New hardware needed", "Changing the algorithm needs new hardware."),
+    ("n/a", "Not applicable", "No PQC feature on the row."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+SOURCE_TYPE = vocab(
+    ("vendor-docs", "Vendor docs", "The vendor's own documentation, release notes, datasheets or support pages."),
+    ("vendor-announcement", "Vendor announcement", "The vendor's blog, press release, news or event material."),
+    ("third-party", "Third party", "Anyone else: trade press, partners, resellers, standards bodies, NIST certificates."),
+)
+UPGRADE_PATH = vocab(
+    ("enable-setting", "Turn on a setting", "The installed version has it; a setting or policy turns it on."),
+    ("software-update", "Software update", "A software, OS or service update brings it."),
+    ("firmware-update", "Firmware update", "A firmware update brings it to installed hardware."),
+    ("replace-hardware", "New hardware needed", "Installed hardware will not get it; a newer model or generation is needed."),
+    ("end-of-life", "End of life", "The product or model is end-of-life or end-of-sale and will not get it."),
+    ("none-announced", "None announced", "The vendor has announced no way to get it."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+NO_UPGRADE = ("replace-hardware", "end-of-life")
+PQC_KEY_EXCHANGE = vocab(
+    ("yes", "Post-quantum ready", "Session keys come from ML-KEM, alone or in a hybrid with a classical algorithm."),
+    ("no", "Not post-quantum ready", "Session keys come from classical key exchange only, whatever the bulk cipher. "
+                                     "AES-256 over classical key exchange is not post-quantum ready."),
+    ("n/a", "Not applicable", "No key exchange on the row, such as firmware signing."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+IMPLEMENTATION = vocab(
+    ("hardware", "Hardware", "PQC runs in dedicated hardware, such as a crypto engine or ASIC."),
+    ("software", "Software", "PQC runs in software on general-purpose CPUs; it can cut throughput. Put published performance figures in notes."),
+    ("n/a", "Not applicable", "No PQC feature on the row."),
+    ("unknown", "Unknown", "The sources do not say."),
+)
+KEY_EXCHANGE_FAMILIES = ("lattice", "code-based")
+CATEGORY = vocab(
+    ("Networking", "Networking", "Switches, routers, wireless, optical, SD-WAN and WAN edge."),
+    ("Network security", "Network security", "Firewalls, VPN gateways and secure access."),
+    ("Application delivery", "Application delivery", "Load balancers, CDNs and web application firewalls."),
+    ("DNS and network services", "DNS and network services", "DNS, DHCP and IP address management."),
+    ("Servers", "Servers", "Server hardware and its management controllers."),
+    ("Storage", "Storage", "Block, file and object storage."),
+    ("Backup", "Backup", "Backup and recovery software, services and appliances."),
+    ("Virtualization", "Virtualization", "Hypervisors, hyperconverged platforms and virtual desktops."),
+    ("Operating systems", "Operating systems", "Server and client operating systems."),
+    ("Cloud", "Cloud", "Public cloud platforms and cloud services."),
+    ("Endpoint security", "Endpoint security", "Endpoint detection and response, antivirus and workload protection."),
+    ("Endpoint management", "Endpoint management", "Device management and IT operations tools."),
+    ("Security operations", "Security operations", "SIEM, managed detection and response, and security testing."),
+    ("Security tools", "Security tools", "Vulnerability, exposure and asset management."),
+    ("Data security", "Data security", "Data discovery, classification and protection."),
+    ("Email security", "Email security", "Email filtering and protection."),
+    ("Security awareness", "Security awareness", "Security training and phishing simulation."),
+    ("Identity", "Identity", "Identity providers, access management and privileged access."),
+    ("Key management", "Key management", "Hardware security modules, key managers and secrets managers."),
+    ("Certificates", "Certificates", "Certificate authorities, PKI and certificate lifecycle management."),
+    ("Libraries and clients", "Libraries and clients", "Cryptographic libraries, SSH, browsers and language runtimes."),
+    ("OT and IoT security", "OT and IoT security", "Industrial, IoT and medical device security."),
+    ("Physical security", "Physical security", "Cameras, sensors and access control."),
+    ("Healthcare technology", "Healthcare technology", "Clinical and healthcare systems."),
+    ("Messaging", "Messaging", "Secure messaging and collaboration."),
+    ("PCs and printers", "PCs and printers", "Business PCs and printers."),
+)
+STATUS = vocab(
+    ("shipping", "Shipping in part", "At least one generally available product has a PQC feature. Detection tooling does not count."),
+    ("plans", "Planned or in preview", "No generally available PQC feature, but a preview or an announced plan."),
+    ("detection", "Detection tooling only", "Sells tooling that finds classical cryptography, but no PQC was found in the products themselves."),
+    ("none", "No public position found", "No PQC feature, plan or detection tooling found in public sources."),
+)
+VOCABULARIES = OrderedDict([
+    ("feature_area", FEATURE_AREA), ("default_state", DEFAULT_STATE),
+    ("fips_interaction", FIPS_INTERACTION), ("availability", AVAILABILITY),
+    ("source_access", SOURCE_ACCESS), ("algorithm_family", ALGORITHM_FAMILY),
+    ("hybrid", HYBRID), ("crypto_agility", CRYPTO_AGILITY), ("source_type", SOURCE_TYPE),
+    ("upgrade_path", UPGRADE_PATH), ("pqc_key_exchange", PQC_KEY_EXCHANGE), ("implementation", IMPLEMENTATION),
+])
+# Columns that describe a PQC feature; n/a on a row with no PQC feature.
+FEATURE_DETAIL = ("algorithm_family", "hybrid", "crypto_agility", "fips_interaction", "implementation")
+
+# pqc_algorithms names: (family, hybrid, standing, meaning).
+# standing: standard | pre-standard (an older draft that does not interoperate
+# with the final standard) | not-nist (not a NIST standard) | mechanism.
+ALGORITHMS = OrderedDict([
+    ("ML-KEM-512", ("lattice", False, "standard", "ML-KEM parameter set 512 (FIPS 203).")),
+    ("ML-KEM-768", ("lattice", False, "standard", "ML-KEM parameter set 768 (FIPS 203).")),
+    ("ML-KEM-1024", ("lattice", False, "standard", "ML-KEM parameter set 1024 (FIPS 203).")),
+    ("ML-KEM", ("lattice", False, "standard", "ML-KEM, parameter set not stated.")),
+    ("X25519MLKEM768", ("lattice", True, "standard", "Hybrid TLS 1.3 group: X25519 plus ML-KEM-768.")),
+    ("SecP256r1MLKEM768", ("lattice", True, "standard", "Hybrid TLS 1.3 group: P-256 plus ML-KEM-768.")),
+    ("SecP384r1MLKEM1024", ("lattice", True, "standard", "Hybrid TLS 1.3 group: P-384 plus ML-KEM-1024.")),
+    ("mlkem768x25519-sha256", ("lattice", True, "standard", "Hybrid SSH key exchange: ML-KEM-768 plus X25519.")),
+    ("hybrid-ML-KEM", ("lattice", True, "standard", "Hybrid key exchange with ML-KEM; the exact combination is not named.")),
+    ("composite-ML-KEM", ("lattice", True, "standard", "Composite ML-KEM (IETF draft): ML-KEM bound to a classical algorithm.")),
+    ("ML-DSA-44", ("lattice", False, "standard", "ML-DSA parameter set 44 (FIPS 204).")),
+    ("ML-DSA-65", ("lattice", False, "standard", "ML-DSA parameter set 65 (FIPS 204).")),
+    ("ML-DSA-87", ("lattice", False, "standard", "ML-DSA parameter set 87 (FIPS 204).")),
+    ("ML-DSA", ("lattice", False, "standard", "ML-DSA, parameter set not stated.")),
+    ("HashML-DSA", ("lattice", False, "standard", "Pre-hash ML-DSA (FIPS 204).")),
+    ("composite-ML-DSA", ("lattice", True, "standard", "Composite ML-DSA (IETF draft): ML-DSA bound to a classical signature.")),
+    ("FN-DSA", ("lattice", False, "standard", "FN-DSA, the Falcon-based signature standard (FIPS 206).")),
+    ("SLH-DSA", ("hash-based", False, "standard", "SLH-DSA (FIPS 205); name the parameter set in notes.")),
+    ("LMS", ("hash-based", False, "standard", "LMS or HSS (NIST SP 800-208).")),
+    ("XMSS", ("hash-based", False, "standard", "XMSS (NIST SP 800-208).")),
+    ("XMSS^MT", ("hash-based", False, "standard", "XMSS^MT (NIST SP 800-208).")),
+    ("HQC", ("code-based", False, "standard", "HQC, the code-based KEM NIST selected in 2025.")),
+    ("Kyber-512", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
+    ("Kyber-768", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
+    ("Kyber-1024", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
+    ("Kyber", ("lattice", False, "pre-standard", "Kyber, parameter set not stated; does not interoperate with ML-KEM.")),
+    ("X25519Kyber768", ("lattice", True, "pre-standard", "Draft hybrid TLS group X25519Kyber768Draft00; does not interoperate with X25519MLKEM768.")),
+    ("Dilithium2", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
+    ("Dilithium3", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
+    ("Dilithium5", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
+    ("Dilithium", ("lattice", False, "pre-standard", "Dilithium, parameter set not stated; does not interoperate with ML-DSA.")),
+    ("Falcon", ("lattice", False, "pre-standard", "Round 3 Falcon; the standard version is FN-DSA.")),
+    ("SPHINCS+", ("hash-based", False, "pre-standard", "Round 3 SPHINCS+; does not interoperate with SLH-DSA.")),
+    ("FrodoKEM", ("lattice", False, "not-nist", "FrodoKEM; not a NIST standard.")),
+    ("NTRU-Prime", ("lattice", False, "not-nist", "NTRU Prime (sntrup761); not a NIST standard.")),
+    ("sntrup761x25519-sha512", ("lattice", True, "not-nist", "Hybrid SSH key exchange: sntrup761 plus X25519.")),
+    ("BIKE", ("code-based", False, "not-nist", "BIKE; not a NIST standard.")),
+    ("Classic-McEliece", ("code-based", False, "not-nist", "Classic McEliece; not a NIST standard.")),
+    ("PPK", ("n/a", False, "mechanism", "Post-quantum preshared keys for IKEv2 (RFC 8784); symmetric, no PQC algorithm.")),
+    ("QKD", ("n/a", False, "mechanism", "Quantum key distribution key delivery, such as ETSI GS QKD 014; not a PQC algorithm.")),
+])
+
+def is_key_exchange(token):
+    """True for key-establishment names (ML-KEM, Kyber, hybrid KEM groups, HQC and the like)."""
+    meaning = ALGORITHMS.get(token, ("", False, "", ""))
+    return meaning[0] in KEY_EXCHANGE_FAMILIES and not re.search(r"DSA|Dilithium|Falcon|SPHINCS|LMS|XMSS", token)
+
+
+FAMILY_EXAMPLES = {"lattice": "ML-KEM, ML-DSA", "hash-based": "SLH-DSA, LMS, XMSS", "code-based": "HQC"}
+
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+URL_RE = re.compile(r"^https?://[^\s/$.?#][^\s]*$")
+PARTNER_RE = re.compile(r"^(?P<org>[^;]+); (?P<role>[^;]+); (?P<date>\d{4}-\d{2}-\d{2}); (?P<issue>https://\S+)$")
+PRICE_RE = re.compile(r"[$€£¥]\s?\d|\b(?:USD|EUR|GBP)\s?\d", re.I)
+LEAK_PHRASES = ("company confidential", "strictly confidential", "confidential and proprietary",
+                "internal use only", "do not distribute", "not for distribution", "under nda:",
+                "partner tier", "deal registration", "edge solutions", "edge-solutions")
+EARLIEST_CHECK = datetime.date(2024, 1, 1)
+
+
+class Problems:
+    def __init__(self):
+        self.items = []
+
+    def add(self, where, message):
+        self.items.append("%s: %s" % (where, message))
+
+    def __bool__(self):
+        return bool(self.items)
+
+
+def rel(path):
+    try:
+        return str(Path(path).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+# ---------------------------------------------------------------- CSV I/O
+
+def csv_text(header, rows):
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(header)
+    for row in rows:
+        writer.writerow([row.get(c, "") for c in header])
+    return buf.getvalue()
+
+
+def read_csv(path):
+    text = Path(path).read_text(encoding="utf-8")
+    reader = csv.reader(io.StringIO(text))
+    try:
+        header = next(reader)
+    except StopIteration:
+        return text, [], []
+    rows = []
+    for line_no, values in enumerate(reader, start=2):
+        rows.append((line_no, values))
+    return text, header, rows
+
+
+def load_registry(problems):
+    where = rel(REGISTRY)
+    if not REGISTRY.exists():
+        problems.add(where, "missing")
+        return OrderedDict()
+    text, header, raw = read_csv(REGISTRY)
+    if header != REGISTRY_COLUMNS:
+        problems.add(where, "header must be: " + ",".join(REGISTRY_COLUMNS))
+        return OrderedDict()
+    registry = OrderedDict()
+    names = set()
+    for line_no, values in raw:
+        if len(values) != len(REGISTRY_COLUMNS):
+            problems.add("%s:%d" % (where, line_no), "expected %d values, found %d" % (len(REGISTRY_COLUMNS), len(values)))
+            continue
+        entry = dict(zip(REGISTRY_COLUMNS, values))
+        slug = entry["slug"]
+        if not SLUG_RE.match(slug):
+            problems.add("%s:%d" % (where, line_no), "slug %r: use lowercase letters, digits and single hyphens" % slug)
+        if slug in registry:
+            problems.add("%s:%d" % (where, line_no), "duplicate slug %r" % slug)
+        if not entry["vendor"].strip() or not entry["category"].strip():
+            problems.add("%s:%d" % (where, line_no), "vendor and category are required")
+        categories = split_list(entry["category"])
+        bad = [c for c in categories if c not in CATEGORY]
+        if bad or len(categories) > 3 or (categories and entry["category"] != "; ".join(categories)):
+            problems.add("%s:%d" % (where, line_no), "category %r: one to three of %s, separated by '; '"
+                         % (entry["category"], ", ".join(CATEGORY)))
+        for domain in split_list(entry["domains"]):
+            if not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}(/[A-Za-z0-9._~-]+)*$", domain):
+                problems.add("%s:%d" % (where, line_no), "domain %r: write a host name such as example.com" % domain)
+        key = entry["vendor"].strip().lower()
+        if key in names:
+            problems.add("%s:%d" % (where, line_no), "duplicate vendor %r" % entry["vendor"])
+        names.add(key)
+        registry[slug] = entry
+    canonical = csv_text(REGISTRY_COLUMNS, sorted(registry.values(), key=lambda e: e["slug"]))
+    if not problems and text != canonical:
+        problems.add(where, "not in canonical form (sorted by slug, LF line ends); run: python3 tools/build.py fmt")
+    return registry
+
+
+# ---------------------------------------------------------- algorithm names
+
+def split_list(value):
+    return [part.strip() for part in value.split(";") if part.strip()]
+
+
+def algorithm_family(tokens):
+    families = {ALGORITHMS[t][0] for t in tokens if t in ALGORITHMS and ALGORITHMS[t][0] != "n/a"}
+    if not families:
+        return None
+    return families.pop() if len(families) == 1 else "mixed"
+
+
+# Patterns that map the names collectors and vendors write onto pqc_algorithms.
+# Earlier patterns consume their text first, so a hybrid group is not also
+# read as a bare ML-KEM.
+_KEM = r"ml[\s_-]*kem"
+_DSA = r"ml[\s_-]*dsa"
+EXTRACTORS = [
+    (r"x25519[\s_+-]*" + _KEM + r"[\s_-]*768", lambda m: ["X25519MLKEM768"]),
+    (r"(?:secp256r1|p-?256)[\s_+-]*" + _KEM + r"[\s_-]*768", lambda m: ["SecP256r1MLKEM768"]),
+    (r"(?:secp384r1|p-?384)[\s_+-]*" + _KEM + r"[\s_-]*1024", lambda m: ["SecP384r1MLKEM1024"]),
+    (r"mlkem768x25519-sha256", lambda m: ["mlkem768x25519-sha256"]),
+    (r"sntrup761x25519-sha512", lambda m: ["sntrup761x25519-sha512"]),
+    (r"(?:x25519|x448|p-?256|p-?384|p-?521|secp\d+r1)[\s_+-]*" + _KEM + r"[\s_-]*\d+", lambda m: ["hybrid-ML-KEM"]),
+    (r"x25519[\s_+-]*(?:\+\s*)?kyber[\s_-]*768", lambda m: ["X25519Kyber768"]),
+    (r"composite[\s_-]*" + _KEM, lambda m: ["composite-ML-KEM"]),
+    (r"composite[\s_-]*" + _DSA, lambda m: ["composite-ML-DSA"]),
+    (r"hash[\s_-]*" + _DSA, lambda m: ["HashML-DSA"]),
+    (_KEM + r"[\s_-]*\(?\s*(?:512|768|1024)(?:\s*[/,]\s*(?:512|768|1024))*",
+     lambda m: ["ML-KEM-" + n for n in re.findall(r"512|768|1024", m.group(0))]),
+    (_KEM, lambda m: ["ML-KEM"]),
+    (_DSA + r"[\s_-]*\(?\s*(?:44|65|87)(?:\s*[/,]\s*(?:44|65|87))*",
+     lambda m: ["ML-DSA-" + n for n in re.findall(r"44|65|87", m.group(0))]),
+    (_DSA, lambda m: ["ML-DSA"]),
+    (r"fn[\s_-]*dsa", lambda m: ["FN-DSA"]),
+    (r"slh[\s_-]*dsa", lambda m: ["SLH-DSA"]),
+    (r"xmss\s*\^?\s*mt", lambda m: ["XMSS^MT"]),
+    (r"\bxmss\b", lambda m: ["XMSS"]),
+    (r"\blms\b|\bhss\b|leighton[\s-]*micali", lambda m: ["LMS"]),
+    (r"sphincs\+?", lambda m: ["SPHINCS+"]),
+    (r"\bhqc", lambda m: ["HQC"]),
+    (r"\bbike\b", lambda m: ["BIKE"]),
+    (r"classic[\s_-]*mceliece", lambda m: ["Classic-McEliece"]),
+    (r"frodo[\s_-]*kem", lambda m: ["FrodoKEM"]),
+    (r"ntru[\s_-]*prime|sntrup761", lambda m: ["NTRU-Prime"]),
+    (r"(?:crystals[\s_-]*)?kyber[\s_-]*(512|768|1024)", lambda m: ["Kyber-" + m.group(1)]),
+    (r"(?:crystals[\s_-]*)?kyber", lambda m: ["Kyber"]),
+    (r"(?:crystals[\s_-]*)?dilithium[\s_-]*([235])", lambda m: ["Dilithium" + m.group(1)]),
+    (r"(?:crystals[\s_-]*)?dilithium", lambda m: ["Dilithium"]),
+    (r"falcon", lambda m: ["Falcon"]),
+    (r"rfc\s*8784|post-quantum pre-?shared key|\bppk\b", lambda m: ["PPK"]),
+    (r"\bqkd\b|quantum key distribution", lambda m: ["QKD"]),
+]
+EXTRACTORS = [(re.compile(p, re.I), f) for p, f in EXTRACTORS]
+
+
+def extract_algorithms(text):
+    """Return pqc_algorithms names found in free text, in canonical order."""
+    work = text
+    found = []
+    for pattern, make in EXTRACTORS:
+        def take(m):
+            found.extend(make(m))
+            return " " * len(m.group(0))
+        work = pattern.sub(take, work)
+    if re.search(r"hybrid", text, re.I) and any(t.startswith("ML-KEM") for t in found) \
+            and not any(ALGORITHMS[t][1] for t in found):
+        found.append("hybrid-ML-KEM")
+    order = list(ALGORITHMS)
+    return sorted(set(found), key=order.index)
+
+
+# ------------------------------------------------------------- validation
+
+def check_text(where, column, value, problems):
+    if PRICE_RE.search(value):
+        problems.add(where, "%s looks like it holds a price; prices never go in this repo" % column)
+    lowered = value.lower()
+    for phrase in LEAK_PHRASES:
+        if phrase in lowered:
+            problems.add(where, "%s contains %r; only public facts go in this repo" % (column, phrase))
+
+
+def check_date(where, column, value, problems):
+    if not DATE_RE.match(value):
+        problems.add(where, "%s %r: use YYYY-MM-DD" % (column, value))
+        return
+    try:
+        day = datetime.date.fromisoformat(value)
+    except ValueError:
+        problems.add(where, "%s %r is not a real date" % (column, value))
+        return
+    if day < EARLIEST_CHECK or day > datetime.date.today() + datetime.timedelta(days=1):
+        problems.add(where, "%s %s is out of range" % (column, value))
+
+
+def has_pqc_feature(row):
+    """True unless the row is nothing found, not supported, or detection tooling."""
+    return row["availability"] not in NO_FEATURE and row["feature_area"] != "crypto-inventory"
+
+
+# min_version holds the first version or release that has the feature. Words that
+# explain where a version came from belong in notes.
+MIN_VERSION_MAX = 80
+MIN_VERSION_NARRATIVE = re.compile(r"\b(?:page|docs?|documented|per|says|listed|not stated|unverified|login|"
+                                   r"is|are|was|were|current|latest)\b", re.I)
+
+
+def validate_row(where, row, vendor_name, problems):
+    for column in COLUMNS:
+        if column not in URL_COLUMNS:
+            check_text(where, column, row[column], problems)
+    if row["vendor"] != vendor_name:
+        problems.add(where, "vendor %r must match data/registry.csv (%r)" % (row["vendor"], vendor_name))
+    for column in ("product_line", "customer_action"):
+        if not row[column].strip():
+            problems.add(where, "%s is required" % column)
+    for column, values in VOCABULARIES.items():
+        if column == "source_type" and not row["source_url"] and not row[column]:
+            continue
+        if row[column] not in values:
+            problems.add(where, "%s %r: use one of %s" % (column, row[column], ", ".join(values)))
+    check_date(where, "checked_date", row["checked_date"], problems)
+    version = row["min_version"]
+    if version and (len(version) > MIN_VERSION_MAX or MIN_VERSION_NARRATIVE.search(version)):
+        problems.add(where, "min_version holds the first version or release that has the feature, such as "
+                            "'IOS XE 26.1.1'; move explanations and where it came from to notes")
+
+    availability = row["availability"]
+    access = row["source_access"]
+    url = row["source_url"]
+    for column in URL_COLUMNS:
+        if row[column] and not URL_RE.match(row[column]):
+            problems.add(where, "%s %r is not one http(s) URL" % (column, row[column]))
+    if access == "none-found" and url:
+        problems.add(where, "source_access none-found needs an empty source_url")
+    if access != "none-found" and not url:
+        problems.add(where, "source_access %s needs a source_url (for a gated source, the gate's URL)" % access)
+    if availability != "none-found" and access != "public" and not row["partner_confirmed"]:
+        problems.add(where, "a %s row needs a public source (or a partner confirmation)" % availability)
+
+    tokens = split_list(row["pqc_algorithms"])
+    unknown = [t for t in tokens if t not in ALGORITHMS]
+    if unknown:
+        problems.add(where, "pqc_algorithms: unknown name(s) %s; see docs/SCHEMA.md" % ", ".join(unknown))
+    if tokens and row["pqc_algorithms"] != "; ".join(tokens):
+        problems.add(where, "pqc_algorithms: separate names with '; '")
+    if len(set(tokens)) != len(tokens):
+        problems.add(where, "pqc_algorithms lists a name twice")
+    if availability in NO_FEATURE and tokens:
+        problems.add(where, "a %s row lists no pqc_algorithms; say what is missing in algorithms or notes" % availability)
+    known = [t for t in tokens if t in ALGORITHMS]
+    family = algorithm_family(known)
+    if family and row["algorithm_family"] != family:
+        problems.add(where, "algorithm_family is %r but pqc_algorithms (%s) make it %r"
+                     % (row["algorithm_family"], row["pqc_algorithms"], family))
+    if any(ALGORITHMS[t][1] for t in known) and row["hybrid"] != "yes":
+        problems.add(where, "pqc_algorithms include a hybrid name, so hybrid must be yes")
+    mechanisms_only = bool(known) and all(ALGORITHMS[t][0] == "n/a" for t in known)
+    if not has_pqc_feature(row):
+        wrong = [c for c in FEATURE_DETAIL if row[c] != "n/a"]
+        if wrong:
+            kind = "detection tooling" if availability not in NO_FEATURE else availability
+            problems.add(where, "a %s row has no PQC feature, so %s must be n/a" % (kind, ", ".join(wrong)))
+    elif mechanisms_only:
+        if row["algorithm_family"] not in ("n/a", "unknown"):
+            problems.add(where, "PPK and QKD are not PQC algorithms; algorithm_family is n/a")
+    else:
+        wrong = [c for c in FEATURE_DETAIL if row[c] == "n/a"]
+        if wrong:
+            problems.add(where, "n/a is only for rows with no PQC feature (none-found, not-supported, crypto-inventory, "
+                                "or only PPK or QKD); on this %s row write unknown in %s when the sources do not say"
+                         % (availability, ", ".join(wrong)))
+
+    exchange = row["pqc_key_exchange"]
+    kem = [t for t in known if is_key_exchange(t)]
+    if exchange == "yes" and not has_pqc_feature(row):
+        problems.add(where, "pqc_key_exchange yes needs a PQC feature on the row; a %s row is no, n/a or unknown"
+                     % ("detection tooling" if availability not in NO_FEATURE else availability))
+    elif exchange == "yes" and known and not kem:
+        problems.add(where, "pqc_key_exchange yes needs a key exchange such as ML-KEM in pqc_algorithms (%s has none)"
+                     % row["pqc_algorithms"])
+    if exchange == "no" and kem and availability in ("ga", "preview"):
+        problems.add(where, "pqc_algorithms name a post-quantum key exchange (%s), so pqc_key_exchange is not no"
+                     % ", ".join(kem))
+    check = row["claim_check"]
+    if check:
+        if "\n" in check:
+            problems.add(where, "claim_check is one sentence on one line")
+        if not any(row[c] for c in URL_COLUMNS):
+            problems.add(where, "claim_check needs the pages it describes in source_url, announcement_url or kb_url")
+
+    path = row["upgrade_path"]
+    if availability in NO_FEATURE and path in ("enable-setting", "software-update", "firmware-update"):
+        problems.add(where, "a %s row cannot have upgrade_path %s; use replace-hardware, end-of-life, "
+                            "none-announced or unknown" % (availability, path))
+    if availability == "announced" and path == "enable-setting":
+        problems.add(where, "an announced feature is not released yet, so upgrade_path cannot be enable-setting")
+
+    if row["partner_confirmed"]:
+        match = PARTNER_RE.match(row["partner_confirmed"])
+        if not match:
+            problems.add(where, "partner_confirmed: use 'Organization; role; YYYY-MM-DD; https://github.com/.../issues/N'")
+        else:
+            check_date(where, "partner_confirmed date", match.group("date"), problems)
+
+
+def load_vendor(path, registry, problems):
+    where = rel(path)
+    slug = path.stem
+    if path.suffix != ".csv":
+        problems.add(where, "vendor files end in .csv")
+        return None
+    if slug not in registry:
+        problems.add(where, "slug %r is not in data/registry.csv" % slug)
+        return None
+    text, header, raw = read_csv(path)
+    if header != COLUMNS:
+        problems.add(where, "header must be: " + ",".join(COLUMNS))
+        return None
+    rows = []
+    seen = set()
+    for line_no, values in raw:
+        loc = "%s:%d" % (where, line_no)
+        if len(values) != len(COLUMNS):
+            problems.add(loc, "expected %d values, found %d" % (len(COLUMNS), len(values)))
+            continue
+        row = OrderedDict(zip(COLUMNS, values))
+        for column, value in row.items():
+            if value != value.strip():
+                problems.add(loc, "%s has leading or trailing spaces" % column)
+        key = tuple(values)
+        if key in seen:
+            problems.add(loc, "duplicate row")
+        seen.add(key)
+        validate_row(loc, row, registry[slug]["vendor"], problems)
+        rows.append(row)
+    if not rows:
+        problems.add(where, "no rows; a vendor with nothing found still has none-found rows")
+    if text != csv_text(COLUMNS, rows) and len(rows) == len(raw):
+        problems.add(where, "not in canonical CSV form; run: python3 tools/build.py fmt")
+    return rows
+
+
+def load_all():
+    problems = Problems()
+    registry = load_registry(problems)
+    data = OrderedDict()
+    files = sorted(DATA_DIR.glob("*")) if DATA_DIR.exists() else []
+    for path in files:
+        rows = load_vendor(path, registry, problems)
+        if rows is not None:
+            data[path.stem] = rows
+    for slug in registry:
+        if not (DATA_DIR / (slug + ".csv")).exists():
+            problems.add(rel(REGISTRY), "%s has no data/vendors/%s.csv" % (slug, slug))
+    return registry, data, problems
+
+
+# ---------------------------------------------------------- derived views
+
+def shipping_rows(rows):
+    return [r for r in rows if r["availability"] == "ga" and r["feature_area"] != "crypto-inventory"]
+
+
+def planned_rows(rows):
+    return [r for r in rows if r["availability"] in ("preview", "announced") and r["feature_area"] != "crypto-inventory"]
+
+
+def detection_rows(rows):
+    return [r for r in rows if r["feature_area"] == "crypto-inventory" and r["availability"] not in NO_FEATURE]
+
+
+def no_upgrade_rows(rows):
+    return [r for r in rows if r["availability"] == "not-supported" or r["upgrade_path"] in NO_UPGRADE]
+
+
+def vendor_status(rows):
+    if shipping_rows(rows):
+        return "shipping"
+    if planned_rows(rows):
+        return "plans"
+    if detection_rows(rows):
+        return "detection"
+    return "none"
+
+
+def ordered_vendors(registry, data):
+    order = list(STATUS)
+    return sorted(data, key=lambda s: (order.index(vendor_status(data[s])), registry[s]["vendor"].lower()))
+
+
+def label(vocabulary, value):
+    return vocabulary[value]["label"] if value in vocabulary else value
+
+
+def unique(items):
+    out = []
+    for item in items:
+        if item and item not in out:
+            out.append(item)
+    return out
+
+
+def name_list(names, limit=4):
+    names = unique(names)
+    shown, rest = (names, 0) if len(names) <= limit else (names[:limit], len(names) - limit)
+    if not shown:
+        return ""
+    if rest:
+        return ", ".join(shown) + " and %d more" % rest
+    return shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " and " + shown[-1]
+
+
+def algorithm_text(row):
+    return ", ".join(split_list(row["pqc_algorithms"]))
+
+
+def models(row):
+    return "; ".join(v for v in (row["model_or_series"], row["hardware_generation"], row["part_number"]) if v)
+
+
+def product_name(row):
+    m = models(row)
+    return "%s (%s)" % (row["product_line"], m) if m else row["product_line"]
+
+
+def third_party_only(rows):
+    """Product lines whose generally available PQC rows rest only on third-party pages."""
+    by_line = OrderedDict()
+    for r in shipping_rows(rows):
+        by_line.setdefault(r["product_line"], []).append(r["source_type"])
+    return [pl for pl, types in by_line.items() if types and all(t == "third-party" for t in types)]
+
+
+def available_now(slug, rows):
+    parts = []
+    ga = shipping_rows(rows)
+    if ga:
+        lines = OrderedDict()
+        for r in ga:
+            part = label(FEATURE_AREA, r["feature_area"])
+            if algorithm_text(r):
+                part += " with " + algorithm_text(r)
+            if r["min_version"]:
+                part += ", from " + r["min_version"]
+            lines.setdefault(r["product_line"], [])
+            if part not in lines[r["product_line"]]:
+                lines[r["product_line"]].append(part)
+        parts += ["%s: %s." % (pl, "; ".join(p)) for pl, p in list(lines.items())[:4]]
+        if len(lines) > 4:
+            parts.append("%d more product lines in vendors/%s.md." % (len(lines) - 4, slug))
+    elif planned_rows(rows):
+        parts.append("Nothing generally available. Planned or in preview: %s."
+                     % name_list([r["product_line"] for r in planned_rows(rows)]))
+    if detection_rows(rows):
+        parts.append("Detection tooling, which adds no PQC: %s." % name_list([r["product_line"] for r in detection_rows(rows)]))
+    return " ".join(parts) or "Nothing found in public sources."
+
+
+def limits(rows):
+    feature = [r for r in rows if r["availability"] in ("ga", "preview") and r["feature_area"] != "crypto-inventory"]
+    out = []
+    groups = [
+        ("Opt-in on %s.", [r["product_line"] for r in feature if r["default_state"] == "opt-in"]),
+        ("Off in FIPS mode on %s.", [r["product_line"] for r in feature if r["fips_interaction"] == "not-in-fips-mode"]),
+        ("Waiting on FIPS validation: %s.", [r["product_line"] for r in rows if r["fips_interaction"] == "pending-validation"]),
+        ("Can't be upgraded: %s.", [product_name(r) for r in no_upgrade_rows(rows)]),
+    ]
+    for template, names in groups:
+        if names:
+            out.append(template % name_list(names))
+    pre = [r for r in feature if any(ALGORITHMS.get(t, ("", False, ""))[2] == "pre-standard"
+                                     for t in split_list(r["pqc_algorithms"]))]
+    if pre:
+        out.append("Pre-standard algorithms that do not interoperate with the final standards on %s."
+                   % name_list([r["product_line"] for r in pre]))
+    third = third_party_only(rows)
+    if third:
+        out.append("Only third-party sources for %s; confirm with the vendor." % name_list(third))
+    if shipping_rows(rows) and planned_rows(rows):
+        out.append("Planned or in preview: %s." % name_list([r["product_line"] for r in planned_rows(rows)]))
+    nothing = [r["product_line"] for r in rows if r["availability"] == "none-found"]
+    if nothing:
+        out.append("Nothing found for %s." % name_list(nothing))
+    gates = unique(label(SOURCE_ACCESS, r["source_access"]).lower() for r in rows if r["source_access"] in GATED_ACCESS)
+    if gates:
+        out.append("Some details sit behind a %s." % " or ".join(gates))
+    return " ".join(out) if out else "None recorded."
+
+
+def checked_against(rows):
+    pick = shipping_rows(rows) or [r for r in rows if r["availability"] != "none-found"] or rows
+    types = {r["source_type"] for r in pick if r["source_url"]}
+    for value in SOURCE_TYPE:
+        if value in types:
+            return SOURCE_TYPE[value]["label"]
+    return "Web search only"
+
+
+def primary_source(rows):
+    for pick in (shipping_rows(rows), [r for r in rows if r["availability"] != "none-found"], rows):
+        for r in pick:
+            if r["source_access"] == "public" and r["source_url"]:
+                return r["source_url"]
+    return ""
+
+
+VENDORS_COLUMNS = ["Vendor", "Category", "Status", "Available now", "Limits and what to ask", "Checked against",
+                   "Source", "Can't be upgraded", "Algorithm families", "Product rows", "Gated sources",
+                   "Last checked", "Vendor page", "Vendor file"]
+
+
+def vendors_csv(registry, data):
+    out = []
+    for slug in ordered_vendors(registry, data):
+        rows = data[slug]
+        families = unique(label(ALGORITHM_FAMILY, r["algorithm_family"]) for r in shipping_rows(rows)
+                          if r["algorithm_family"] in ("lattice", "hash-based", "code-based", "mixed"))
+        out.append({
+            "Vendor": registry[slug]["vendor"],
+            "Category": ", ".join(split_list(registry[slug]["category"])),
+            "Status": label(STATUS, vendor_status(rows)),
+            "Available now": available_now(slug, rows),
+            "Limits and what to ask": limits(rows),
+            "Checked against": checked_against(rows),
+            "Source": primary_source(rows),
+            "Can't be upgraded": str(len(no_upgrade_rows(rows))),
+            "Algorithm families": "; ".join(families),
+            "Product rows": str(len(rows)),
+            "Gated sources": str(len({r["source_url"] for r in rows if r["source_access"] in GATED_ACCESS})),
+            "Last checked": max(r["checked_date"] for r in rows),
+            "Vendor page": "vendors/%s.md" % slug,
+            "Vendor file": "data/vendors/%s.csv" % slug,
+        })
+    return csv_text(VENDORS_COLUMNS, out)
+
+
+def products_csv(registry, data):
+    rows = []
+    for slug in ordered_vendors(registry, data):
+        rows.extend(data[slug])
+    return csv_text(COLUMNS, rows)
+
+
+# ------------------------------------------------------------- markdown
+
+MD_SPECIAL = re.compile(r"([\\`*_\[\]<>|])")
+
+
+def md(text):
+    return MD_SPECIAL.sub(r"\\\1", text)
+
+
+def md_link(text, url):
+    target = "<%s>" % url if re.search(r"[()\s]", url) else url
+    return "[%s](%s)" % (text, target)
+
+
+def long_date(iso):
+    day = datetime.date.fromisoformat(iso)
+    return "%s %d, %d" % (day.strftime("%B"), day.day, day.year)
+
+
+def row_links(row, prefix=""):
+    links = []
+    if row["source_url"]:
+        text = "Source"
+        if row["source_access"] in GATED_ACCESS:
+            text += ", %s" % label(SOURCE_ACCESS, row["source_access"]).lower()
+        elif row["source_type"]:
+            text += ", %s" % label(SOURCE_TYPE, row["source_type"]).lower()
+        links.append(md_link(text, row["source_url"]))
+    for column, text in (("announcement_url", "Announcement"), ("kb_url", "KB or guide")):
+        if row[column] and row[column] != row["source_url"]:
+            links.append(md_link(text, row[column]))
+    return " · ".join(links)
+
+
+def no_upgrade_line(row):
+    what = label(FEATURE_AREA, row["feature_area"])
+    if row["upgrade_path"] == "end-of-life":
+        state = "End of life; will not get %s." % what
+    elif row["availability"] == "not-supported":
+        state = "The vendor says it will not get %s." % what
+        if row["upgrade_path"] == "replace-hardware":
+            state += " Newer hardware is needed."
+    else:
+        state = "%s needs this hardware; installed older hardware will not get it." % what
+    parts = ["**%s**:" % md(product_name(row)), md(state), md(row["customer_action"])]
+    if row["claim_check"]:
+        parts.append("Claim check: " + md(row["claim_check"]))
+    links = row_links(row)
+    return "- " + " ".join(parts) + (" " + links if links else "")
+
+
+# How a row's facts read on a vendor page; n/a facts are left out.
+PHRASES = {
+    "default_state": {"on": "On by default", "opt-in": "Opt-in: has to be turned on", "unknown": "Default not stated"},
+    "fips_interaction": {"compatible": "Works in FIPS mode", "not-in-fips-mode": "Off in FIPS mode",
+                         "pending-validation": "Waiting on FIPS validation", "unknown": "FIPS behavior not stated"},
+    "hybrid": {"yes": "Hybrid with a classical algorithm", "no": "PQC only, no classical algorithm",
+               "unknown": "Hybrid not stated"},
+    "pqc_key_exchange": {"yes": "Key exchange: post-quantum ready", "no": "Key exchange: not post-quantum ready",
+                         "unknown": "Key exchange not stated"},
+    "implementation": {"hardware": "Runs in hardware", "software": "Runs in software"},
+}
+
+
+def claim_line(row, indent="  "):
+    return indent + "**Claim check:** " + md(row["claim_check"]) if row["claim_check"] else ""
+
+
+def feature_line(row):
+    head = label(FEATURE_AREA, row["feature_area"])
+    if algorithm_text(row):
+        head += " · " + algorithm_text(row)
+    facts = []
+    if models(row):
+        facts.append("Models: " + models(row))
+    if row["min_version"]:
+        facts.append("From " + row["min_version"])
+    if row["availability"] in ("preview", "announced"):
+        facts.append(label(AVAILABILITY, row["availability"]) + (" for " + row["announced_date"] if row["announced_date"] else ""))
+    if row["feature_area"] != "crypto-inventory":
+        facts += [PHRASES[c][row[c]] for c in PHRASES if row[c] in PHRASES[c]]
+    path = row["upgrade_path"]
+    facts.append("How to get it: " + ("not stated" if path == "unknown" else label(UPGRADE_PATH, path).lower()))
+    lines = ["- **%s**. %s." % (md(head), md(". ".join(facts)))]
+    lines.append("  What to do: " + md(row["customer_action"]))
+    if row["claim_check"]:
+        lines.append(claim_line(row))
+    if row["algorithms"] and row["algorithms"] != algorithm_text(row):
+        lines.append("  Vendor's wording: " + md(row["algorithms"]))
+    if row["notes"]:
+        lines.append("  Notes: " + md(row["notes"]))
+    links = row_links(row)
+    if links:
+        lines.append("  " + links)
+    return "\n".join(lines)
+
+
+def grouped(rows, render):
+    out = []
+    by_line = OrderedDict()
+    for r in rows:
+        by_line.setdefault(r["product_line"], []).append(r)
+    for product_line, group in by_line.items():
+        out += ["### " + md(product_line), ""]
+        out += [render(r) for r in group]
+        out.append("")
+    return out
+
+
+def nothing_line(row):
+    text = "- **%s**" % md(product_name(row))
+    if row["notes"]:
+        text += ": " + md(row["notes"])
+    if row["pqc_key_exchange"] == "no":
+        text += " Key exchange: not post-quantum ready."
+    if row["claim_check"]:
+        text += " Claim check: " + md(row["claim_check"])
+    links = row_links(row)
+    return text + (" " + links if links else "")
+
+
+def vendor_page(slug, entry, rows):
+    status = vendor_status(rows)
+    out = ["# " + md(entry["vendor"]), "",
+           "**%s.** %s." % (STATUS[status]["label"], md(STATUS[status]["meaning"].rstrip("."))), "",
+           "Category: %s." % md(", ".join(split_list(entry["category"])))]
+    if entry["scope"]:
+        out[-1] += " Scope: " + md(entry["scope"])
+    out += ["", "Last checked %s. Vendors change PQC support often, so the vendor's own documentation wins "
+            "over this page. Generated from [data/vendors/%s.csv](../data/vendors/%s.csv); questions still open "
+            "for the vendor are in [GAPS.md](../GAPS.md)." % (long_date(max(r["checked_date"] for r in rows)), slug, slug), ""]
+    sections = [
+        ("Available now", shipping_rows(rows), feature_line),
+        ("Planned or in preview", planned_rows(rows), feature_line),
+    ]
+    for title, picked, render in sections:
+        if picked:
+            out += ["## " + title, ""] + grouped(picked, render)
+    blocked = no_upgrade_rows(rows)
+    if blocked:
+        out += ["## Can't be upgraded", ""] + [no_upgrade_line(r) for r in blocked] + [""]
+    if detection_rows(rows):
+        out += ["## Detection tooling", "",
+                "These find where older cryptography is in use. They do not add PQC protection.", ""]
+        out += grouped(detection_rows(rows), feature_line)
+    nothing = [r for r in rows if r["availability"] == "none-found" and r not in blocked]
+    if nothing:
+        out += ["## Nothing found", "",
+                "We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.", ""]
+        out += [nothing_line(r) for r in nothing] + [""]
+    return "\n".join(out)
+
+
+def vendor_pages(registry, data):
+    return OrderedDict((PAGES_DIR / (slug + ".md"), vendor_page(slug, registry[slug], data[slug]))
+                       for slug in sorted(data))
+
+
+# ------------------------------------------------------------------ gaps
+
+def gap_lines(rows):
+    lines = []
+    nothing = unique(r["product_line"] for r in rows if r["availability"] == "none-found")
+    if nothing:
+        lines.append("No public PQC information found for %s. Is PQC supported or planned, and from which release?"
+                     % name_list(nothing, limit=12))
+    asks = OrderedDict()
+    for r in rows:
+        if r["feature_area"] == "crypto-inventory" or r["availability"] in NO_FEATURE:
+            continue
+        key = "%s, %s" % (r["product_line"], label(FEATURE_AREA, r["feature_area"]))
+        missing = asks.setdefault(key, [])
+        if r["availability"] == "announced":
+            checks = [(not r["announced_date"], "a target release or date")]
+        else:
+            checks = [
+                (not r["min_version"], "the first release that has it"),
+                (not r["pqc_algorithms"], "which algorithms"),
+                (r["default_state"] == "unknown", "whether it is on by default"),
+                (r["fips_interaction"] == "unknown", "how it behaves in FIPS mode"),
+                (r["hybrid"] == "unknown", "whether it runs hybrid"),
+                (r["crypto_agility"] == "unknown", "whether an update can change the algorithm"),
+            ]
+        checks.append((r["upgrade_path"] == "unknown", "how installed gear gets it"))
+        for needed, text in checks:
+            if needed and text not in missing:
+                missing.append(text)
+    for key, missing in asks.items():
+        if missing:
+            lines.append("%s: please confirm %s." % (key, name_list(missing, limit=7)))
+    for url in unique(r["source_url"] for r in rows if r["source_access"] in GATED_ACCESS):
+        gated = [r for r in rows if r["source_url"] == url]
+        lines.append("%s: details sit behind a %s (%s). Can they be published, or is there a public page?"
+                     % (name_list([r["product_line"] for r in gated]), label(SOURCE_ACCESS, gated[0]["source_access"]).lower(), url))
+    third = third_party_only(rows)
+    if third:
+        lines.append("%s: we found this only on third-party pages. Is there vendor documentation we can cite?"
+                     % name_list(third))
+    pre = unique(r["product_line"] for r in rows if any(
+        ALGORITHMS.get(t, ("", False, ""))[2] == "pre-standard" for t in split_list(r["pqc_algorithms"])))
+    if pre:
+        lines.append("%s use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?" % name_list(pre))
+    return lines
+
+
+def gaps_md(registry, data):
+    out = ["# Open questions by vendor", "",
+           "Generated by `tools/build.py` from `data/vendors/`. Do not edit by hand.", "",
+           "For each vendor: the products where we found no public PQC information, details behind a login or a "
+           "sales contact, and facts the public sources leave out. Each list is short enough to paste into a "
+           "message to the vendor. If you can answer one with a public link, see [CONTRIBUTING.md](CONTRIBUTING.md).", ""]
+    for slug in ordered_vendors(registry, data):
+        lines = gap_lines(data[slug])
+        out += ["## " + md(registry[slug]["vendor"]), ""]
+        out += [("- " + line) for line in lines] if lines else ["Nothing open."]
+        out.append("")
+    return "\n".join(out)
+
+
+# ----------------------------------------------------------- README parts
+
+def replace_block(text, name, content, where):
+    pattern = re.compile(r"(<!-- BEGIN GENERATED: %s -->)(.*?)(<!-- END GENERATED: %s -->)"
+                         % (re.escape(name), re.escape(name)), re.S)
+    if not pattern.search(text):
+        raise SystemExit("%s: missing the GENERATED: %s markers" % (where, name))
+    return pattern.sub(lambda m: m.group(1) + content + m.group(3), text, count=1)
+
+
+def readme_blocks(registry, data):
+    statuses = Counter(vendor_status(rows) for rows in data.values())
+    counts = ["", "| Status | Vendors | Meaning |", "|---|---|---|"]
+    counts += ["| %s | %d | %s |" % (STATUS[s]["label"], statuses.get(s, 0), STATUS[s]["meaning"]) for s in STATUS]
+    counts.append("")
+
+    ga = [r for rows in data.values() for r in shipping_rows(rows)]
+
+    words = {"unknown": "not stated", "yes": "yes", "no": "PQC only", "field-updatable": "by update"}
+
+    def tally(column, vocabulary):
+        c = Counter(r[column] for r in ga)
+        return ", ".join("%s %d" % (words.get(v, vocabulary[v]["label"].lower()), c[v]) for v in vocabulary if c.get(v))
+    built = ["",
+             "Across the %d generally available PQC product rows (detection tooling left out):" % len(ga), "",
+             "- Algorithm family: " + tally("algorithm_family", ALGORITHM_FAMILY) + ".",
+             "- Hybrid with a classical algorithm: " + tally("hybrid", HYBRID) + ".",
+             "- How installed gear gets it: " + tally("upgrade_path", UPGRADE_PATH) + ".",
+             "- Whether a later update can change the algorithm: " + tally("crypto_agility", CRYPTO_AGILITY) + ".",
+             ""]
+
+    blocked = [""]
+    for slug in ordered_vendors(registry, data):
+        rows = no_upgrade_rows(data[slug])
+        if rows:
+            blocked += ["### " + md(registry[slug]["vendor"]), ""] + [no_upgrade_line(r) for r in rows] + [""]
+    if len(blocked) == 1:
+        blocked += ["No vendor in this list has said that installed gear will not get PQC.", ""]
+
+    detection = [""]
+    for slug in ordered_vendors(registry, data):
+        rows = detection_rows(data[slug])
+        if rows:
+            names = name_list([product_name(r) for r in rows], limit=6)
+            detection.append("- [%s](vendors/%s.md): %s. Status of its own products: %s." % (
+                md(registry[slug]["vendor"]), slug, md(names), STATUS[vendor_status(data[slug])]["label"].lower()))
+    detection.append("")
+
+    table = ["", "| Vendor | Category | Status | Can't be upgraded | Data |", "|---|---|---|---|---|"]
+    for slug in ordered_vendors(registry, data):
+        blocked_count = len(no_upgrade_rows(data[slug]))
+        count = len(data[slug])
+        table.append("| [%s](vendors/%s.md) | %s | %s | %s | [%d %s](data/vendors/%s.csv) |" % (
+            md(registry[slug]["vendor"]), slug, md(", ".join(split_list(registry[slug]["category"]))),
+            STATUS[vendor_status(data[slug])]["label"], blocked_count or "", count,
+            "row" if count == 1 else "rows", slug))
+    table.append("")
+    return {
+        "vendor-count": str(len(data)),
+        "status-counts": "\n".join(counts),
+        "how-built": "\n".join(built),
+        "cannot-upgrade": "\n".join(blocked),
+        "detection-tools": "\n".join(detection),
+        "vendor-table": "\n".join(table),
+    }
+
+
+def readme_text(registry, data):
+    text = README.read_text(encoding="utf-8")
+    for name, content in readme_blocks(registry, data).items():
+        text = replace_block(text, name, content, rel(README))
+    return text
+
+
+def schema_text():
+    text = SCHEMA_MD.read_text(encoding="utf-8")
+    out = [""]
+    for column, values in VOCABULARIES.items():
+        out += ["### %s" % column, "", "| Value | Shown as | Meaning |", "|---|---|---|"]
+        out += ["| `%s` | %s | %s |" % (v, d["label"], d["meaning"]) for v, d in values.items()]
+        out.append("")
+    out += ["### pqc_algorithms", "",
+            "Separate names with `; `. Standing: *standard* is a NIST standard or IETF draft built on one; "
+            "*pre-standard* is an older draft that does not interoperate with the final standard; "
+            "*not-nist* is not a NIST standard; *mechanism* is not a PQC algorithm.", "",
+            "| Name | Family | Hybrid | Standing | Meaning |", "|---|---|---|---|---|"]
+    out += ["| `%s` | %s | %s | %s | %s |" % (name, fam, "yes" if hyb else "no", standing, meaning)
+            for name, (fam, hyb, standing, meaning) in ALGORITHMS.items()]
+    out += ["", "### category (data/registry.csv)", "", "One to three, separated by `; `.", "",
+            "| Category | Covers |", "|---|---|"]
+    out += ["| %s | %s |" % (c, d["meaning"]) for c, d in CATEGORY.items()]
+    out += ["", "### Vendor status (derived)", "", "| Status | Rule |", "|---|---|"]
+    out += ["| %s | %s |" % (d["label"], d["meaning"]) for d in STATUS.values()]
+    out.append("")
+    return replace_block(text, "vocabularies", "\n".join(out), rel(SCHEMA_MD))
+
+
+def generated(registry, data):
+    files = OrderedDict([
+        (VENDORS_CSV, vendors_csv(registry, data)),
+        (PRODUCTS_CSV, products_csv(registry, data)),
+        (GAPS_MD, gaps_md(registry, data)),
+        (README, readme_text(registry, data)),
+        (SCHEMA_MD, schema_text()),
+    ])
+    files.update(vendor_pages(registry, data))
+    return files
+
+
+def stale_pages(files):
+    return [p for p in sorted(PAGES_DIR.glob("*.md")) if p not in files] if PAGES_DIR.exists() else []
+
+
+# ---------------------------------------------------------------- import
+
+ALIASES = {
+    "default_state": {"default-on": "on", "on by default": "on", "enabled": "on", "not stated": "unknown",
+                      "na": "n/a", "": "unknown"},
+    "fips_interaction": {"not stated": "unknown", "na": "n/a", "": "unknown", "blocked": "not-in-fips-mode",
+                         "allowed": "compatible"},
+    "availability": {"none found": "none-found", "generally available": "ga", "planned": "announced",
+                     "not supported": "not-supported", "unsupported": "not-supported"},
+    "source_access": {"none found": "none-found", "": "none-found"},
+    "algorithm_family": {"": "unknown", "none": "n/a", "na": "n/a"},
+    "hybrid": {"": "unknown", "none": "n/a", "na": "n/a"},
+    "crypto_agility": {"": "unknown", "none": "n/a", "na": "n/a", "software-updatable": "field-updatable",
+                       "firmware-updatable": "field-updatable"},
+    "upgrade_path": {"none": "none-announced", "eol": "end-of-life", "end of life": "end-of-life",
+                     "replace hardware": "replace-hardware", "software update": "software-update",
+                     "firmware update": "firmware-update", "enable setting": "enable-setting"},
+}
+
+
+ANNOUNCEMENT_PATH = re.compile(r"/(?:blogs?|news|newsroom|press|press-releases?|pressroom|media-center|"
+                               r"events?|stories|community|webinars?)(?:/|$|[-.])", re.I)
+
+
+def derive_source_type(url, domains):
+    """vendor-docs, vendor-announcement or third-party, from the URL's host and path."""
+    if not url:
+        return ""
+    archived = re.match(r"^https?://web\.archive\.org/web/[^/]+/(https?://.+)$", url)
+    if archived:
+        url = archived.group(1)
+    match = re.match(r"^https?://([^/:?#]+)([^?#]*)", url)
+    if not match:
+        return "third-party"
+    host, path = match.group(1).lower(), match.group(2)
+    for entry in domains:
+        domain, _, prefix = entry.partition("/")
+        if host == domain or host.endswith("." + domain):
+            if prefix and not path.lower().startswith("/" + prefix.lower()):
+                continue
+            first = host.split(".")[0]
+            if first in ("blog", "blogs", "news", "newsroom", "community", "investor", "investors") \
+                    or ANNOUNCEMENT_PATH.search(path):
+                return "vendor-announcement"
+            return "vendor-docs"
+    return "third-party"
+
+
+def normalize_key(text):
+    return re.sub(r"[^a-z0-9]+", "", re.sub(r"\(.*?\)", "", text.lower()))
+
+
+def match_slug(path, vendor_names, registry):
+    stem = Path(path).stem
+    if stem in registry:
+        return stem
+    keys = {normalize_key(e["vendor"]): s for s, e in registry.items()}
+    keys.update({normalize_key(s): s for s in registry})
+    for name in [stem] + list(vendor_names):
+        slug = keys.get(normalize_key(name))
+        if slug:
+            return slug
+    return None
+
+
+def import_rows(path, registry):
+    """Read one collector CSV by header name and return (slug, rows, notes)."""
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        reader = csv.DictReader(handle)
+        header = [h.strip() for h in (reader.fieldnames or [])]
+        reader.fieldnames = header
+        raw = list(reader)
+    notes = []
+    missing_base = [c for c in BASE_COLUMNS if c not in header]
+    if missing_base:
+        raise SystemExit("%s: missing collector columns: %s" % (path, ", ".join(missing_base)))
+    missing = [c for c in COLLECTOR_COLUMNS if c not in header]
+    if missing:
+        notes.append("missing columns filled: " + ", ".join(missing))
+    extra = [c for c in header if c not in COLUMNS]
+    if extra:
+        notes.append("extra columns dropped: " + ", ".join(extra))
+    slug = match_slug(path, {r.get("vendor", "") for r in raw}, registry)
+    if not slug:
+        raise SystemExit("%s: no matching vendor in data/registry.csv; add it there first" % path)
+    domains = split_list(registry[slug]["domains"])
+    changed = Counter()
+    rows = []
+    for record in raw:
+        row = OrderedDict((c, (record.get(c) or "").strip()) for c in COLUMNS)
+        row["vendor"] = registry[slug]["vendor"]
+        for column, aliases in ALIASES.items():
+            value = row[column].lower() if column in VOCABULARIES else row[column]
+            row[column] = aliases.get(value, value)
+        if row["availability"] in ("ga", "preview", "announced") and not row["pqc_algorithms"]:
+            row["pqc_algorithms"] = "; ".join(extract_algorithms(row["algorithms"]))
+        tokens = split_list(row["pqc_algorithms"])
+        family = algorithm_family(tokens)
+        if family and row["algorithm_family"] in ("unknown", "n/a"):
+            row["algorithm_family"] = family
+        if any(ALGORITHMS.get(t, ("", False))[1] for t in tokens) and row["hybrid"] in ("unknown", "n/a"):
+            row["hybrid"] = "yes"
+        mechanisms_only = bool(tokens) and all(ALGORITHMS.get(t, ("",))[0] == "n/a" for t in tokens)
+        if not has_pqc_feature(row):
+            for column in FEATURE_DETAIL:
+                if row[column] != "n/a":
+                    changed[column + " set to n/a (no PQC feature)"] += 1
+                    row[column] = "n/a"
+        elif not mechanisms_only:
+            for column in FEATURE_DETAIL:
+                if row[column] == "n/a":
+                    changed[column + " n/a set to unknown (row has a PQC feature)"] += 1
+                    row[column] = "unknown"
+        if not row["upgrade_path"]:
+            row["upgrade_path"] = "none-announced" if row["availability"] == "none-found" else "unknown"
+        elif row["upgrade_path"] == "n/a":
+            row["upgrade_path"] = "none-announced" if row["availability"] in NO_FEATURE else "unknown"
+        if not row["source_type"]:
+            row["source_type"] = derive_source_type(row["source_url"], domains)
+        rows.append(row)
+    notes += ["%d x %s" % (n, what) for what, n in sorted(changed.items())]
+    return slug, rows, notes
+
+
+def coverage(old_rows, new_rows):
+    """Old claims (not none-found) that no new row seems to cover."""
+    def words(text):
+        return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2}
+    lost = []
+    new_urls = {r["source_url"] for r in new_rows}
+    for old in old_rows:
+        if old["availability"] == "none-found":
+            continue
+        if old["source_url"] and old["source_url"] in new_urls:
+            continue
+        ow = words(old["product_line"])
+        if any(r["feature_area"] == old["feature_area"] and ow and len(ow & words(r["product_line"])) >= max(1, len(ow) // 2)
+               for r in new_rows):
+            continue
+        lost.append(old)
+    old_urls = unique(r["source_url"] for r in old_rows if r["source_url"])
+    dropped_urls = [u for u in old_urls if u not in new_urls]
+    return lost, dropped_urls
+
+
+def cmd_import(args):
+    problems = Problems()
+    registry = load_registry(problems)
+    if problems:
+        print("\n".join(problems.items))
+        return 1
+    for path in args.files:
+        slug, rows, notes = import_rows(path, registry)
+        target = DATA_DIR / (slug + ".csv")
+        print("== %s -> %s (%d rows)" % (path, rel(target), len(rows)))
+        for note in notes:
+            print("   note: " + note)
+        if target.exists():
+            _, header, raw = read_csv(target)
+            old = [OrderedDict(zip(header, v)) for _, v in raw]
+            lost, dropped = coverage(old, rows)
+            for r in lost:
+                print("   CHECK old claim not matched: %s | %s | %s | %s" % (
+                    r["product_line"], r["feature_area"], r["availability"], r["notes"][:100]))
+            for url in dropped:
+                print("   CHECK old source not cited: %s" % url)
+        for r in rows:
+            if r["availability"] in ("ga", "preview", "announced"):
+                flag = "?" if re.search(r"\(|\bnot?\b|\bnone\b|previous|planned|context|relevant", r["algorithms"], re.I) else " "
+                print("   %s %-9s %-16s %-28s <- %s" % (flag, r["availability"], r["feature_area"],
+                                                        r["pqc_algorithms"] or "-", r["algorithms"][:90]))
+        if not args.dry_run:
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            target.write_text(csv_text(COLUMNS, rows), encoding="utf-8")
+    if args.dry_run:
+        return 0
+    registry, data, problems = load_all()
+    if problems:
+        print("\n".join(problems.items))
+        return 1
+    print("import done; validate passed")
+    return 0
+
+
+# ------------------------------------------------------------- commands
+
+def cmd_validate(args):
+    registry, data, problems = load_all()
+    if problems:
+        print("\n".join(problems.items))
+        print("%d problem(s)" % len(problems.items))
+        return 1
+    print("ok: %d vendors, %d rows" % (len(data), sum(len(r) for r in data.values())))
+    return 0
+
+
+def cmd_fmt(args):
+    if REGISTRY.exists():
+        _, header, raw = read_csv(REGISTRY)
+        if header == REGISTRY_COLUMNS:
+            entries = [OrderedDict(zip(header, v)) for _, v in raw if len(v) == len(header)]
+            REGISTRY.write_text(csv_text(REGISTRY_COLUMNS, sorted(entries, key=lambda e: e["slug"])), encoding="utf-8")
+    for path in sorted(DATA_DIR.glob("*.csv")):
+        _, header, raw = read_csv(path)
+        if header != COLUMNS or any(len(v) != len(COLUMNS) for _, v in raw):
+            print("skipped %s: header or row length is wrong; run validate" % rel(path))
+            continue
+        rows = [OrderedDict((c, v.strip()) for c, v in zip(COLUMNS, values)) for _, values in raw]
+        path.write_text(csv_text(COLUMNS, rows), encoding="utf-8")
+    return cmd_validate(args)
+
+
+def cmd_build(args):
+    registry, data, problems = load_all()
+    if problems:
+        print("\n".join(problems.items))
+        print("not built: fix the problems above first")
+        return 1
+    files = generated(registry, data)
+    PAGES_DIR.mkdir(exist_ok=True)
+    for path, content in files.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != content:
+            path.write_text(content, encoding="utf-8")
+            print("wrote " + rel(path))
+    for path in stale_pages(files):
+        path.unlink()
+        print("removed " + rel(path))
+    print("ok: %d vendors, %d rows" % (len(data), sum(len(r) for r in data.values())))
+    return 0
+
+
+def cmd_check(args):
+    registry, data, problems = load_all()
+    if problems:
+        print("\n".join(problems.items))
+        return 1
+    files = generated(registry, data)
+    stale = [rel(p) for p, c in files.items() if not p.exists() or p.read_text(encoding="utf-8") != c]
+    stale += [rel(p) + " (no vendor file)" for p in stale_pages(files)]
+    if stale:
+        print("out of date: " + ", ".join(stale) + "\nrun: python3 tools/build.py build")
+        return 1
+    print("ok: generated files are current")
+    return 0
+
+
+def cmd_gaps(args):
+    registry, data, problems = load_all()
+    if args.slug not in data:
+        print("unknown vendor slug %r" % args.slug)
+        return 1
+    print("%s: open questions" % registry[args.slug]["vendor"])
+    for line in gap_lines(data[args.slug]):
+        print("- " + line)
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command")
+    sub.required = True
+    sub.add_parser("validate").set_defaults(func=cmd_validate)
+    sub.add_parser("fmt").set_defaults(func=cmd_fmt)
+    sub.add_parser("build").set_defaults(func=cmd_build)
+    sub.add_parser("check").set_defaults(func=cmd_check)
+    gaps = sub.add_parser("gaps")
+    gaps.add_argument("slug")
+    gaps.set_defaults(func=cmd_gaps)
+    imp = sub.add_parser("import")
+    imp.add_argument("files", nargs="+")
+    imp.add_argument("--dry-run", action="store_true", help="report only; write nothing")
+    imp.set_defaults(func=cmd_import)
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

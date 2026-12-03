@@ -1,0 +1,38 @@
+slug,vendor,category,domains,scope
+abnormal-ai,Abnormal AI,Email security,abnormal.ai; abnormalsecurity.com,
+barracuda,Barracuda,Network security; Email security,barracuda.com,
+broadcom,Broadcom,Virtualization; Networking,broadcom.com; vmware.com,"VMware, Brocade and Emulex products. Symantec enterprise security products are out of scope for this file."
+cisco,Cisco,Network security; Networking,cisco.com; ciscolive.com; meraki.com; splunk.com; duo.com; webex.com; thousandeyes.com,"Cisco networking and security products, including Meraki and Splunk."
+cohesity,Cohesity,Backup,cohesity.com; veritas.com,"Cohesity products, including NetBackup."
+commvault,Commvault,Backup,commvault.com,
+crowdstrike,CrowdStrike,Endpoint security,crowdstrike.com; humio.com,
+dell,Dell,Servers; Storage,dell.com; delltechnologies.com,"Data-center products only: PowerEdge servers, storage, data protection and networking. PCs and other end-user devices are out of scope."
+ericsson-cradlepoint,Ericsson Cradlepoint,Networking,cradlepoint.com; ericsson.com,
+everpure,Everpure (formerly Pure Storage),Storage,everpuredata.com; purestorage.com; portworx.com,
+extreme-networks,Extreme Networks,Networking,extremenetworks.com,
+f5,F5,Application delivery,f5.com; nginx.com; nginx.org,
+fortinet,Fortinet,Network security,fortinet.com,
+hitachi-vantara,Hitachi Vantara,Storage,hitachivantara.com,
+hp-inc,HP Inc,PCs and printers,hp.com,PCs and printers.
+hpe,HPE,Servers; Networking; Storage,hpe.com; juniper.net; arubanetworks.com,"HPE servers, storage and networking, including HPE Aruba Networking and Juniper Networks."
+imprivata,Imprivata,Identity,imprivata.com,
+infoblox,Infoblox,DNS and network services,infoblox.com,
+jamf,Jamf,Endpoint management,jamf.com,
+knowbe4,KnowBe4,Security awareness,knowbe4.com,
+microsoft,Microsoft,Operating systems; Cloud,microsoft.com; windows.com; github.com/microsoft,"Windows, Windows Server, Azure and Microsoft 365."
+netapp,NetApp,Storage,netapp.com,
+nutanix,Nutanix,Virtualization,nutanix.com,
+omnissa,Omnissa,Virtualization; Endpoint management,omnissa.com,
+palo-alto-networks,Palo Alto Networks,Network security,paloaltonetworks.com,
+quantum,Quantum,Storage,quantum.com,
+red-hat,Red Hat,Operating systems,redhat.com,
+rubrik,Rubrik,Backup,rubrik.com,
+securitas-healthcare,Securitas Healthcare,Healthcare technology,securitas.com; securitashealthcare.com,
+sentinelone,SentinelOne,Endpoint security,sentinelone.com,
+synology,Synology,Storage,synology.com,Rackmount business lines only; desktop and consumer models are out of scope.
+tanium,Tanium,Endpoint management,tanium.com,
+tenable,Tenable,Security tools,tenable.com,
+trend-micro,Trend Micro,Endpoint security,trendmicro.com,
+veeam,Veeam,Backup,veeam.com,
+verkada,Verkada,Physical security,verkada.com,
+watchguard,WatchGuard,Network security,watchguard.com,
