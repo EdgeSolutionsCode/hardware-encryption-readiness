@@ -53,6 +53,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 | [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
+| [IBM](vendors/ibm-part-numbers.md) | 24 | 62 | 3 | 18 | 3 |
 | [NetApp](vendors/netapp-part-numbers.md) | 79 | 79 | 45 | 18 | 16 |
 | [Nokia](vendors/nokia-part-numbers.md) | 78 | 78 |  |  | 78 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |

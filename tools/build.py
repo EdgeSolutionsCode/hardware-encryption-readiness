@@ -1565,6 +1565,15 @@ def reached_features(features, rows):
     return found
 
 
+def scope_text(row):
+    """An ML-KEM row for data at rest runs inside the drive, not on the wire: say so wherever it decides an answer."""
+    if not row or row["feature_area"] != "data-at-rest" or row["pqc_key_exchange"] != "yes":
+        return ""
+    where = row["hardware_generation"].split(";")[0].strip() or "drives"
+    return ("Scope: the ML-KEM is only inside the %s, for the drive's key hand-off and firmware checks; it does not "
+            "change host-to-array or management encryption." % where)
+
+
 def lifecycle_release(software, release, rel_row, current):
     """What a lifecycle page says of a model's release: the last one, when the product line has a newer branch
     the model is not on, or else only the newest one it lists."""
@@ -1651,6 +1660,7 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
                 vendor_name, lifecycle_release(newest["software"], newest["last_release"], newest, current)[0],
                 newest["source_url"])
         out["What to do"] = prefix + f["customer_action"]
+        out["Limits"] = " ".join(x for x in (scope_text(f), out["Limits"]) if x)
         return out
     kem_lines = [f for f in kem_all if f["product_line"] in lines] or [
         f for f in features if f["pqc_key_exchange"] == "yes"]
@@ -1667,12 +1677,23 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         else:
             out["Why"] = ("The newest %s whose supported-model list names this model is %s; ML-KEM key exchange "
                           "starts at %s %s." % (software, newest["last_release"], software, first["min_version"]))
+        if scope_text(first):
+            out["Why"] += " " + scope_text(first)
         support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
             " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
             if lifecycle_text(part) else "")
-        out["What to do"] = ("Replace it with a model that runs %s %s or later to get an ML-KEM key exchange.%s"
-                             % (software, first["min_version"], support))
+        if scope_text(first):
+            # A release is not enough here: only the models the row names carry the hardware.
+            out["What to do"] = "Replace it with a model the vendor names for this feature: %s.%s" % (
+                first["model_or_series"].rstrip("."), support)
+        else:
+            out["What to do"] = ("Replace it with a model that runs %s %s or later to get an ML-KEM key exchange.%s"
+                                 % (software, first["min_version"], support))
         return out
+    # A row with a min_version is a statement about hardware only for a model it names that already runs that
+    # release; otherwise the release rows decide.
+    eol = [r for r in eol if not r["min_version"] or (
+        r.get("_named") and any(reach(r["min_version"], x) for x in general if x["product_line"] == r["product_line"]))]
     eol = [r for r in eol if r["product_line"] in lines | {part["product_line"]}] or [
         r for r in eol if r.get("_named")]
     if eol:
@@ -1687,7 +1708,12 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
             " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
             if lifecycle_text(part) else "")
-        out["What to do"] = "Replace it with a current model that has an ML-KEM key exchange.%s" % support
+        out["What to do"] = (row["customer_action"].rstrip(".") + "." if row["customer_action"] else
+                             "Replace it with a current model that has an ML-KEM key exchange.") + support
+        scope = scope_text(next((k for k in kem_all if k["product_line"] == row["product_line"]
+                                 and k["feature_area"] == row["feature_area"]), None))
+        if scope:
+            out["Why"] += " " + scope
         return out
     out["Answer"] = "unknown"
     if not rels:
@@ -1771,11 +1797,9 @@ def part_answers(registry, data, catalog, releases):
                         and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
-            # A row with a min_version marks one release the model cannot run, which the release rows already
-            # decide; a row without one is the vendor's statement about the model or line as a whole.
             eol = [dict(r, _named=r in mine) for r in general + mine
                    if r["availability"] == "not-supported" and r["upgrade_path"] in NO_UPGRADE
-                   and not r["min_version"] and r["source_access"] == "public"
+                   and r["source_access"] == "public"
                    and r["source_type"] in ("vendor-docs", "vendor-announcement")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
                                    registry[slug]["vendor"], planned, kem_all, current, eol))

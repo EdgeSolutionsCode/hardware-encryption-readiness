@@ -6,6 +6,8 @@ Category: Servers, Storage, Security tools. Scope: IBM Z and LinuxONE, Power, Fl
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/ibm.csv](../data/vendors/ibm.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [IBM part numbers](ibm-part-numbers.md).
+
 ## Available now
 
 ### IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11)
@@ -109,13 +111,13 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 ### IBM FlashSystem
 
-- **Data at rest · ML-KEM, ML-DSA**. Models: IBM FlashSystem 5600, 7600, 9600 with FlashCore Module 5 (FCM5, EDSFF E3.L); FCM5 (FlashSystem 5600/7600/9600, announced February 10, 2026). From Storage Virtualize 9.1.2. Default not stated. Waiting on FIPS validation. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in hardware. How to get it: not stated.
-  What to do: Buy FlashSystem 5600, 7600 or 9600 with FCM5 modules to get ML-KEM and ML-DSA inside the drive; it does not change host-to-array encryption.
+- **Data at rest · ML-KEM, ML-DSA**. Models: IBM FlashSystem 5600; IBM FlashSystem 7600; IBM FlashSystem 9600 (with FlashCore Module 5, FCM5, EDSFF E3.L); FlashCore Module 5 (FCM5) drives; FlashSystem 5600, 7600 and 9600, announced February 10, 2026. From 9.1.2. Default not stated. Waiting on FIPS validation. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in hardware. How to get it: not stated.
+  What to do: Run Storage Virtualize 9.1.2 or later with FlashCore Module 5 drives and turn the post-quantum option on.
   **Claim check:** IBM's roadmap says AES-256 'data at rest' protection is quantum-safe; true for the cipher, but the new PQC applies only to key hand-off and firmware authentication inside FCM5, not to host data in flight.
   Vendor's wording: ML-KEM (FIPS 203) and ML-DSA (FIPS 204); data encryption stays XTS-AES-256
   Notes: Redpaper: 'FCM5 further extends these capabilities through support for modern post-quantum cryptography standards, including ML-KEM and ML-DSA'; Table 4 shows PQC support 'Partial' (FCM4) vs 'Expanded' (FCM5). 'FCM4 and FCM5 are progressing through the FIPS 140-3 certification process.' Platform GA March 6, 2026 per IBM press release. What the algorithms protect (unlock PIN transport, firmware authenticity) comes from StorageReview, see third-party row. Does not protect host data in flight. This is the platform launch version. IBM states no PQC-specific minimum.
   [Source, vendor docs](https://www.redbooks.ibm.com/redpapers/pdfs/redp5725.pdf) · [Announcement](https://newsroom.ibm.com/next-generation-ibm-flashsystem-portfolio)
-- **Firmware signing · hybrid-ML-KEM, ML-DSA**. Models: IBM FlashSystem 5600, 7600, 9600 (FCM5): what the PQC protects, timing; FCM5. From Firmware 9.1.2. Default not stated. Waiting on FIPS validation. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in hardware. How to get it: firmware update.
+- **Firmware signing · hybrid-ML-KEM, ML-DSA**. Models: IBM FlashSystem 5600; IBM FlashSystem 7600; IBM FlashSystem 9600 (FCM5): what the PQC protects, timing; FCM5. From 9.1.2. Default not stated. Waiting on FIPS validation. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in hardware. How to get it: firmware update.
   What to do: Confirm with IBM that your FlashSystem 5600, 7600 or 9600 is on firmware 9.1.2 or later with FCM5 and which release enables the post-quantum features.
   Vendor's wording: Hybrid ML-DSA signatures verify module firmware; hybrid ML-KEM transports the unlock PIN to the module
   Notes: StorageReview (October 29, 2026) quoting IBM: 'available starting in October 2026 on eligible configurations running firmware 9.1.2 or later'. The IBM Redpaper and press release do not give this detail or date. The version comes from StorageReview.
@@ -197,7 +199,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 - **IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11) (Crypto Express7S (carry-forward on z17; z16, z15); IBM 4769 HSM; FC 0898 (dual-HSM); FC 0899 (single-HSM))**: Not supported, per the vendor's own statement. Newer hardware is needed. Replace Crypto Express7S with Crypto Express8S (FC 0908 or FC 0909) on z17 or z16 to get ML-KEM and ML-DSA. [Source, vendor docs](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf) · [KB or guide](https://www.redbooks.ibm.com/redbooks/pdfs/sg248580.pdf)
 - **IBM Power: firmware (IBM Power9; Power9)**: Not supported, per the vendor's own statement. Newer hardware is needed. Power9 has no quantum-safe secure boot; plan replacement with Power11. [Source, vendor docs](https://www.redbooks.ibm.com/redbooks/pdfs/sg248595.pdf)
 - **IBM FlashSystem (FlashSystem models using FlashCore Module 4 (U.2); FCM4)**: Data at rest needs this hardware; installed older hardware will not get it. FCM4 drives carry the pre-standard hybrid scheme only; plan FCM5 hardware (FlashSystem 5600, 7600, 9600) for ML-KEM and ML-DSA. [Source, vendor docs](https://www.redbooks.ibm.com/redpapers/pdfs/redp5725.pdf)
-- **IBM FlashSystem (FlashSystem models other than 5600, 7600 and 9600 (FCM5 media and its ML-KEM and ML-DSA); U.2 FlashCore Module generations (FCM1 to FCM4))**: Not supported, per the vendor's own statement. Newer hardware is needed. Older FlashSystem arrays cannot take FCM5 modules, so they cannot get FCM5 ML-KEM and ML-DSA; FCM4 drives have pre-standard Kyber and Dilithium. FlashSystem 5600, 7600 and 9600 take FCM5. [Source, vendor docs](https://www.redbooks.ibm.com/redpapers/pdfs/redp5725.pdf) · [Announcement](https://newsroom.ibm.com/next-generation-ibm-flashsystem-portfolio)
+- **IBM FlashSystem (IBM FlashSystem 5015; IBM FlashSystem 5035; IBM FlashSystem 5045; IBM FlashSystem 5200; IBM FlashSystem 5300; IBM FlashSystem 7200; IBM FlashSystem 7300; IBM FlashSystem 9100; IBM FlashSystem 9200; IBM FlashSystem 9500; IBM FlashSystem 9500R and variants (models other than 5600, 7600 and 9600: FCM5 media and its ML-KEM and ML-DSA); U.2 FlashCore Module generations (FCM1 to FCM4))**: Not supported, per the vendor's own statement. Newer hardware is needed. Older FlashSystem arrays cannot take FCM5 modules, so they cannot get FCM5 ML-KEM and ML-DSA; FCM4 drives have pre-standard Kyber and Dilithium. FlashSystem 5600, 7600 and 9600 take FCM5. [Source, vendor docs](https://www.redbooks.ibm.com/redpapers/pdfs/redp5725.pdf) · [Announcement](https://newsroom.ibm.com/next-generation-ibm-flashsystem-portfolio)
 
 ## Detection tooling
 
