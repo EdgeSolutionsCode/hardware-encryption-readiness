@@ -167,7 +167,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 - **Management plane**. Models: subscription.rhsm.redhat.com and cdn.redhat.com. From Client RHEL 10.1+ (default) or RHEL 9.7+ with DEFAULT:PQ. On by default. FIPS behavior not stated. Hybrid with a classical algorithm. Key exchange not stated. How to get it: software update.
   What to do: Use RHEL 10.1 or later (or 9.7+ with DEFAULT:PQ) for PQC key exchange to Red Hat subscription and CDN endpoints; older clients fall back to classical key exchange.
   Vendor's wording: Hybrid PQC key exchange in TLS
-  Notes: Red Hat enabled hybrid PQ key exchange on these services on 02-Jun-2026; clients without PQ support fall back automatically. PQC certificates later, not included. Performance: no throughput, CPS or handshake-cost figure published on this page.
+  Notes: Red Hat enabled hybrid PQ key exchange on these services on June 2, 2026; clients without PQ support fall back automatically. PQC certificates later, not included. Performance: no throughput, CPS or handshake-cost figure published on this page.
   [Source, vendor docs](https://access.redhat.com/articles/7139604)
 
 ## Planned or in preview

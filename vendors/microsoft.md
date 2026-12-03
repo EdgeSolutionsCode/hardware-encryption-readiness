@@ -266,7 +266,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
   What to do: Do not enable the ML-KEM groups where Windows legacy FIPS mode is required, because the reference page marks them unavailable in FIPS mode; check Windows builds 26100.8514 or later before enabling.
   **Claim check:** Microsoft's TLS supported groups page lists the ML-KEM groups as "Available in FIPS mode (legacy)" = No and says "NEW post-quantum ML-KEM groups are now available in the latest Windows Insider Preview builds for Windows 11 client and Windows Server 2025."
   Vendor's wording: x25519\_mlkem768, secp256r1\_mlkem768, secp384r1\_mlkem1024, mlkem512, mlkem768, mlkem1024
-  Notes: Reference page (updated Oct 20, 2026) lists the ML-KEM groups as supported but not enabled by default, TLS 1.3 only, and shows Available in FIPS mode (legacy) as No for each. Page still calls the groups new in Windows Insider Preview builds, which conflicts with the FAQ's cumulative-update availability; treat GA wording as unresolved. Notes legacy FIPS mode is no longer recommended. Performance: none published on this page. These are Release Preview builds.
+  Notes: Reference page (updated Oct 20, 2026) lists the ML-KEM groups as supported but not enabled by default, TLS 1.3 only, and shows Available in FIPS mode (legacy) as No for each. Page still calls the groups new in Windows Insider Preview builds, which conflicts with the FAQ's cumulative-update availability. Notes legacy FIPS mode is no longer recommended. Performance: none published on this page. These are Release Preview builds.
   [Source, vendor docs](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later)
 
 ### Microsoft Entra
