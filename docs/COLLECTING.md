@@ -53,3 +53,15 @@ python3 tools/build.py build
 Import replaces `data/vendors/<slug>.csv` with the new rows. It normalizes values to the vocabularies, fills `pqc_algorithms` from `algorithms`, and lists each claim and source from the old file that the new rows no longer carry (`CHECK old claim not matched`, `CHECK old source not cited`). Resolve every one of those before you commit: carry the claim forward, or confirm in `notes` why it no longer holds.
 
 Contributors run `validate` and open a pull request. Maintainers run `build` after merging, so the README counts and vendor pages change in one place.
+
+## 7. Add part numbers
+
+When a vendor publishes supported-model lists, its part numbers can get answers too. Collect two more files, `data/catalog/<slug>.csv` and `data/releases/<slug>.csv`, in the columns from SCHEMA.md. Each collector takes one vendor, so several can work at once.
+
+1. **Catalog.** Read the vendor's datasheets and ordering guides. The ordering table lists the orderable part numbers: write one row each. Expand a placeholder such as FWF-70G-[RC] into one row per region code the datasheet lists, and say so in `notes`. A bundle of hardware and a service term is `bundle` only when the vendor's own page lists its part number; reseller pages carry prices and do not count. Add a `model` row for each model a supported-model list names when no public page gives its part numbers. No prices anywhere.
+2. **Lifecycle.** Read the vendor's end-of-sale and end-of-support pages. Fill the dates and the replacement only from a page that opens without signing in. Otherwise put the page in `lifecycle_url`, its gate in `lifecycle_access`, and leave the dates empty.
+3. **Releases.** Read the supported-model list of every release on every branch the catalog's models run, oldest model first. Write one row per model and branch with the first and last release that names the model, and list every release in `releases` when the model skips one. A model the vendor lists apart from its general releases, for a special build, goes in a `special` row.
+4. **Check the counts.** Every release row's model is in the catalog, and every catalog model has a release row or a note saying why not. Compare counts with the sources: models on the newest list, part numbers in each ordering table.
+5. **Build and read the answers.** Run `python3 tools/build.py validate` and `python3 tools/build.py build`, then read `vendors/<slug>-part-numbers.md`. Each replace answer should name a release the vendor's lists support, and each unknown should say why.
+
+Reading release notes for supported-model lists is mechanical and suits a script that keeps a copy of each page it reads. Ordering tables need a careful read: datasheets print placeholders, footnotes and the odd misprint. For scale, the FortiGate data covers 240 models and 380 part numbers, from 118 FortiOS releases and 32 datasheets.

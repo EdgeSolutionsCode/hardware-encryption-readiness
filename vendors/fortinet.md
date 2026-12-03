@@ -6,6 +6,8 @@ Category: Network security.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/fortinet.csv](../data/vendors/fortinet.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Fortinet part numbers](fortinet-part-numbers.md).
+
 ## Available now
 
 ### FortiGate / FortiOS

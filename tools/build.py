@@ -11,8 +11,8 @@ Standard library only; Python 3.8 or later.
     python3 tools/build.py gaps SLUG         print one vendor's open questions
     python3 tools/build.py import FILE...    convert import CSVs into vendor files
 
-Contributors edit data/vendors/<slug>.csv and run validate. Maintainers run build
-after merging. Field rules: docs/SCHEMA.md. Collection steps: docs/COLLECTING.md.
+Contributors edit data/vendors/<slug>.csv, data/catalog/<slug>.csv and
+data/releases/<slug>.csv and run validate. Maintainers run build after merging. Field rules: docs/SCHEMA.md. Collection steps: docs/COLLECTING.md.
 """
 
 import argparse
@@ -1195,7 +1195,7 @@ def nothing_line(row):
     return text + (" " + links if links else "")
 
 
-def vendor_page(slug, entry, rows):
+def vendor_page(slug, entry, rows, has_parts=False):
     status = vendor_status(rows)
     out = ["# " + md(entry["vendor"]), "",
            "**%s.** %s." % (STATUS[status]["label"], md(STATUS[status]["meaning"].rstrip("."))), "",
@@ -1205,6 +1205,9 @@ def vendor_page(slug, entry, rows):
     out += ["", "Last checked %s. Vendors change PQC support often, so the vendor's own documentation wins "
             "over this page. Generated from [data/vendors/%s.csv](../data/vendors/%s.csv); questions still open "
             "for the vendor are in [GAPS.md](../GAPS.md)." % (long_date(max(r["checked_date"] for r in rows)), slug, slug), ""]
+    if has_parts:
+        out += ["Checking a specific model or part number? See [%s part numbers](%s-part-numbers.md)."
+                % (md(entry["vendor"]), slug), ""]
     sections = [
         ("Available now", shipping_rows(rows), feature_line),
         ("Planned or in preview", planned_rows(rows), feature_line),
@@ -1227,9 +1230,537 @@ def vendor_page(slug, entry, rows):
     return "\n".join(out)
 
 
-def vendor_pages(registry, data):
-    return OrderedDict((PAGES_DIR / (slug + ".md"), vendor_page(slug, registry[slug], data[slug]))
+def vendor_pages(registry, data, with_parts=()):
+    return OrderedDict((PAGES_DIR / (slug + ".md"), vendor_page(slug, registry[slug], data[slug], slug in with_parts))
                        for slug in sorted(data))
+
+
+# ----------------------------------------------------------- part numbers
+#
+# Three layers per vendor answer "can this exact part number get PQC?":
+#   data/catalog/<slug>.csv    models and orderable part numbers, with end-of-sale and end-of-support dates
+#   data/releases/<slug>.csv   which software releases each model can run
+#   data/vendors/<slug>.csv    which release adds which PQC feature (the product rows above)
+# build joins them into part-numbers.csv and one vendors/<slug>-part-numbers.md page per vendor.
+
+CATALOG_DIR = ROOT / "data" / "catalog"
+RELEASES_DIR = ROOT / "data" / "releases"
+PARTS_CSV = ROOT / "part-numbers.csv"
+
+CATALOG_COLUMNS = [
+    "vendor", "product_line", "model_family", "model", "model_name", "aliases", "part_number", "kind",
+    "hardware_generation", "description", "end_of_sale", "end_of_support", "replacement",
+    "lifecycle_url", "lifecycle_access", "source_url", "source_access", "checked_date", "notes",
+]
+CATALOG_REQUIRED = ("product_line", "model", "part_number", "kind", "source_url", "source_access", "checked_date")
+RELEASE_COLUMNS = [
+    "vendor", "product_line", "software", "model", "branch", "build", "first_release", "last_release",
+    "releases", "source_url", "source_access", "checked_date", "notes",
+]
+RELEASE_REQUIRED = ("product_line", "software", "model", "branch", "build", "first_release", "last_release",
+                    "source_url", "source_access", "checked_date")
+RELEASE_BUILD = vocab(
+    ("general", "General release", "The release's own supported-model list names the model."),
+    ("special", "Special build", "The vendor lists the model apart from the general releases, for a special build "
+                                 "of the release, such as one made for new hardware."),
+)
+
+PART_KIND = vocab(
+    ("hardware", "Hardware", "The appliance's own orderable part number, including regional, power, high-availability "
+                             "and other variants the vendor sells under their own number."),
+    ("bundle", "Bundle", "One orderable part number for the appliance together with support or security services "
+                         "for a term."),
+    ("revision", "Hardware revision", "A part number on the unit's label that marks a hardware revision, when the "
+                                      "vendor ties releases to it."),
+    ("model", "Model only", "A model the vendor names in a supported-models list or lifecycle page, with no orderable "
+                            "part number found in a public source. The model code stands in for the part number."),
+)
+PART_ANSWER = vocab(
+    ("update", "Update", "A release whose supported-model list names this model adds an ML-KEM key exchange. Most "
+                         "such features are opt-in, so turn them on after the update."),
+    ("replace", "Replace", "The newest release whose supported-model list names this model is older than the "
+                           "vendor's first release with an ML-KEM key exchange."),
+    ("unknown", "Unknown", "No general release list here names this model, or the vendor has not released an ML-KEM "
+                           "key exchange for this product line."),
+)
+PARTS_COLUMNS = [
+    "Vendor", "Part number", "Kind", "Model", "Model name", "Model family", "Product line", "Answer", "Why",
+    "What to do", "PQC release", "PQC feature", "Newest release", "Other PQC features", "Limits",
+    "End of sale", "End of support", "Lifecycle access", "Catalog source", "Release source", "PQC source",
+    "Lifecycle source",
+]
+LIFECYCLE_RANGE = (datetime.date(1990, 1, 1), datetime.date(2100, 12, 31))
+RELEASE_START = re.compile(r"^\d")
+
+
+def part_key(text):
+    """A part number or model with case, spaces and punctuation folded away: fg 60f, FG-60F and FG_60F match."""
+    return re.sub(r"[^A-Z0-9]", "", (text or "").upper())
+
+
+def version_key(text):
+    """The numbers in a release name, to order releases of one product: 7.6.10 after 7.6.9, 10.2.4-h3 after 10.2.4."""
+    return tuple(int(n) for n in re.findall(r"\d+", text or ""))
+
+
+def in_branch(release, branch):
+    """True when release belongs to branch: 7.6.10 is in 7.6, 7.60.1 is not."""
+    return release == branch or (release.startswith(branch) and not release[len(branch)].isdigit())
+
+
+def check_lifecycle_date(where, column, value, problems):
+    if not value:
+        return
+    if not DATE_RE.match(value):
+        problems.add(where, "%s %r: use YYYY-MM-DD" % (column, value))
+        return
+    try:
+        day = datetime.date.fromisoformat(value)
+    except ValueError:
+        problems.add(where, "%s %r is not a real date" % (column, value))
+        return
+    if not LIFECYCLE_RANGE[0] <= day <= LIFECYCLE_RANGE[1]:
+        problems.add(where, "%s %s is out of range" % (column, value))
+
+
+def check_source(where, row, problems, url_column="source_url", access_column="source_access", what="source"):
+    url, access = row[url_column], row[access_column]
+    if url and not URL_RE.match(url):
+        problems.add(where, "%s %r is not one http(s) URL" % (url_column, url))
+    if access and access not in SOURCE_ACCESS:
+        problems.add(where, "%s %r: use one of %s" % (access_column, access, ", ".join(SOURCE_ACCESS)))
+    if access == "none-found" and url:
+        problems.add(where, "%s none-found needs an empty %s" % (access_column, url_column))
+    if access and access != "none-found" and not url:
+        problems.add(where, "%s %s needs a %s (for a gated %s, the gate's URL)" % (access_column, access, url_column, what))
+
+
+def validate_catalog_row(where, row, vendor_name, problems):
+    for column in CATALOG_COLUMNS:
+        if column not in ("source_url", "lifecycle_url"):
+            check_text(where, column, row[column], problems)
+    if row["vendor"] != vendor_name:
+        problems.add(where, "vendor %r must match data/registry.csv (%r)" % (row["vendor"], vendor_name))
+    for column in CATALOG_REQUIRED:
+        if not row[column]:
+            problems.add(where, "%s is required" % column)
+    if row["kind"] and row["kind"] not in PART_KIND:
+        problems.add(where, "kind %r: use one of %s" % (row["kind"], ", ".join(PART_KIND)))
+    check_source(where, row, problems)
+    if row["source_access"] and row["source_access"] != "public":
+        problems.add(where, "a catalog row needs a public source; a part number seen only behind a login stays out")
+    if row["checked_date"]:
+        check_date(where, "checked_date", row["checked_date"], problems)
+    if row["kind"] == "model" and part_key(row["part_number"]) != part_key(row["model"]):
+        problems.add(where, "a model-only row repeats its model in part_number")
+    if row["aliases"] and row["aliases"] != "; ".join(split_list(row["aliases"])):
+        problems.add(where, "aliases: separate names with '; '")
+    for column in ("end_of_sale", "end_of_support"):
+        check_lifecycle_date(where, column, row[column], problems)
+    if row["end_of_sale"] and row["end_of_support"] and row["end_of_support"] < row["end_of_sale"]:
+        problems.add(where, "end_of_support is before end_of_sale")
+    check_source(where, row, problems, "lifecycle_url", "lifecycle_access", "lifecycle source")
+    if row["lifecycle_url"] and not row["lifecycle_access"]:
+        problems.add(where, "lifecycle_url needs lifecycle_access")
+    if (row["end_of_sale"] or row["end_of_support"] or row["replacement"]) and row["lifecycle_access"] != "public":
+        problems.add(where, "end-of-sale, end-of-support and replacement need a public lifecycle source; when the "
+                            "dates sit behind a login, leave them empty and record the gate in lifecycle_url and "
+                            "lifecycle_access")
+
+
+def validate_release_row(where, row, vendor_name, problems):
+    for column in RELEASE_COLUMNS:
+        if column != "source_url":
+            check_text(where, column, row[column], problems)
+    if row["vendor"] != vendor_name:
+        problems.add(where, "vendor %r must match data/registry.csv (%r)" % (row["vendor"], vendor_name))
+    for column in RELEASE_REQUIRED:
+        if not row[column]:
+            problems.add(where, "%s is required" % column)
+    check_source(where, row, problems)
+    if row["source_access"] and row["source_access"] != "public":
+        problems.add(where, "a release row needs a public source; record a gated matrix in GAPS through the vendor "
+                            "file instead")
+    if row["checked_date"]:
+        check_date(where, "checked_date", row["checked_date"], problems)
+    branch = row["branch"]
+    if branch and (not RELEASE_START.match(branch) or len(version_key(branch)) < 2):
+        problems.add(where, "branch %r: write the release train as two numbers, such as 7.6 or 17.12" % branch)
+    for column in ("first_release", "last_release"):
+        value = row[column]
+        if value and branch and (not RELEASE_START.match(value) or not in_branch(value, branch)):
+            problems.add(where, "%s %r is not a release in branch %r" % (column, value, branch))
+    if row["first_release"] and row["last_release"] and \
+            version_key(row["first_release"]) > version_key(row["last_release"]):
+        problems.add(where, "first_release is after last_release")
+    if row["build"] and row["build"] not in RELEASE_BUILD:
+        problems.add(where, "build %r: use one of %s" % (row["build"], ", ".join(RELEASE_BUILD)))
+    if row["releases"]:
+        listed = split_list(row["releases"])
+        if row["releases"] != "; ".join(listed):
+            problems.add(where, "releases: separate them with '; '")
+        bad = [r for r in listed if branch and (not RELEASE_START.match(r) or not in_branch(r, branch))]
+        if bad:
+            problems.add(where, "releases %s are not in branch %r" % (", ".join(bad), branch))
+        elif listed != sorted(unique(listed), key=version_key):
+            problems.add(where, "releases: list each release once, oldest first")
+        elif (listed[0], listed[-1]) != (row["first_release"], row["last_release"]):
+            problems.add(where, "releases must start at first_release and end at last_release")
+
+
+def load_layer(directory, columns, registry, problems, validate):
+    out = OrderedDict()
+    if not directory.exists():
+        return out
+    for path in sorted(directory.glob("*")):
+        where = rel(path)
+        if path.suffix != ".csv":
+            problems.add(where, "files here end in .csv")
+            continue
+        if path.stem not in registry:
+            problems.add(where, "slug %r is not in data/registry.csv" % path.stem)
+            continue
+        text, header, raw = read_csv(path)
+        if header != columns:
+            problems.add(where, "header must be: " + ",".join(columns))
+            continue
+        rows = []
+        for line_no, values in raw:
+            loc = "%s:%d" % (where, line_no)
+            if len(values) != len(columns):
+                problems.add(loc, "expected %d values, found %d" % (len(columns), len(values)))
+                continue
+            row = OrderedDict(zip(columns, values))
+            for column, value in row.items():
+                if value != value.strip():
+                    problems.add(loc, "%s has leading or trailing spaces" % column)
+            validate(loc, row, registry[path.stem]["vendor"], problems)
+            row["_where"] = loc
+            rows.append(row)
+        if not rows:
+            problems.add(where, "no rows")
+        if len(rows) == len(raw) and text != csv_text(columns, rows):
+            problems.add(where, "not in canonical CSV form; run: python3 tools/build.py fmt")
+        out[path.stem] = rows
+    return out
+
+
+AGREE_BY_MODEL = ("product_line", "model_family", "model_name", "hardware_generation", "end_of_sale",
+                  "end_of_support", "replacement")
+
+
+def load_parts(registry, data, problems):
+    """The catalog and release layers, checked against each other and against the vendor files."""
+    catalog = load_layer(CATALOG_DIR, CATALOG_COLUMNS, registry, problems, validate_catalog_row)
+    releases = load_layer(RELEASES_DIR, RELEASE_COLUMNS, registry, problems, validate_release_row)
+    for slug, rows in catalog.items():
+        seen = {}
+        for row in rows:
+            key = part_key(row["part_number"])
+            if key in seen:
+                problems.add(row["_where"], "part number %r repeats %s" % (row["part_number"], seen[key]))
+            seen.setdefault(key, row["_where"])
+        by_model = OrderedDict()
+        for row in rows:
+            by_model.setdefault(row["model"], []).append(row)
+        for model, group in by_model.items():
+            for column in AGREE_BY_MODEL:
+                values = unique(r[column] for r in group)
+                if len(values) > 1:
+                    problems.add(group[0]["_where"], "model %s has different %s values: %s"
+                                 % (model, column, "; ".join(values)))
+    for slug, rows in releases.items():
+        if slug not in catalog:
+            problems.add(rel(RELEASES_DIR / (slug + ".csv")), "needs data/catalog/%s.csv for its models" % slug)
+            continue
+        models = {r["model"] for r in catalog[slug]}
+        lines = {r["product_line"] for r in data.get(slug, [])}
+        seen = {}
+        for row in rows:
+            if row["model"] not in models:
+                problems.add(row["_where"], "model %r is not in data/catalog/%s.csv" % (row["model"], slug))
+            if row["product_line"] not in lines:
+                problems.add(row["_where"], "product_line %r matches no product_line in data/vendors/%s.csv; it "
+                                            "names the product rows whose features these releases carry"
+                             % (row["product_line"], slug))
+            key = (row["model"], row["software"], row["branch"], row["build"])
+            if key in seen:
+                problems.add(row["_where"], "repeats %s" % seen[key])
+            seen.setdefault(key, row["_where"])
+    return catalog, releases
+
+
+def model_keys(rows):
+    """Every way the catalog writes a model, folded by part_key, mapped to the model."""
+    keys = {}
+    for row in rows:
+        for name in [row["model"], row["model_name"]] + split_list(row["aliases"]):
+            if part_key(name):
+                keys.setdefault(part_key(name), row["model"])
+    return keys
+
+
+def named_models(row, keys, all_models):
+    """The catalog models a product row names in model_or_series or part_number. 'and variants' adds the
+    models whose code extends a named one (FG-40F-3G4G for FG-40F)."""
+    text = row["model_or_series"] + "; " + row["part_number"]
+    found, word = set(), ""
+    for token in re.split(r"[,;/()]|\band\b", text):
+        model = keys.get(part_key(token))
+        bare = re.match(r"\s*(\d+[A-Z]+)\b", token)
+        if not model and bare and word:
+            # "FortiGate 40F, 60F and 50G series": 60F and 50G take the product word of 40F.
+            model = keys.get(part_key(word + bare.group(1)))
+        if model:
+            found.add(model)
+            named = re.match(r"\s*([A-Za-z][A-Za-z ]*?)\s*\d", token)
+            word = named.group(1) if named else word
+    if found and re.search(r"\bvariants?\b", text, re.I):
+        for model in all_models:
+            if any(model.startswith(base + "-") for base in found):
+                found.add(model)
+    return found
+
+
+def reach(min_version, rel_row):
+    """The release at which a model on rel_row gets a feature that starts at min_version, or None.
+    A feature is taken to stay in every later branch; a product row that names a model records an exception.
+    With releases listed, only those count: a release whose list leaves the model out is skipped."""
+    need, branch = version_key(min_version), version_key(rel_row["branch"])[:2]
+    if not need or len(branch) < 2:
+        return None
+    first = rel_row["first_release"] or rel_row["branch"]
+    if branch > need[:2]:
+        return first
+    if branch == need[:2] and version_key(rel_row["last_release"]) >= need:
+        listed = split_list(rel_row["releases"])
+        if listed:
+            return min((r for r in listed if version_key(r) >= need), key=version_key)
+        return first if version_key(first) > need else min_version
+    return None
+
+
+def first_sentence(text):
+    m = re.match(r"(.+?[.;])(\s|$)", text)
+    return (m.group(1) if m else text).rstrip(";.") + "."
+
+
+def lifecycle_text(row):
+    if row["lifecycle_access"] in GATED_ACCESS:
+        return "%s: %s" % (label(SOURCE_ACCESS, row["lifecycle_access"]), row["lifecycle_url"])
+    return ""
+
+
+def reached_features(features, rows):
+    """(release, feature row, release row) for each feature a model gets on these release rows, earliest first."""
+    found = []
+    for f in features:
+        options = [(reach(f["min_version"], r), r) for r in rows if r["product_line"] == f["product_line"]]
+        options = [(v, r) for v, r in options if v]
+        if options:
+            version, rel_row = min(options, key=lambda o: version_key(o[0]))
+            found.append((version, f, rel_row))
+    found.sort(key=lambda x: version_key(x[0]))
+    return found
+
+
+def answer_part(part, rels, features, limits, vendor_name):
+    """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
+    model that has no general release, and are mentioned when they add the feature earlier."""
+    out = OrderedDict((c, "") for c in PARTS_COLUMNS)
+    out.update({"Vendor": vendor_name, "Part number": part["part_number"], "Kind": label(PART_KIND, part["kind"]),
+                "Model": part["model"], "Model name": part["model_name"], "Model family": part["model_family"],
+                "Product line": part["product_line"], "End of sale": part["end_of_sale"],
+                "End of support": part["end_of_support"],
+                "Lifecycle access": label(SOURCE_ACCESS, part["lifecycle_access"]) if part["lifecycle_access"] else "",
+                "Catalog source": part["source_url"], "Lifecycle source": part["lifecycle_url"]})
+    general = [r for r in rels if r["build"] == "general"]
+    special = [r for r in rels if r["build"] == "special"]
+    software = rels[0]["software"] if rels else ""
+    newest = max(general or special, key=lambda r: version_key(r["last_release"])) if rels else None
+    lines = {r["product_line"] for r in rels}
+    features = [f for f in features if f["product_line"] in lines]
+    if newest:
+        out["Newest release"] = "%s %s%s" % (software, newest["last_release"], "" if general else " (special build)")
+    reached, reached_special = reached_features(features, general), reached_features(features, special)
+    shown = reached or reached_special
+    if shown:
+        firsts = OrderedDict()
+        for version, f, _ in shown:
+            area = f["feature_area"]
+            firsts.setdefault(label(FEATURE_AREA, area) + (" (see the vendor page)" if area == "other" else ""), version)
+        out["Other PQC features"] = "; ".join("%s from %s" % (area, v) for area, v in firsts.items())
+    out["Limits"] = " ".join(unique("%s from %s: %s" % (label(FEATURE_AREA, r["feature_area"]), r["min_version"],
+                                                       first_sentence(r["customer_action"]))
+                                    for r in limits if any(reach(r["min_version"], x) for x in rels)))
+    kem = [x for x in reached if x[1]["pqc_key_exchange"] == "yes"]
+    kem_special = [x for x in reached_special if x[1]["pqc_key_exchange"] == "yes"]
+    if kem or kem_special:
+        version, f, rel_row = (kem or kem_special)[0]
+        out["_feature"] = f
+        area = label(FEATURE_AREA, f["feature_area"])
+        state = {"opt-in": " It is opt-in: turn it on after the update.", "on": " It is on by default."}
+        out.update({"Answer": "update",
+                    "PQC release": "%s %s%s" % (software, version, "" if kem else " (special build)"),
+                    "PQC feature": "%s (%s)" % (area, algorithm_text(f) or f["algorithms"]),
+                    "Release source": rel_row["source_url"], "PQC source": f["source_url"]})
+        if not kem:
+            why = ("%s %s added an ML-KEM key exchange for %s. No general release lists this model; the "
+                   "vendor lists it for a special build of %s %s." % (software, f["min_version"], area, software,
+                                                                     version))
+            prefix = "This model runs only a special build of %s %s or later so far. " % (software, version)
+        elif version == f["min_version"]:
+            why = "%s %s adds an ML-KEM key exchange for %s, and its supported-model list names this model." % (
+                software, version, area)
+            prefix = ""
+        else:
+            why = ("%s %s added an ML-KEM key exchange for %s; the first release with it whose supported-model "
+                   "list names this model is %s %s." % (software, f["min_version"], area, software, version))
+            prefix = "This model needs %s %s or later. " % (software, version)
+        if kem and kem_special and version_key(kem_special[0][0]) < version_key(version):
+            why += " The vendor also lists this model for a special build of %s %s." % (software, kem_special[0][0])
+        out["Why"] = why + state.get(f["default_state"], "")
+        out["What to do"] = prefix + f["customer_action"]
+        return out
+    kem_lines = [f for f in features if f["pqc_key_exchange"] == "yes"]
+    if general and kem_lines:
+        first = min(kem_lines, key=lambda f: version_key(f["min_version"]))
+        out.update({"Answer": "replace", "Release source": newest["source_url"], "PQC source": first["source_url"],
+                    "PQC feature": "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
+                                                algorithm_text(first) or first["algorithms"])})
+        out["Why"] = ("The newest %s whose supported-model list names this model is %s; ML-KEM key exchange "
+                      "starts at %s %s." % (software, newest["last_release"], software, first["min_version"]))
+        support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
+            " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
+            if lifecycle_text(part) else "")
+        out["What to do"] = ("Replace it with a model that runs %s %s or later to get an ML-KEM key exchange.%s"
+                             % (software, first["min_version"], support))
+        return out
+    out["Answer"] = "unknown"
+    if not rels:
+        out["Why"] = "No supported-release list in this repository names this model." + (
+            " Catalog note: " + part["notes"] if part["notes"] else "")
+        out["What to do"] = "Ask the vendor which releases this model runs and whether any adds an ML-KEM key exchange."
+        return out
+    out["Release source"] = newest["source_url"]
+    if kem_lines:
+        out["Why"] = ("No general release lists this model; the vendor lists it only for a special build of "
+                      "%s %s, which has no ML-KEM key exchange." % (software, newest["last_release"]))
+        out["What to do"] = ("Ask the vendor which general release will support this model and whether it has "
+                             "an ML-KEM key exchange.")
+    else:
+        out["Why"] = "%s has no generally available ML-KEM key exchange for %s yet." % (
+            vendor_name, name_list(unique(r["product_line"] for r in rels)))
+        out["What to do"] = "Watch the vendor page; ask the vendor for a release and date."
+    return out
+
+
+def part_answers(registry, data, catalog, releases):
+    """part-numbers.csv rows, vendor by vendor, in catalog order."""
+    out = []
+    for slug in sorted(catalog, key=lambda s: registry[s]["vendor"].lower()):
+        rows = catalog[slug]
+        keys = model_keys(rows)
+        all_models = unique(r["model"] for r in rows)
+        rel_by_model = {}
+        for r in releases.get(slug, []):
+            rel_by_model.setdefault(r["model"], []).append(r)
+        general, specific = [], {}
+        for r in data.get(slug, []):
+            named = named_models(r, keys, all_models)
+            for model in named:
+                specific.setdefault(model, []).append(r)
+            if not named:
+                general.append(r)
+        for part in rows:
+            mine = specific.get(part["model"], [])
+            features = [r for r in general + mine if r["availability"] == "ga" and has_pqc_feature(r)
+                        and version_key(r["min_version"])]
+            limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
+            out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
+                                   registry[slug]["vendor"]))
+    return out
+
+
+def parts_csv(answers):
+    return csv_text(PARTS_COLUMNS, answers)
+
+
+def parts_page(slug, entry, answers):
+    """vendors/<slug>-part-numbers.md: one line per model, grouped by answer."""
+    by_model = OrderedDict()
+    for a in answers:
+        by_model.setdefault(a["Model"], []).append(a)
+    counts = Counter(a["Answer"] for a in answers)
+    model_counts = Counter(group[0]["Answer"] for group in by_model.values())
+    out = ["# %s part numbers" % md(entry["vendor"]), "",
+           "Can each %s part number get a post-quantum (ML-KEM) key exchange? %d part numbers and models from %d "
+           "models: %s." % (md(entry["vendor"]), len(answers), len(by_model), ", ".join(
+               "%s %d" % (label(PART_ANSWER, v).lower(), counts[v]) for v in PART_ANSWER if counts[v])), "",
+           "Generated from [data/catalog/%s.csv](../data/catalog/%s.csv), [data/releases/%s.csv](../data/releases/%s.csv) "
+           "and [data/vendors/%s.csv](../data/vendors/%s.csv); every part number with its sources is in "
+           "[part-numbers.csv](../part-numbers.csv). The product page is [%s](%s.md)."
+           % (slug, slug, slug, slug, slug, slug, md(entry["vendor"]), slug), ""]
+    public = label(SOURCE_ACCESS, "public")
+    gates = unique("%s: %s" % (a["Lifecycle access"].lower(), a["Lifecycle source"]) for a in answers
+                   if a["Lifecycle source"] and a["Lifecycle access"] != public)
+    if gates:
+        out += ["End-of-sale and end-of-support dates are behind a %s." % md("; ".join(gates)), ""]
+    sections = [("update", "Can get it by a software update", ["Model", "Model name", "Part numbers", "PQC release",
+                                                                "Newest release", "Limits"]),
+                ("replace", "Needs replacement", ["Model", "Model name", "Part numbers", "Newest release",
+                                                  "End of support"]),
+                ("unknown", "Unknown", ["Model", "Model name", "Part numbers", "Why"])]
+    for answer, title, columns in sections:
+        groups = [g for g in by_model.values() if g[0]["Answer"] == answer]
+        if not groups:
+            continue
+        rows = []
+        for g in sorted(groups, key=lambda g: (g[0]["Product line"], version_key(g[0]["Model"]), g[0]["Model"])):
+            parts = [a["Part number"] for a in g if part_key(a["Part number"]) != part_key(a["Model"])]
+            rows.append({"Model": g[0]["Model"], "Model name": g[0]["Model name"],
+                         "Part numbers": name_list(parts, limit=3) if parts else "",
+                         "PQC release": g[0]["PQC release"], "Newest release": g[0]["Newest release"],
+                         "Limits": g[0]["Limits"], "End of support": g[0]["End of support"], "Why": g[0]["Why"]})
+        # A column with nothing in it for this vendor, such as gated end-of-support dates, is left out.
+        columns = [c for c in columns if c == "Model" or any(r[c] for r in rows)]
+        out += ["## %s (%d models)" % (title, model_counts[answer]), "", PART_ANSWER[answer]["meaning"], "",
+                "| " + " | ".join(columns) + " |", "|" + "---|" * len(columns)]
+        out += ["| " + " | ".join(md(r[c]) for c in columns) + " |" for r in rows]
+        out.append("")
+    return "\n".join(out)
+
+
+def parts_pages(registry, answers):
+    pages = OrderedDict()
+    by_vendor = OrderedDict()
+    for a in answers:
+        by_vendor.setdefault(a["Vendor"], []).append(a)
+    slugs = {e["vendor"]: s for s, e in registry.items()}
+    for vendor, group in by_vendor.items():
+        slug = slugs[vendor]
+        pages[PAGES_DIR / (slug + "-part-numbers.md")] = parts_page(slug, registry[slug], group)
+    return pages
+
+
+def parts_readme_block(registry, answers):
+    if not answers:
+        return "\nNo vendor has part-number data yet.\n"
+    by_vendor = OrderedDict()
+    for a in answers:
+        by_vendor.setdefault(a["Vendor"], []).append(a)
+    slugs = {e["vendor"]: s for s, e in registry.items()}
+    out = ["", "| Vendor | Models | Part numbers and models | Update | Replace | Unknown |", "|---|---|---|---|---|---|"]
+    for vendor, group in by_vendor.items():
+        models = OrderedDict()
+        for a in group:
+            models.setdefault(a["Model"], a["Answer"])
+        c = Counter(models.values())
+        out.append("| [%s](vendors/%s-part-numbers.md) | %d | %d | %s | %s | %s |" % (
+            md(vendor), slugs[vendor], len(models), len(group), c["update"] or "", c["replace"] or "",
+            c["unknown"] or ""))
+    out += ["", "Update, Replace and Unknown count models.", ""]
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ gaps
@@ -1305,7 +1836,7 @@ def replace_block(text, name, content, where):
     return pattern.sub(lambda m: m.group(1) + content + m.group(3), text, count=1)
 
 
-def readme_blocks(registry, data):
+def readme_blocks(registry, data, answers=()):
     statuses = Counter(vendor_status(rows) for rows in data.values())
     counts = ["", "| Status | Vendors | Meaning |", "|---|---|---|"]
     counts += ["| %s | %d | %s |" % (STATUS[s]["label"], statuses.get(s, 0), STATUS[s]["meaning"]) for s in STATUS]
@@ -1385,12 +1916,13 @@ def readme_blocks(registry, data):
         "cannot-upgrade": "\n".join(blocked),
         "detection-tools": "\n".join(detection),
         "vendor-table": "\n".join(table),
+        "part-numbers": parts_readme_block(registry, list(answers)),
     }
 
 
-def readme_text(registry, data):
+def readme_text(registry, data, answers=()):
     text = README.read_text(encoding="utf-8")
-    for name, content in readme_blocks(registry, data).items():
+    for name, content in readme_blocks(registry, data, answers).items():
         text = replace_block(text, name, content, rel(README))
     return text
 
@@ -1412,21 +1944,29 @@ def schema_text():
     out += ["", "### category (data/registry.csv)", "", "One to three, separated by `; `.", "",
             "| Category | Covers |", "|---|---|"]
     out += ["| %s | %s |" % (c, d["meaning"]) for c, d in CATEGORY.items()]
+    for title, values in (("kind (data/catalog)", PART_KIND), ("build (data/releases)", RELEASE_BUILD),
+                          ("Answer (part-numbers.csv)", PART_ANSWER)):
+        out += ["", "### " + title, "", "| Value | Shown as | Meaning |", "|---|---|---|"]
+        out += ["| `%s` | %s | %s |" % (v, d["label"], d["meaning"]) for v, d in values.items()]
     out += ["", "### Vendor status (derived)", "", "| Status | Rule |", "|---|---|"]
     out += ["| %s | %s |" % (d["label"], d["meaning"]) for d in STATUS.values()]
     out.append("")
     return replace_block(text, "vocabularies", "\n".join(out), rel(SCHEMA_MD))
 
 
-def generated(registry, data):
+def generated(registry, data, parts):
+    catalog, releases = parts
+    answers = part_answers(registry, data, catalog, releases)
     files = OrderedDict([
         (VENDORS_CSV, vendors_csv(registry, data)),
         (PRODUCTS_CSV, products_csv(registry, data)),
+        (PARTS_CSV, parts_csv(answers)),
         (GAPS_MD, gaps_md(registry, data)),
-        (README, readme_text(registry, data)),
+        (README, readme_text(registry, data, answers)),
         (SCHEMA_MD, schema_text()),
     ])
-    files.update(vendor_pages(registry, data))
+    files.update(vendor_pages(registry, data, with_parts=set(catalog)))
+    files.update(parts_pages(registry, answers))
     return files
 
 
@@ -1660,14 +2200,21 @@ def cmd_import(args):
 
 # ------------------------------------------------------------- commands
 
+def parts_summary(parts):
+    catalog, releases = parts
+    return "%d part numbers and models for %d vendors, %d release rows" % (
+        sum(len(r) for r in catalog.values()), len(catalog), sum(len(r) for r in releases.values()))
+
+
 def cmd_validate(args):
     registry, data, problems = load_all()
+    parts = load_parts(registry, data, problems)
     check_docs(problems)
     if problems:
         print("\n".join(problems.items))
         print("%d problem(s)" % len(problems.items))
         return 1
-    print("ok: %d vendors, %d rows" % (len(data), sum(len(r) for r in data.values())))
+    print("ok: %d vendors, %d rows; %s" % (len(data), sum(len(r) for r in data.values()), parts_summary(parts)))
     return 0
 
 
@@ -1684,16 +2231,25 @@ def cmd_fmt(args):
             continue
         rows = [OrderedDict((c, v.strip()) for c, v in zip(COLUMNS, values)) for _, values in raw]
         path.write_text(csv_text(COLUMNS, rows), encoding="utf-8")
+    for directory, columns in ((CATALOG_DIR, CATALOG_COLUMNS), (RELEASES_DIR, RELEASE_COLUMNS)):
+        for path in sorted(directory.glob("*.csv")) if directory.exists() else []:
+            _, header, raw = read_csv(path)
+            if header != columns or any(len(v) != len(columns) for _, v in raw):
+                print("skipped %s: header or row length is wrong; run validate" % rel(path))
+                continue
+            rows = [OrderedDict((c, v.strip()) for c, v in zip(columns, values)) for _, values in raw]
+            path.write_text(csv_text(columns, rows), encoding="utf-8")
     return cmd_validate(args)
 
 
 def cmd_build(args):
     registry, data, problems = load_all()
+    parts = load_parts(registry, data, problems)
     if problems:
         print("\n".join(problems.items))
         print("not built: fix the problems above first")
         return 1
-    files = generated(registry, data)
+    files = generated(registry, data, parts)
     PAGES_DIR.mkdir(exist_ok=True)
     for path, content in files.items():
         if not path.exists() or path.read_text(encoding="utf-8") != content:
@@ -1702,17 +2258,18 @@ def cmd_build(args):
     for path in stale_pages(files):
         path.unlink()
         print("removed " + rel(path))
-    print("ok: %d vendors, %d rows" % (len(data), sum(len(r) for r in data.values())))
+    print("ok: %d vendors, %d rows; %s" % (len(data), sum(len(r) for r in data.values()), parts_summary(parts)))
     return 0
 
 
 def cmd_check(args):
     registry, data, problems = load_all()
+    parts = load_parts(registry, data, problems)
     check_docs(problems)
     if problems:
         print("\n".join(problems.items))
         return 1
-    files = generated(registry, data)
+    files = generated(registry, data, parts)
     stale = [rel(p) for p, c in files.items() if not p.exists() or p.read_text(encoding="utf-8") != c]
     stale += [rel(p) + " (no vendor file)" for p in stale_pages(files)]
     if stale:

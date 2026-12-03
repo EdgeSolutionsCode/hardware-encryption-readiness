@@ -1,6 +1,6 @@
 # Data format
 
-Each vendor has one CSV file, `data/vendors/<slug>.csv`. A row covers one product line, model, series or version for one feature area, such as TLS, SSH or firmware signing. `data/registry.csv` lists the vendors.
+Each vendor has one CSV file, `data/vendors/<slug>.csv`. A row covers one product line, model, series or version for one feature area, such as TLS, SSH or firmware signing. `data/registry.csv` lists the vendors. A vendor can also have two part-number files, `data/catalog/<slug>.csv` and `data/releases/<slug>.csv`, described under [Part-number files](#part-number-files).
 
 Everything else is generated from those files by `python3 tools/build.py build`. Do not edit generated files by hand; the next build overwrites them.
 
@@ -8,10 +8,14 @@ Everything else is generated from those files by `python3 tools/build.py build`.
 |---|---|---|
 | `data/registry.csv` | One line per vendor: slug, name, category, domains, scope | Hand |
 | `data/vendors/<slug>.csv` | The vendor's product rows | Hand, or `tools/build.py import` |
+| `data/catalog/<slug>.csv` | The vendor's models and orderable part numbers | Hand, or a collector script |
+| `data/releases/<slug>.csv` | Which software releases each model runs | Hand, or a collector script |
 | `vendors.csv` | One summary line per vendor | Build |
 | `products.csv` | Every product row from every vendor, with its category | Build |
 | `vendors/<slug>.md` | One page per vendor | Build |
 | `GAPS.md` | Open questions for each vendor | Build |
+| `part-numbers.csv` | One answer per part number, for vendors with a catalog | Build |
+| `vendors/<slug>-part-numbers.md` | The answers for one vendor, grouped by answer | Build |
 | `README.md` | The blocks between `GENERATED` markers | Build |
 | This file | The vocabulary tables at the end | Build |
 
@@ -82,6 +86,83 @@ The header is these 29 columns in this order. The first 27 are the import format
 - **Vendor status** comes from the rows. Shipping in part: at least one generally available PQC feature, not counting detection tooling. Planned or in preview: no generally available feature, but a preview or an announcement. Detection tooling only: tools that find classical cryptography, with no PQC in the vendor's own products. No public position found: none of these.
 - **Post-quantum ready** counts rows with `pqc_key_exchange` `yes`. **Not post-quantum ready** counts rows with `no` or `non-standard-pqc`: classical key exchange, or a post-quantum key exchange that is not ML-KEM.
 - **Can't be upgraded** counts not-supported rows plus rows whose `upgrade_path` is `replace-hardware` or `end-of-life`, leaving out a release that already has a PQC feature and is only end of life.
+
+## Part-number files
+
+Vendors publish PQC support per software release. Two more files per vendor turn that into an answer per part number:
+
+1. `data/catalog/<slug>.csv` lists the models and orderable part numbers.
+2. `data/releases/<slug>.csv` lists the software releases each model runs.
+3. `data/vendors/<slug>.csv`, the vendor file above, says which release adds which PQC feature.
+
+The build joins the three into `part-numbers.csv` and `vendors/<slug>-part-numbers.md`. A vendor without a catalog is answered by product row only. A release file needs a catalog file; a catalog file alone answers unknown for every part number.
+
+### data/catalog/<slug>.csv
+
+One row per orderable part number. A model with no orderable part number in a public source gets one row of kind `model`, with the model code in `part_number`. Each column of a model's rows that describes the model (`product_line`, `model_family`, `model_name`, `hardware_generation`, the lifecycle dates and `replacement`) must agree across them.
+
+| Column | What goes in it |
+|---|---|
+| `vendor` | The name from `data/registry.csv`. |
+| `product_line` | Required. The product family as the vendor names it, such as FortiGate or FortiWiFi. |
+| `model_family` | The series the vendor's datasheet names, such as FortiGate 60F series. |
+| `model` | Required. The model code as the vendor's supported-model lists write it, such as FG-60F. Release rows join on it. |
+| `model_name` | The model's name in words, such as FortiGate 60F. The matcher accepts it. |
+| `aliases` | Other ways the vendor writes the model, such as FGT-60F, separated by `; `. The matcher accepts them. |
+| `part_number` | Required. The part number as the source writes it. Each is unique in the file once case, spaces and punctuation are set aside. |
+| `kind` | Required. Hardware, bundle, hardware revision or model only. Vocabulary below. |
+| `hardware_generation` | The vendor's generation name, such as F series or Gen12. |
+| `description` | The source's own short description, such as "10x GE RJ45". |
+| `end_of_sale` | `YYYY-MM-DD`, only from a public lifecycle source. |
+| `end_of_support` | `YYYY-MM-DD`, only from a public lifecycle source. On or after `end_of_sale`. |
+| `replacement` | The replacement model the vendor names, only from a public lifecycle source. |
+| `lifecycle_url` | Where the vendor publishes lifecycle dates, public or not. |
+| `lifecycle_access` | Who can read `lifecycle_url`, in the `source_access` vocabulary. When it is not `public`, the date and replacement columns stay empty and the answer points to the URL. |
+| `source_url` | Required. A public page that lists the part number or model, such as a datasheet or a supported-model list. |
+| `source_access` | Required, and `public`. A part number seen only behind a login stays out. |
+| `checked_date` | Required. `YYYY-MM-DD` when the source was last read. |
+| `notes` | Anything a reader needs to trust the row: how a printed value was read, which model a part number belongs to when the source does not say it plainly. |
+
+### data/releases/<slug>.csv
+
+One row per model, software branch and build.
+
+| Column | What goes in it |
+|---|---|
+| `vendor` | The name from `data/registry.csv`. |
+| `product_line` | Required. The `product_line` of the vendor-file rows for this software, such as FortiGate / FortiOS. The join takes PQC features from those rows. |
+| `software` | Required. The software's name, such as FortiOS. |
+| `model` | Required. A `model` from the catalog file. |
+| `branch` | Required. The release train as two numbers, such as `7.6` or `17.12`. |
+| `build` | Required. `general`, or `special` for a build the vendor lists apart from its general releases. Vocabulary below. |
+| `first_release` | Required. The first release on the branch whose list names the model. |
+| `last_release` | Required. The last release on the branch whose list names the model. |
+| `releases` | Every release whose list names the model, separated by `; `, oldest first, when the model skips any release between `first_release` and `last_release`. Empty when it is on every one. |
+| `source_url` | Required. The supported-model list of `last_release`. |
+| `source_access` | Required, and `public`. A release matrix behind a login is recorded in the vendor file's gaps instead. |
+| `checked_date` | Required. `YYYY-MM-DD` when the lists were last read. |
+| `notes` | Where `first_release` was read, and anything else about the lists. |
+
+### Rules the validator checks for these files
+
+- Each file has exactly these columns in this order, in canonical CSV form, and is named after a vendor in `data/registry.csv`.
+- Vocabulary columns hold listed values, dates are `YYYY-MM-DD`, and lifecycle dates fall between 1990 and 2100.
+- Catalog and release sources are public, and a part number appears once in its catalog once case, spaces and punctuation are set aside.
+- A `model` row repeats its model code in `part_number`.
+- Dates and replacements need `lifecycle_access` `public`.
+- Releases are on their row's branch, `first_release` is not after `last_release`, and a `releases` list runs from one to the other.
+- Every release row's model is in the catalog, and its `product_line` is in the vendor file.
+- A model, software, branch and build appear once.
+
+### How an answer is worked out
+
+For each part number, the build finds its model's release rows and the vendor-file rows for their product line. A feature is taken to carry into every later branch; a vendor-file row that names models records an exception or a limit, and those models' answers list it.
+
+- **Update:** a general release whose list names the model adds an ML-KEM key exchange. The answer gives the first such release for that model, which can be later than the vendor's first release with the feature, and the feature's source. A special build counts only for a model no general release lists, and the answer says so.
+- **Replace:** the model's newest general release is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on; the answer gives the newest release and, where public, the end-of-support date. Otherwise it links the lifecycle page and names its gate.
+- **Unknown:** no general release lists the model, or the vendor has no released ML-KEM key exchange for its product line.
+
+`tools/match_inventory.py` uses these answers for an inventory line whose part number or model is in a catalog, and then compares the line's version with the answer's release.
 
 ## Vocabularies
 
@@ -297,6 +378,30 @@ One to three, separated by `; `.
 | Developer tools | Source control, CI/CD, artifact repositories and code security scanning. |
 | Databases | Database software and services. |
 | PCs and printers | Business PCs and printers. |
+
+### kind (data/catalog)
+
+| Value | Shown as | Meaning |
+|---|---|---|
+| `hardware` | Hardware | The appliance's own orderable part number, including regional, power, high-availability and other variants the vendor sells under their own number. |
+| `bundle` | Bundle | One orderable part number for the appliance together with support or security services for a term. |
+| `revision` | Hardware revision | A part number on the unit's label that marks a hardware revision, when the vendor ties releases to it. |
+| `model` | Model only | A model the vendor names in a supported-models list or lifecycle page, with no orderable part number found in a public source. The model code stands in for the part number. |
+
+### build (data/releases)
+
+| Value | Shown as | Meaning |
+|---|---|---|
+| `general` | General release | The release's own supported-model list names the model. |
+| `special` | Special build | The vendor lists the model apart from the general releases, for a special build of the release, such as one made for new hardware. |
+
+### Answer (part-numbers.csv)
+
+| Value | Shown as | Meaning |
+|---|---|---|
+| `update` | Update | A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update. |
+| `replace` | Replace | The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange. |
+| `unknown` | Unknown | No general release list here names this model, or the vendor has not released an ML-KEM key exchange for this product line. |
 
 ### Vendor status (derived)
 

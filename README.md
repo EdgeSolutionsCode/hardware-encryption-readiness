@@ -7,7 +7,8 @@ Which of the IT gear you already run can use post-quantum cryptography (PQC), an
 Vendors change PQC support often. Use this list to find where to look and what to ask, then confirm with the vendor's own documentation. Where the two differ, the vendor's documentation wins.
 
 1. Find the vendor in the [vendor table](#vendors) and open its page. A vendor page lists what is available now, what is planned or in preview, which models and versions can't be upgraded, and what to ask the vendor, with the source for each finding.
-2. To check a whole inventory, list your gear in [templates/inventory-template.csv](templates/inventory-template.csv) and run:
+2. To check one model or part number, find it in [part-numbers.csv](part-numbers.csv) or on the vendor's part-number page under [Part numbers](#part-numbers). Each part number gets one answer, update, replace or unknown, with the release, feature and sources behind it.
+3. To check a whole inventory, list your gear in [templates/inventory-template.csv](templates/inventory-template.csv) and run:
 
    ```
    python3 tools/match_inventory.py your-inventory.csv
@@ -23,8 +24,34 @@ Vendors change PQC support often. Use this list to find where to look and what t
    | replace | This model or version will not get PQC: the sources say it needs newer hardware, or it is end of life. |
    | unknown | Nothing here settles it. Ask the vendor. |
 
-   A row whose key exchange is classical, or post-quantum but not ML-KEM, is never ready. The matcher works from model names and version numbers, so check each match against its source. [Finding what you own](docs/inventory.md) shows how to collect the model, part number and firmware version of each device, and how to find the cryptography it uses.
-3. Before you buy, renew or extend support, work through the [buying checklist](docs/buying-checklist.md). [Reading vendor claims](docs/reading-vendor-claims.md) gives two tests for any "quantum-safe" or "quantum-ready" claim.
+   A row whose key exchange is classical, or post-quantum but not ML-KEM, is never ready. For vendors with part-number data, the matcher reads the part number or model name as you wrote it: case, spacing and punctuation do not matter, and bundle, regional and other suffixes after a known part number, such as FG-60F-BDL-950-12 or FWF-70G-A, are set aside. Otherwise it works from model names and version numbers. Either way, check each match against its source. [Finding what you own](docs/inventory.md) shows how to collect the model, part number and firmware version of each device, and how to find the cryptography it uses.
+4. Before you buy, renew or extend support, work through the [buying checklist](docs/buying-checklist.md). [Reading vendor claims](docs/reading-vendor-claims.md) gives two tests for any "quantum-safe" or "quantum-ready" claim.
+
+## Part numbers
+
+Vendors publish PQC support per software release, not per part number. For the vendors below, three files join to answer each part number:
+
+- `data/catalog/<vendor>.csv`: every model and orderable part number the vendor publishes, with model family, hardware generation, and end-of-sale and end-of-support dates where they are public.
+- `data/releases/<vendor>.csv`: which software releases each model runs, from the vendor's supported-model lists.
+- `data/vendors/<vendor>.csv`: which release adds which PQC feature.
+
+[part-numbers.csv](part-numbers.csv) holds one answer per part number, with its sources:
+
+| Answer | Meaning |
+|---|---|
+| update | A release whose supported-model list names the model adds an ML-KEM key exchange. The answer names the first such release for that model and the feature; most of these features are opt-in. |
+| replace | The newest release whose supported-model list names the model is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on. The answer gives the end-of-support date where it is public, and otherwise links the vendor's lifecycle page. |
+| unknown | No general release list here names the model, or the vendor has no released ML-KEM key exchange for that product line. |
+
+Part numbers come from the vendor's datasheets; a model with no public part number is listed by its model code. Fortinet's end-of-sale and end-of-support dates are behind its support portal, so the Fortinet answers link that page instead of giving dates.
+
+<!-- BEGIN GENERATED: part-numbers -->
+| Vendor | Models | Part numbers and models | Update | Replace | Unknown |
+|---|---|---|---|---|---|
+| [Fortinet](vendors/fortinet-part-numbers.md) | 240 | 380 | 160 | 75 | 5 |
+
+Update, Replace and Unknown count models.
+<!-- END GENERATED: part-numbers -->
 
 ## Why now
 
@@ -394,7 +421,11 @@ The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](do
 | [products.csv](products.csv) | Every product row from every vendor in one file. |
 | [vendors/](vendors/) | One page per vendor, with every row and its source. |
 | [GAPS.md](GAPS.md) | The open questions for each vendor, short enough to paste into a message. |
-| [data/vendors/](data/vendors/) | The source data: one CSV per vendor. Everything above is generated from it. |
+| [part-numbers.csv](part-numbers.csv) | One answer per part number, for vendors with part-number data, with its sources. |
+| `vendors/<vendor>-part-numbers.md` | The part-number answers for one vendor, such as [Fortinet](vendors/fortinet-part-numbers.md). |
+| [data/vendors/](data/vendors/) | The source data: one CSV per vendor. Everything above is generated from it and the two folders below. |
+| [data/catalog/](data/catalog/) | Models and orderable part numbers, one CSV per vendor. |
+| [data/releases/](data/releases/) | Which software releases each model runs, one CSV per vendor. |
 | [docs/](docs/) | The guides above, the field rules and the recipe for collecting a vendor. |
 | [templates/inventory-template.csv](templates/inventory-template.csv) | The inventory template for the matcher. |
 | [tools/](tools/) | `build.py` validates the data and regenerates the files above; `match_inventory.py` checks an inventory. |

@@ -17,9 +17,16 @@ Each inventory line gets one answer:
            end of life or needs newer hardware.
   unknown  Nothing here settles it. Ask the vendor.
 
-Lines are matched by vendor name, then by the model, part number and version on
-each line. The match is a starting point. Read the linked source before you act:
-vendors change PQC support often, and their own documentation wins.
+Lines are matched by vendor name, then by the part number or model on each line.
+For a vendor with part-number data (data/catalog), the part number or model is
+looked up as written: case, spaces and punctuation do not matter, a leading vendor
+name is ignored, and a suffix after a known part number (a bundle such as
+FG-60F-BDL-950-12, a region code such as FWF-70G-A) is set aside. The answer then
+comes from part-numbers.csv, refined by the version on the line. Otherwise lines
+are matched against the product rows by model, part number and version.
+
+The match is a starting point. Read the linked source before you act: vendors
+change PQC support often, and their own documentation wins.
 """
 
 import argparse
@@ -262,17 +269,104 @@ def feature_verdict(row, version, pqc_lines=frozenset()):
     return "unknown", "Available, but how to get it is not stated."
 
 
+def part_index(catalog):
+    """For each vendor with a catalog: every way it writes a part number or model, folded, to catalog rows.
+    An exact part number comes first; a model or model name points at the model's own rows."""
+    index = {}
+    for slug, rows in catalog.items():
+        exact, named = {}, {}
+        for row in rows:
+            exact.setdefault(build.part_key(row["part_number"]), []).append(row)
+            for name in [row["model"], row["model_name"]] + build.split_list(row["aliases"]):
+                named.setdefault(build.part_key(name), []).append(row)
+        index[slug] = (exact, named)
+    return index
+
+
+def find_part(text, slug, vendor_name, index):
+    """The catalog row for a part number or model as an inventory writes it, how it matched, and any suffix
+    that was set aside. None when nothing in the vendor's catalog fits."""
+    exact, named = index[slug]
+
+    def lookup(key):
+        if exact.get(key):
+            return exact[key][0]
+        rows = named.get(key)
+        if rows:
+            own = [r for r in rows if build.part_key(r["part_number"]) == key or r["kind"] == "model"]
+            return (own or [r for r in rows if build.part_key(r["part_number"]) == build.part_key(r["model"])]
+                    or rows)[0]
+        return None
+
+    text = (text or "").strip()
+    vendor_key = build.part_key(vendor_name)
+    words = [w for w in re.split(r"[^A-Za-z0-9]+", text) if w]
+    if words and build.part_key(words[0]) == vendor_key:
+        words = words[1:]
+    for n in range(len(words), 0, -1):
+        key = build.part_key("".join(words[:n]))
+        if len(key) < 3 or not any(c.isdigit() for c in key):
+            continue
+        row = lookup(key)
+        if row:
+            if key == build.part_key(row["part_number"]):
+                how = "the part number"
+            elif key == build.part_key(row["model"]):
+                how = "the model code"
+            elif key == build.part_key(row["model_name"]):
+                how = "the model name"
+            else:
+                how = "another name for the model"
+            rest = "-".join(words[n:]).upper()
+            return row, "by %s%s" % (how, ", with the suffix -%s set aside" % rest if rest else "")
+    return None
+
+
+def part_match(line, slugs, registry, catalog, answers, index):
+    """The answer for a line whose part number or model is in a vendor's catalog, or None."""
+    for slug in slugs:
+        if slug not in catalog:
+            continue
+        for text in (line["part"], line["model"]):
+            found = find_part(text, slug, registry[slug]["vendor"], index)
+            if not found:
+                continue
+            row, how = found
+            a = answers[(slug, row["part_number"])]
+            verdict, why = a["Answer"], a["Why"]
+            feature = a.get("_feature")
+            if verdict == "update" and line["version"]:
+                state = at_or_past(line["version"], a["PQC release"])
+                if state is True:
+                    on = feature and feature["default_state"] == "on"
+                    verdict = "ready" if on else "enable"
+                    why = "Your version (%s) has the ML-KEM key exchange for %s that this model gets from %s." % (
+                        line["version"], build.label(build.FEATURE_AREA, feature["feature_area"]) if feature
+                        else "it", a["PQC release"])
+                    why += {"on": " It is on by default.", "opt-in": " It is opt-in: turn it on."}.get(
+                        feature["default_state"] if feature else "", " Check that it is turned on.")
+                elif state is False:
+                    why = "Needs %s or later; you have %s. %s" % (a["PQC release"], line["version"], why)
+            return {"verdict": verdict, "why": why, "row": None, "part": a, "matched": row["part_number"],
+                    "how": how, "slug": slug, "also": a["Limits"]}
+    return None
+
+
 def describe(row):
     what = build.label(build.FEATURE_AREA, row["feature_area"])
     algorithms = build.algorithm_text(row)
     return what + (" (%s)" % algorithms if algorithms else "")
 
 
-def match(line, registry, data):
+def match(line, registry, data, parts=None):
     slugs = find_vendors(line["vendor"], registry)
     if not slugs:
         return {"verdict": "unknown", "why": "This vendor is not in the data yet. Ask the vendor; CONTRIBUTING.md "
                 "explains how to add it.", "row": None, "slug": "", "also": ""}
+    if parts:
+        found = part_match(line, slugs, registry, *parts)
+        if found:
+            return found
     scored = [(score(line, r), slug, r) for slug in slugs for r in data.get(slug, [])]
     best = max((p for (p, _), _, _ in scored), default=0)
     if best < 3:
@@ -312,48 +406,93 @@ def source(row):
     return row["source_url"] or row["kb_url"] or row["announcement_url"] if row else ""
 
 
+def sources(m):
+    """Every link behind a match: the product row's, or a part number's catalog, release and PQC sources."""
+    if m.get("part"):
+        a = m["part"]
+        return build.unique([a["PQC source"], a["Release source"], a["Catalog source"]])
+    return [source(m["row"])] if m["row"] and source(m["row"]) else []
+
+
+def matched_text(m):
+    if m.get("part"):
+        a = m["part"]
+        return "%s (%s, %s), matched %s" % (m["matched"], a["Model name"] or a["Model"], a["Model family"] or
+                                            a["Product line"], m["how"])
+    return build.short_name(m["row"]) if m["row"] else ""
+
+
+def vendor_page(m):
+    if not m["slug"]:
+        return ""
+    return "vendors/%s%s.md" % (m["slug"], "-part-numbers" if m.get("part") else "")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("inventory", help="your inventory CSV, in the columns of templates/inventory-template.csv")
     parser.add_argument("--csv", action="store_true", help="print the results as CSV instead of text")
     args = parser.parse_args(argv)
     registry, data, problems = build.load_all()
+    catalog, releases = build.load_parts(registry, data, problems)
     if problems:
         raise SystemExit("the vendor data does not validate; run: python3 tools/build.py validate")
+    answers = {}
+    slugs = {e["vendor"]: s for s, e in registry.items()}
+    for a in build.part_answers(registry, data, catalog, releases):
+        answers[(slugs[a["Vendor"]], a["Part number"])] = a
+    parts = (catalog, answers, part_index(catalog))
     results = []
     for number, line in read_inventory(args.inventory):
-        m = match(line, registry, data)
+        m = match(line, registry, data, parts)
         results.append((number, line, m))
     if args.csv:
         out = csv.writer(sys.stdout, lineterminator="\n")
         out.writerow(["Line", "Vendor", "Model or series", "Part number", "Firmware or software version", "Quantity",
-                      "Location", "Answer", "Why", "Matched product", "Feature", "What to do", "Claim check",
-                      "Also on this product", "Source", "Vendor page"])
+                      "Location", "Answer", "Why", "Matched", "Feature", "What to do", "PQC release",
+                      "Newest release", "End of support", "Claim check", "Also on this product", "Sources",
+                      "Vendor page"])
         for number, line, m in results:
-            row = m["row"]
+            row, a = m["row"], m.get("part")
             out.writerow([number, line["vendor"], line["model"], line["part"], line["version"], line["quantity"],
-                          line["location"], m["verdict"], m["why"], build.short_name(row) if row else "",
-                          describe(row) if row else "", row["customer_action"] if row else "",
-                          row["claim_check"] if row else "", m["also"], source(row),
-                          "vendors/%s.md" % m["slug"] if m["slug"] else ""])
+                          line["location"], m["verdict"], m["why"], matched_text(m),
+                          a["PQC feature"] if a else (describe(row) if row else ""),
+                          a["What to do"] if a else (row["customer_action"] if row else ""),
+                          a["PQC release"] if a else "", a["Newest release"] if a else "",
+                          (a["End of support"] or (a["Lifecycle access"] and "%s: %s" % (
+                              a["Lifecycle access"], a["Lifecycle source"]))) if a else "",
+                          row["claim_check"] if row else "", m["also"], " ".join(sources(m)), vendor_page(m)])
     else:
         for number, line, m in results:
-            row = m["row"]
+            row, a = m["row"], m.get("part")
             what = " ".join(v for v in (line["vendor"], line["model"], line["part"], line["version"]) if v)
             extra = ", ".join(v for v in (("x" + line["quantity"]) if line["quantity"] else "", line["location"]) if v)
             print("Line %d: %s%s" % (number, what, " (%s)" % extra if extra else ""))
             print("  %s. %s" % (m["verdict"].upper(), m["why"]))
-            if row:
+            if a:
+                print("  Matched part number: %s." % matched_text(m))
+                if a["PQC feature"]:
+                    print("  Feature: %s." % a["PQC feature"])
+                print("  What to do: " + a["What to do"])
+                if a["Newest release"]:
+                    print("  Newest release for this model: " + a["Newest release"])
+                if a["End of support"]:
+                    print("  End of support: " + a["End of support"])
+                elif a["Lifecycle access"] and a["Lifecycle source"]:
+                    print("  End of support: behind a %s (%s)" % (a["Lifecycle access"].lower(), a["Lifecycle source"]))
+                if m["also"]:
+                    print("  Limits on this model: " + m["also"])
+            elif row:
                 print("  Matched: %s, %s." % (build.short_name(row), describe(row)))
                 print("  What to do: " + row["customer_action"])
                 if row["claim_check"]:
                     print("  Claim check: " + row["claim_check"])
-            if m["also"]:
+            if m["also"] and not a:
                 print("  Also on this product: " + m["also"] + ".")
-            if source(row):
-                print("  Source: " + source(row))
+            for url in sources(m):
+                print("  Source: " + url)
             if m["slug"]:
-                print("  Vendor page: vendors/%s.md" % m["slug"])
+                print("  Vendor page: " + vendor_page(m))
             print()
         lines = Counter(m["verdict"] for _, _, m in results)
         units = Counter()
