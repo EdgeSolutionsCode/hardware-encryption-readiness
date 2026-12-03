@@ -257,7 +257,7 @@ The newest release whose supported-model list names this model is older than the
 
 ## Unknown (134 models)
 
-No general release list here names this model, or the vendor has not released an ML-KEM key exchange for this product line.
+No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line.
 
 | Model | Model name | Why |
 |---|---|---|

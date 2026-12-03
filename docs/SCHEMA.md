@@ -401,7 +401,7 @@ One to three, separated by `; `.
 |---|---|---|
 | `update` | Update | A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update. |
 | `replace` | Replace | The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange. |
-| `unknown` | Unknown | No general release list here names this model, or the vendor has not released an ML-KEM key exchange for this product line. |
+| `unknown` | Unknown | No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line. |
 
 ### Vendor status (derived)
 
