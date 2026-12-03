@@ -1,0 +1,53 @@
+name: Vendor correction or detail
+description: Correct a row, add a model or version, or answer an open question in GAPS.md.
+title: "[Vendor] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything in this repository is public. Share only what is already public, or what you are allowed to make public. Do not post anything under NDA, unreleased roadmap detail, pricing, or customer or deal information.
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+      description: As it appears in data/registry.csv, or the vendor's name if it is not listed yet.
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product, models and versions
+      description: The product line, the models or series, and the first version with the feature, if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What is wrong or missing
+      description: Name the row (vendor page section or CSV line) if you are correcting one.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link anyone can open without signing in. If the page needs a login, give the login page and say what kind of account it needs.
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the vendor
+      description: A vendor or partner employee can confirm a fact here; the row then records the organization, role, date and this issue's link. No personal names are recorded.
+      options:
+        - Vendor employee
+        - Vendor partner or reseller
+        - Customer
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public information only
+      options:
+        - label: This contains no NDA material, unreleased roadmap detail, pricing, or customer or deal information.
+          required: true
