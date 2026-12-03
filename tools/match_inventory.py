@@ -189,10 +189,12 @@ def score(line, row):
     return points, specific
 
 
-def row_verdict(row, version):
-    """Verdict and reason for one row at the inventory's version. Only an ML-KEM row can be ready."""
-    verdict, why = feature_verdict(row, version)
-    if verdict not in ("ready", "enable", "update"):
+def row_verdict(row, version, pqc_lines=frozenset()):
+    """Verdict and reason for one row at the inventory's version. Only an ML-KEM row can be ready.
+    pqc_lines holds the vendor's product lines that ship a PQC feature."""
+    verdict, why = feature_verdict(row, version, pqc_lines)
+    # A none-found row's key exchange describes the old version, not the release that has PQC.
+    if verdict not in ("ready", "enable", "update") or row["availability"] == "none-found":
         return verdict, why
     if row["pqc_key_exchange"] == "non-standard-pqc":
         return "unknown", "Its post-quantum key exchange is not ML-KEM. Ask whether an update moves it to ML-KEM."
@@ -203,7 +205,7 @@ def row_verdict(row, version):
     return verdict, why
 
 
-def feature_verdict(row, version):
+def feature_verdict(row, version, pqc_lines=frozenset()):
     """Verdict and reason for the row's PQC feature, before the key-exchange test."""
     path = row["upgrade_path"]
     needed = "" if row["min_version"].lower() in ("", "unknown", "n/a") else row["min_version"]
@@ -218,6 +220,9 @@ def feature_verdict(row, version):
     if row["availability"] in ("preview", "announced"):
         when = " (%s)" % build.display_date(row["announced_date"]) if row["announced_date"] else ""
         return "unknown", "%s%s, not generally available." % (build.label(build.AVAILABILITY, row["availability"]), when)
+    if row["availability"] == "none-found" and path in ("software-update", "firmware-update") \
+            and row["product_line"] in pqc_lines:
+        return "update", "This version has no PQC; a newer release of this product has it."
     if row["availability"] != "ga":
         return "unknown", "Nothing public found."
     switch = row["default_state"] == "opt-in" or path == "enable-setting"
@@ -264,6 +269,7 @@ def match(line, registry, data):
         return {"verdict": "unknown", "why": "No product row matches this model. Check the vendor page.",
                 "row": None, "slug": slugs[0], "also": ""}
     top = [(sp, slug, r) for (p, sp), slug, r in scored if p == best]
+    pqc_lines = frozenset(r["product_line"] for slug in slugs for r in build.shipping_rows(data.get(slug, [])))
     shipping = [(slug, r) for sp, slug, r in top if r in build.shipping_rows([r])]
     blocked = [(slug, r) for sp, slug, r in top if r in build.no_upgrade_rows([r])]
     others = [(slug, r) for sp, slug, r in top if (slug, r) not in shipping and (slug, r) not in blocked]
@@ -273,17 +279,17 @@ def match(line, registry, data):
         # A row with a stated first version is more specific than one without.
         ranked = sorted(shipping, key=lambda sr: (sr[1]["pqc_key_exchange"] != "yes",
                                                   version_tuple(sr[1]["min_version"]) is None,
-                                                  order[row_verdict(sr[1], line["version"])[0]]))
+                                                  order[row_verdict(sr[1], line["version"], pqc_lines)[0]]))
         slug, row = ranked[0]
         rest = [r for _, r in ranked[1:]] + [r for _, r in others]
     else:
         pool = blocked or others
-        slug, row = sorted(pool, key=lambda sr: order[row_verdict(sr[1], line["version"])[0]])[0]
+        slug, row = sorted(pool, key=lambda sr: order[row_verdict(sr[1], line["version"], pqc_lines)[0]])[0]
         rest = [r for _, r in pool if r is not row]
-    verdict, why = row_verdict(row, line["version"])
+    verdict, why = row_verdict(row, line["version"], pqc_lines)
     also = []
     for r in rest:
-        v, _ = row_verdict(r, line["version"])
+        v, _ = row_verdict(r, line["version"], pqc_lines)
         note = "%s: %s" % (describe(r), v)
         if note not in also and describe(r) != describe(row):
             also.append(note)
