@@ -137,10 +137,21 @@ UPGRADE_PATH = vocab(
     ("unknown", "Unknown", "The sources do not say."),
 )
 NO_UPGRADE = ("replace-hardware", "end-of-life")
+# A not-supported row starts its notes with its basis. Anything inferred beyond
+# the vendor's own documents is none-found instead.
+NOT_SUPPORTED_BASIS = (
+    "Basis: the vendor states it.",
+    "Basis: the vendor's supported-models list for the PQC release leaves it out.",
+    "Basis: the vendor's end-of-support notice.",
+)
 PQC_KEY_EXCHANGE = vocab(
     ("yes", "Post-quantum ready", "Session keys come from ML-KEM, alone or in a hybrid with a classical algorithm."),
     ("no", "Not post-quantum ready", "Session keys come from classical key exchange only, whatever the bulk cipher. "
                                      "AES-256 over classical key exchange is not post-quantum ready."),
+    ("non-standard-pqc", "Post-quantum, not ML-KEM", "A post-quantum key exchange that is not ML-KEM: a draft Kyber "
+                                     "group, or a KEM that is not a NIST standard, such as NTRU Prime "
+                                     "(sntrup761x25519, OpenSSH's long-standing default). It does not interoperate "
+                                     "with ML-KEM peers and does not meet the ML-KEM test."),
     ("n/a", "Not applicable", "No key exchange on the row, such as firmware signing."),
     ("unknown", "Unknown", "The sources do not say."),
 )
@@ -150,7 +161,6 @@ IMPLEMENTATION = vocab(
     ("n/a", "Not applicable", "No PQC feature on the row."),
     ("unknown", "Unknown", "The sources do not say."),
 )
-KEY_EXCHANGE_FAMILIES = ("lattice", "code-based")
 CATEGORY = vocab(
     ("Networking", "Networking", "Switches, routers, wireless, optical, SD-WAN and WAN edge."),
     ("Network security", "Network security", "Firewalls, VPN gateways and secure access."),
@@ -177,6 +187,9 @@ CATEGORY = vocab(
     ("Physical security", "Physical security", "Cameras, sensors and access control."),
     ("Healthcare technology", "Healthcare technology", "Clinical and healthcare systems."),
     ("Messaging", "Messaging", "Secure messaging and collaboration."),
+    ("File transfer", "File transfer", "Managed file transfer and B2B integration."),
+    ("Developer tools", "Developer tools", "Source control, CI/CD, artifact repositories and code security scanning."),
+    ("Databases", "Databases", "Database software and services."),
     ("PCs and printers", "PCs and printers", "Business PCs and printers."),
 )
 STATUS = vocab(
@@ -241,10 +254,25 @@ ALGORITHMS = OrderedDict([
     ("QKD", ("n/a", False, "mechanism", "Quantum key distribution key delivery, such as ETSI GS QKD 014; not a PQC algorithm.")),
 ])
 
+def is_draft_kyber(token):
+    return token.startswith("Kyber") or token == "X25519Kyber768"
+
+
 def is_key_exchange(token):
-    """True for key-establishment names (ML-KEM, Kyber, hybrid KEM groups, HQC and the like)."""
-    meaning = ALGORITHMS.get(token, ("", False, "", ""))
-    return meaning[0] in KEY_EXCHANGE_FAMILIES and not re.search(r"DSA|Dilithium|Falcon|SPHINCS|LMS|XMSS", token)
+    """True for ML-KEM names, alone or in a hybrid. Under the key-exchange test only ML-KEM makes
+    session keys post-quantum ready; draft Kyber and NTRU Prime are non-standard-pqc."""
+    return "ML-KEM" in token or "MLKEM" in token or token.startswith("mlkem")
+
+
+# Post-quantum KEMs that are not ML-KEM. Commvault's hqc256 is the pre-standard OQS version of HQC.
+OTHER_KEMS = ("NTRU-Prime", "sntrup761x25519-sha512", "HQC", "FrodoKEM", "BIKE", "Classic-McEliece")
+
+
+def is_other_pq_kem(token):
+    return is_draft_kyber(token) or token in OTHER_KEMS
+
+
+NON_STANDARD_SAID = re.compile(r"not ML-KEM|non-standard|pre-standard|draft", re.I)
 
 
 FAMILY_EXAMPLES = {"lattice": "ML-KEM, ML-DSA", "hash-based": "SLH-DSA, LMS, XMSS", "code-based": "HQC"}
@@ -389,7 +417,10 @@ EXTRACTORS = [
     (r"\bbike\b", lambda m: ["BIKE"]),
     (r"classic[\s_-]*mceliece", lambda m: ["Classic-McEliece"]),
     (r"frodo[\s_-]*kem", lambda m: ["FrodoKEM"]),
-    (r"ntru[\s_-]*prime|sntrup761", lambda m: ["NTRU-Prime"]),
+    (r"ntru[\s_-]*prime|sntrup\d+", lambda m: ["NTRU-Prime"]),
+    (r"\bfips[\s-]*203\b", lambda m: ["ML-KEM"]),
+    (r"\bfips[\s-]*204\b", lambda m: ["ML-DSA"]),
+    (r"\bfips[\s-]*205\b", lambda m: ["SLH-DSA"]),
     (r"(?:crystals[\s_-]*)?kyber[\s_-]*(512|768|1024)", lambda m: ["Kyber-" + m.group(1)]),
     (r"(?:crystals[\s_-]*)?kyber", lambda m: ["Kyber"]),
     (r"(?:crystals[\s_-]*)?dilithium[\s_-]*([235])", lambda m: ["Dilithium" + m.group(1)]),
@@ -401,9 +432,15 @@ EXTRACTORS = [
 EXTRACTORS = [(re.compile(p, re.I), f) for p, f in EXTRACTORS]
 
 
+# A name right after a negation ("not ML-KEM", "does not name ML-KEM", "no Kyber") is not on the row.
+NEGATED = re.compile(r"\b(?:not|no|nor|without|never)\s+(?:[\w/-]+\s+){0,2}?"
+                     r"(?:ml[\s_-]*(?:kem|dsa)[\w-]*|slh[\s_-]*dsa|fn[\s_-]*dsa|(?:crystals[\s_-]*)?(?:kyber|dilithium)[\w-]*|"
+                     r"hqc\w*|falcon\w*|sphincs\+?|lms|xmss\w*|fips[\s-]*20[345]\b|(?:x25519|secp\d+r1|p-?\d{3})[\s_+-]*ml[\s_-]*kem[\w-]*)", re.I)
+
+
 def extract_algorithms(text):
     """Return pqc_algorithms names found in free text, in canonical order."""
-    work = text
+    work = NEGATED.sub(lambda m: " " * len(m.group(0)), text)
     found = []
     for pattern, make in EXTRACTORS:
         def take(m):
@@ -413,8 +450,26 @@ def extract_algorithms(text):
     if re.search(r"hybrid", text, re.I) and any(t.startswith("ML-KEM") for t in found) \
             and not any(ALGORITHMS[t][1] for t in found):
         found.append("hybrid-ML-KEM")
+    return canonical_tokens(found)
+
+
+# A generic name adds nothing when a specific name of the same algorithm is listed.
+GENERIC = {
+    "ML-KEM": lambda t: t != "ML-KEM" and is_key_exchange(t),
+    "hybrid-ML-KEM": lambda t: t != "hybrid-ML-KEM" and is_key_exchange(t) and ALGORITHMS[t][1],
+    "ML-DSA": lambda t: t.startswith("ML-DSA-"),
+    "Kyber": lambda t: t != "Kyber" and is_draft_kyber(t),
+    "Dilithium": lambda t: t.startswith("Dilithium") and t != "Dilithium",
+    "NTRU-Prime": lambda t: t == "sntrup761x25519-sha512",
+}
+
+
+def canonical_tokens(tokens):
+    """Known names in canonical order, without duplicates or generic names a specific one covers."""
+    found = set(t for t in tokens if t in ALGORITHMS)
+    found = {t for t in found if not (t in GENERIC and any(GENERIC[t](o) for o in found))}
     order = list(ALGORITHMS)
-    return sorted(set(found), key=order.index)
+    return sorted(found, key=order.index)
 
 
 # ------------------------------------------------------------- validation
@@ -496,6 +551,9 @@ def validate_row(where, row, vendor_name, problems):
         problems.add(where, "pqc_algorithms lists a name twice")
     if availability in NO_FEATURE and tokens:
         problems.add(where, "a %s row lists no pqc_algorithms; say what is missing in algorithms or notes" % availability)
+    elif row["feature_area"] == "crypto-inventory" and tokens:
+        problems.add(where, "a crypto-inventory row adds no PQC to the product, so it lists no pqc_algorithms; "
+                            "name what the tool detects in algorithms or notes")
     known = [t for t in tokens if t in ALGORITHMS]
     family = algorithm_family(known)
     if family and row["algorithm_family"] != family:
@@ -521,15 +579,24 @@ def validate_row(where, row, vendor_name, problems):
 
     exchange = row["pqc_key_exchange"]
     kem = [t for t in known if is_key_exchange(t)]
-    if exchange == "yes" and not has_pqc_feature(row):
-        problems.add(where, "pqc_key_exchange yes needs a PQC feature on the row; a %s row is no, n/a or unknown"
-                     % ("detection tooling" if availability not in NO_FEATURE else availability))
-    elif exchange == "yes" and known and not kem:
-        problems.add(where, "pqc_key_exchange yes needs a key exchange such as ML-KEM in pqc_algorithms (%s has none)"
-                     % row["pqc_algorithms"])
+    other = [t for t in known if is_other_pq_kem(t)]
+    if exchange == "non-standard-pqc":
+        if not other or kem:
+            problems.add(where, "pqc_key_exchange non-standard-pqc is for a post-quantum key exchange that is not "
+                                "ML-KEM, such as draft Kyber or NTRU Prime; pqc_algorithms are %r" % row["pqc_algorithms"])
+        if not NON_STANDARD_SAID.search(row["customer_action"]):
+            problems.add(where, "a non-standard-pqc row says in customer_action that its key exchange is not ML-KEM")
+    elif other and not kem and availability in ("ga", "preview") and exchange in ("yes", "no"):
+        problems.add(where, "pqc_algorithms name a post-quantum key exchange that is not ML-KEM (%s), so "
+                            "pqc_key_exchange is non-standard-pqc" % ", ".join(other))
+    if exchange in ("yes", "non-standard-pqc") and not has_pqc_feature(row):
+        problems.add(where, "pqc_key_exchange %s needs a PQC feature on the row; a %s row is no, n/a or unknown"
+                     % (exchange, "detection tooling" if availability not in NO_FEATURE else availability))
+    elif exchange == "yes" and not kem:
+        problems.add(where, "pqc_key_exchange yes means session keys come from ML-KEM, alone or hybrid; name it in "
+                            "algorithms and pqc_algorithms (now %r), or write unknown" % row["pqc_algorithms"])
     if exchange == "no" and kem and availability in ("ga", "preview"):
-        problems.add(where, "pqc_algorithms name a post-quantum key exchange (%s), so pqc_key_exchange is not no"
-                     % ", ".join(kem))
+        problems.add(where, "pqc_algorithms name ML-KEM (%s), so pqc_key_exchange is not no" % ", ".join(kem))
     check = row["claim_check"]
     if check:
         if "\n" in check:
@@ -538,9 +605,11 @@ def validate_row(where, row, vendor_name, problems):
             problems.add(where, "claim_check needs the pages it describes in source_url, announcement_url or kb_url")
 
     path = row["upgrade_path"]
-    if availability in NO_FEATURE and path in ("enable-setting", "software-update", "firmware-update"):
-        problems.add(where, "a %s row cannot have upgrade_path %s; use replace-hardware, end-of-life, "
-                            "none-announced or unknown" % (availability, path))
+    if availability in NO_FEATURE and path == "enable-setting":
+        problems.add(where, "a %s row has nothing to turn on, so upgrade_path is not enable-setting" % availability)
+    if availability == "not-supported" and not row["notes"].startswith(NOT_SUPPORTED_BASIS):
+        problems.add(where, "a not-supported row starts its notes with its basis, one of: %s Anything inferred beyond "
+                            "the vendor's documents is none-found." % " ".join(NOT_SUPPORTED_BASIS))
     if availability == "announced" and path == "enable-setting":
         problems.add(where, "an announced feature is not released yet, so upgrade_path cannot be enable-setting")
 
@@ -619,7 +688,19 @@ def detection_rows(rows):
 
 
 def no_upgrade_rows(rows):
-    return [r for r in rows if r["availability"] == "not-supported" or r["upgrade_path"] in NO_UPGRADE]
+    """Rows that installed gear cannot be upgraded to: hardware first, then end of life, then the rest."""
+    picked = [r for r in rows if r["availability"] == "not-supported" or r["upgrade_path"] in NO_UPGRADE]
+    rank = {"replace-hardware": 0, "end-of-life": 1}
+    return sorted(picked, key=lambda r: rank.get(r["upgrade_path"], 2))
+
+
+def ready_rows(rows):
+    return [r for r in rows if r["pqc_key_exchange"] == "yes"]
+
+
+def not_ready_rows(rows):
+    """Rows whose session keys do not come from ML-KEM: classical, or a post-quantum KEM that is not ML-KEM."""
+    return [r for r in rows if r["pqc_key_exchange"] in ("no", "non-standard-pqc")]
 
 
 def vendor_status(rows):
@@ -672,6 +753,33 @@ def product_name(row):
     return "%s (%s)" % (row["product_line"], m) if m else row["product_line"]
 
 
+def top_level_items(text):
+    """Split a model list on commas and semicolons that are not inside parentheses."""
+    items, depth, start = [], 0, 0
+    for i, ch in enumerate(text):
+        depth += (ch == "(") - (ch == ")")
+        if depth == 0 and ch in ",;":
+            items.append(text[start:i].strip())
+            start = i + 1
+    items.append(text[start:].strip())
+    return [i for i in items if i]
+
+
+def short_name(row, room=60):
+    """Product line with the first models named, short enough for a summary line."""
+    items = top_level_items(row["model_or_series"])
+    if not items:
+        return row["product_line"]
+    shown = [items[0] if len(items[0]) <= room else re.sub(r"\s*\([^()]*\)", "", items[0])]
+    for item in items[1:]:
+        if len("; ".join(shown + [item])) > room:
+            break
+        shown.append(item)
+    if len(shown) == 1 and shown[0].lower() in row["product_line"].lower():
+        return row["product_line"]
+    return "%s (%s%s)" % (row["product_line"], ", ".join(shown), " and more" if len(items) > len(shown) else "")
+
+
 def third_party_only(rows):
     """Product lines whose generally available PQC rows rest only on third-party pages."""
     by_line = OrderedDict()
@@ -712,11 +820,20 @@ def limits(rows):
         ("Opt-in on %s.", [r["product_line"] for r in feature if r["default_state"] == "opt-in"]),
         ("Off in FIPS mode on %s.", [r["product_line"] for r in feature if r["fips_interaction"] == "not-in-fips-mode"]),
         ("Waiting on FIPS validation: %s.", [r["product_line"] for r in rows if r["fips_interaction"] == "pending-validation"]),
-        ("Can't be upgraded: %s.", [product_name(r) for r in no_upgrade_rows(rows)]),
+        ("Can't be upgraded: %s.", [short_name(r) for r in no_upgrade_rows(rows)]),
     ]
     for template, names in groups:
         if names:
             out.append(template % name_list(names))
+    classical = [r["product_line"] for r in rows if r["pqc_key_exchange"] == "no"]
+    if classical:
+        out.append("Key exchange not post-quantum ready on %s." % name_list(classical))
+    other = [r["product_line"] for r in rows if r["pqc_key_exchange"] == "non-standard-pqc"]
+    if other:
+        out.append("Post-quantum key exchange that is not ML-KEM on %s." % name_list(other))
+    checked = [r["product_line"] for r in rows if r["claim_check"]]
+    if checked:
+        out.append("Vendor wording checked against its documentation (claim check) on %s." % name_list(checked))
     pre = [r for r in feature if any(ALGORITHMS.get(t, ("", False, ""))[2] == "pre-standard"
                                      for t in split_list(r["pqc_algorithms"]))]
     if pre:
@@ -754,8 +871,8 @@ def primary_source(rows):
 
 
 VENDORS_COLUMNS = ["Vendor", "Category", "Status", "Available now", "Limits and what to ask", "Checked against",
-                   "Source", "Can't be upgraded", "Algorithm families", "Product rows", "Gated sources",
-                   "Last checked", "Vendor page", "Vendor file"]
+                   "Source", "Post-quantum ready", "Not post-quantum ready", "Can't be upgraded", "Algorithm families",
+                   "Product rows", "Gated sources", "Last checked", "Vendor page", "Vendor file"]
 
 
 def vendors_csv(registry, data):
@@ -772,6 +889,8 @@ def vendors_csv(registry, data):
             "Limits and what to ask": limits(rows),
             "Checked against": checked_against(rows),
             "Source": primary_source(rows),
+            "Post-quantum ready": str(len(ready_rows(rows))),
+            "Not post-quantum ready": str(len(not_ready_rows(rows))),
             "Can't be upgraded": str(len(no_upgrade_rows(rows))),
             "Algorithm families": "; ".join(families),
             "Product rows": str(len(rows)),
@@ -824,14 +943,22 @@ def row_links(row, prefix=""):
     return " · ".join(links)
 
 
+BASIS_PHRASES = ("the vendor's own documentation", "the vendor's supported-models list for the PQC release",
+                 "the vendor's end-of-support notice")
+
+
 def no_upgrade_line(row):
     what = label(FEATURE_AREA, row["feature_area"])
     if row["upgrade_path"] == "end-of-life":
         state = "End of life; will not get %s." % what
     elif row["availability"] == "not-supported":
-        state = "The vendor says it will not get %s." % what
+        state = "Not supported, per %s." % next(
+            (phrase for basis, phrase in zip(NOT_SUPPORTED_BASIS, BASIS_PHRASES) if row["notes"].startswith(basis)),
+            "the vendor")
         if row["upgrade_path"] == "replace-hardware":
             state += " Newer hardware is needed."
+    elif row["availability"] == "none-found":
+        state = "Nothing public says this will get %s; the sources point to newer hardware." % what
     else:
         state = "%s needs this hardware; installed older hardware will not get it." % what
     parts = ["**%s**:" % md(product_name(row)), md(state), md(row["customer_action"])]
@@ -849,6 +976,7 @@ PHRASES = {
     "hybrid": {"yes": "Hybrid with a classical algorithm", "no": "PQC only, no classical algorithm",
                "unknown": "Hybrid not stated"},
     "pqc_key_exchange": {"yes": "Key exchange: post-quantum ready", "no": "Key exchange: not post-quantum ready",
+                         "non-standard-pqc": "Key exchange: post-quantum, but not ML-KEM",
                          "unknown": "Key exchange not stated"},
     "implementation": {"hardware": "Runs in hardware", "software": "Runs in software"},
 }
@@ -972,6 +1100,8 @@ def gap_lines(rows):
                 (r["fips_interaction"] == "unknown", "how it behaves in FIPS mode"),
                 (r["hybrid"] == "unknown", "whether it runs hybrid"),
                 (r["crypto_agility"] == "unknown", "whether an update can change the algorithm"),
+                (r["pqc_key_exchange"] == "unknown", "whether ML-KEM sets the session keys"),
+                (r["implementation"] == "unknown", "whether PQC runs in hardware or software, and its throughput cost"),
             ]
         checks.append((r["upgrade_path"] == "unknown", "how installed gear gets it"))
         for needed, text in checks:
@@ -1027,7 +1157,8 @@ def readme_blocks(registry, data):
 
     ga = [r for rows in data.values() for r in shipping_rows(rows)]
 
-    words = {"unknown": "not stated", "yes": "yes", "no": "PQC only", "field-updatable": "by update"}
+    words = {"unknown": "not stated", "yes": "yes", "no": "PQC only", "field-updatable": "by update",
+             "hardware": "hardware", "software": "software"}
 
     def tally(column, vocabulary):
         c = Counter(r[column] for r in ga)
@@ -1038,15 +1169,29 @@ def readme_blocks(registry, data):
              "- Hybrid with a classical algorithm: " + tally("hybrid", HYBRID) + ".",
              "- How installed gear gets it: " + tally("upgrade_path", UPGRADE_PATH) + ".",
              "- Whether a later update can change the algorithm: " + tally("crypto_agility", CRYPTO_AGILITY) + ".",
+             "- Where the PQC runs: " + tally("implementation", IMPLEMENTATION) + ".",
              ""]
+    every = [r for rows in data.values() for r in rows]
+    kx = Counter(r["pqc_key_exchange"] for r in every)
+    built += ["Key exchange across all %d product rows, including rows with no PQC feature:" % len(every), ""]
+    built += ["- %s: %d" % (PQC_KEY_EXCHANGE[v]["label"], kx[v]) for v in PQC_KEY_EXCHANGE if kx.get(v)]
+    built.append("")
 
-    blocked = [""]
-    for slug in ordered_vendors(registry, data):
+    blocked = []
+    for slug in sorted(data, key=lambda s: registry[s]["vendor"].lower()):
         rows = no_upgrade_rows(data[slug])
         if rows:
-            blocked += ["### " + md(registry[slug]["vendor"]), ""] + [no_upgrade_line(r) for r in rows] + [""]
-    if len(blocked) == 1:
-        blocked += ["No vendor in this list has said that installed gear will not get PQC.", ""]
+            names = unique(short_name(r) for r in rows)
+            text = "; ".join(names[:3]) + ("; and %d more" % (len(names) - 3) if len(names) > 3 else "")
+            blocked.append("- **%s**: %s. %s" % (md(registry[slug]["vendor"]), md(text), md_link(
+                "Every model and its source", "vendors/%s.md#cant-be-upgraded" % slug)))
+    if blocked:
+        count = sum(len(no_upgrade_rows(rows)) for rows in data.values())
+        blocked = ["", "%d product rows from %d vendors. Each vendor's page lists every model, what to do and "
+                   "the source." % (count, len(blocked)), ""] + blocked
+    else:
+        blocked = ["", "No vendor in this list has said that installed gear will not get PQC."]
+    blocked.append("")
 
     detection = [""]
     for slug in ordered_vendors(registry, data):
@@ -1057,14 +1202,15 @@ def readme_blocks(registry, data):
                 md(registry[slug]["vendor"]), slug, md(names), STATUS[vendor_status(data[slug])]["label"].lower()))
     detection.append("")
 
-    table = ["", "| Vendor | Category | Status | Can't be upgraded | Data |", "|---|---|---|---|---|"]
+    table = ["", "| Vendor | Category | Status | Post-quantum ready | Not post-quantum ready | Can't be upgraded | Data |",
+             "|---|---|---|---|---|---|---|"]
     for slug in ordered_vendors(registry, data):
-        blocked_count = len(no_upgrade_rows(data[slug]))
-        count = len(data[slug])
-        table.append("| [%s](vendors/%s.md) | %s | %s | %s | [%d %s](data/vendors/%s.csv) |" % (
+        rows = data[slug]
+        count = len(rows)
+        table.append("| [%s](vendors/%s.md) | %s | %s | %s | %s | %s | [%d %s](data/vendors/%s.csv) |" % (
             md(registry[slug]["vendor"]), slug, md(", ".join(split_list(registry[slug]["category"]))),
-            STATUS[vendor_status(data[slug])]["label"], blocked_count or "", count,
-            "row" if count == 1 else "rows", slug))
+            STATUS[vendor_status(rows)]["label"], len(ready_rows(rows)) or "", len(not_ready_rows(rows)) or "",
+            len(no_upgrade_rows(rows)) or "", count, "row" if count == 1 else "rows", slug))
     table.append("")
     return {
         "vendor-count": str(len(data)),
@@ -1216,34 +1362,74 @@ def import_rows(path, registry):
         for column, aliases in ALIASES.items():
             value = row[column].lower() if column in VOCABULARIES else row[column]
             row[column] = aliases.get(value, value)
-        if row["availability"] in ("ga", "preview", "announced") and not row["pqc_algorithms"]:
+        if row["availability"] in ("ga", "preview", "announced") and row["feature_area"] != "crypto-inventory" \
+                and not row["pqc_algorithms"]:
             row["pqc_algorithms"] = "; ".join(extract_algorithms(row["algorithms"]))
-        tokens = split_list(row["pqc_algorithms"])
-        family = algorithm_family(tokens)
-        if family and row["algorithm_family"] in ("unknown", "n/a"):
-            row["algorithm_family"] = family
-        if any(ALGORITHMS.get(t, ("", False))[1] for t in tokens) and row["hybrid"] in ("unknown", "n/a"):
-            row["hybrid"] = "yes"
-        mechanisms_only = bool(tokens) and all(ALGORITHMS.get(t, ("",))[0] == "n/a" for t in tokens)
-        if not has_pqc_feature(row):
-            for column in FEATURE_DETAIL:
-                if row[column] != "n/a":
-                    changed[column + " set to n/a (no PQC feature)"] += 1
-                    row[column] = "n/a"
-        elif not mechanisms_only:
-            for column in FEATURE_DETAIL:
-                if row[column] == "n/a":
-                    changed[column + " n/a set to unknown (row has a PQC feature)"] += 1
-                    row[column] = "unknown"
-        if not row["upgrade_path"]:
-            row["upgrade_path"] = "none-announced" if row["availability"] == "none-found" else "unknown"
-        elif row["upgrade_path"] == "n/a":
-            row["upgrade_path"] = "none-announced" if row["availability"] in NO_FEATURE else "unknown"
-        if not row["source_type"]:
-            row["source_type"] = derive_source_type(row["source_url"], domains)
+        normalize_row(row, domains, changed)
         rows.append(row)
     notes += ["%d x %s" % (n, what) for what, n in sorted(changed.items())]
     return slug, rows, notes
+
+
+DRAFT_KYBER_ACTION = "Its Kyber key exchange is a pre-standard draft, not ML-KEM, and does not interoperate with ML-KEM peers."
+OTHER_KEM_ACTION = "Its key exchange (%s) is post-quantum but not ML-KEM, and does not interoperate with ML-KEM peers."
+
+
+def normalize_row(row, domains, changed):
+    """Apply the import rules to one row in place, counting each change in changed."""
+    def put(column, value, why):
+        if row[column] != value:
+            changed["%s %s (%s)" % (column, "cleared" if not value else "set to " + value, why)] += 1
+            row[column] = value
+
+    if not row["source_url"] and row["source_access"] == "public" and row["availability"] == "none-found":
+        put("source_access", "none-found", "no URL")
+    if row["source_url"] and row["source_access"] == "none-found":
+        put("source_access", "public", "a URL is given")
+    if not has_pqc_feature(row) and row["pqc_algorithms"]:
+        put("pqc_algorithms", "", "no PQC feature on the row")
+    tokens = canonical_tokens(split_list(row["pqc_algorithms"]))
+    if [t for t in split_list(row["pqc_algorithms"]) if t in ALGORITHMS] != tokens:
+        put("pqc_algorithms", "; ".join(tokens), "canonical names")
+    family = algorithm_family(tokens)
+    if family:
+        put("algorithm_family", family, "from pqc_algorithms")
+    if any(ALGORITHMS[t][1] for t in tokens):
+        put("hybrid", "yes", "hybrid name in pqc_algorithms")
+    mechanisms_only = bool(tokens) and all(ALGORITHMS[t][0] == "n/a" for t in tokens)
+    if not has_pqc_feature(row):
+        for column in FEATURE_DETAIL:
+            put(column, "n/a", "no PQC feature")
+        if row["pqc_key_exchange"] in ("yes", "non-standard-pqc"):
+            put("pqc_key_exchange", "unknown", "no PQC feature")
+    elif not mechanisms_only:
+        for column in FEATURE_DETAIL:
+            if row[column] == "n/a":
+                put(column, "unknown", "row has a PQC feature")
+    kem = [t for t in tokens if is_key_exchange(t)]
+    other = [t for t in tokens if is_other_pq_kem(t)]
+    exchange = row["pqc_key_exchange"]
+    if has_pqc_feature(row) and row["availability"] in ("ga", "preview"):
+        if other and not kem and exchange in ("yes", "no"):
+            put("pqc_key_exchange", "non-standard-pqc", "post-quantum key exchange that is not ML-KEM")
+            if not NON_STANDARD_SAID.search(row["customer_action"]):
+                if all(is_draft_kyber(t) for t in other):
+                    sentence = DRAFT_KYBER_ACTION
+                else:
+                    sentence = OTHER_KEM_ACTION % ", ".join(other)
+                row["customer_action"] = (row["customer_action"].rstrip() + " " + sentence).strip()
+    if row["pqc_key_exchange"] == "yes" and not kem:
+        put("pqc_key_exchange", "unknown", "no ML-KEM named on the row")
+    if not row["upgrade_path"]:
+        put("upgrade_path", "none-announced" if row["availability"] == "none-found" else "unknown", "empty")
+    elif row["upgrade_path"] == "n/a":
+        put("upgrade_path", "none-announced" if row["availability"] in NO_FEATURE else "unknown", "was n/a")
+    if row["availability"] in NO_FEATURE and row["upgrade_path"] == "enable-setting":
+        put("upgrade_path", "none-announced", "nothing to turn on")
+    if row["availability"] == "announced" and row["upgrade_path"] == "enable-setting":
+        put("upgrade_path", "software-update", "announced, so a later release brings the setting")
+    if not row["source_type"]:
+        row["source_type"] = derive_source_type(row["source_url"], domains)
 
 
 def coverage(old_rows, new_rows):

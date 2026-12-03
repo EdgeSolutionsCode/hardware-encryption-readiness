@@ -1,38 +1,141 @@
 slug,vendor,category,domains,scope
 abnormal-ai,Abnormal AI,Email security,abnormal.ai; abnormalsecurity.com,
+akamai,Akamai,Application delivery; Network security,akamai.com,
+apcon,APCON,Networking,apcon.com,
+apple,Apple,Operating systems,apple.com,"Apple's operating systems (iOS, iPadOS, macOS, tvOS, watchOS and visionOS), as researched for Apple devices that Jamf manages."
+appviewx,AppViewX,Certificates,appviewx.com,
+arcserve,Arcserve,Backup,arcserve.com,
+arctera,Arctera,Backup; Data security,arctera.io; arctera.com; veritas.com; backupexec.com; enterprisevault.com; infoscale.com; supportarctera.cloud.com,"Arctera products: Backup Exec, InfoScale, Enterprise Vault, Data Insight, System Recovery and the Arctera compliance platform."
+arctic-wolf,Arctic Wolf,Security operations,arcticwolf.com,
+arista,Arista Networks,Networking,arista.com,
+armis,Armis,Security tools; OT and IoT security,armis.com,
+armortext,ArmorText,Messaging,armortext.com,
+avepoint,AvePoint,Backup; Data security,avepoint.com,
+aws,AWS,Cloud; Key management; Certificates,amazon.com,"AWS services, including KMS, Certificate Manager, CloudFront, load balancers and Site-to-Site VPN."
+axonius,Axonius,Security tools,axonius.com,
+backblaze,Backblaze,Storage; Cloud,backblaze.com,
 barracuda,Barracuda,Network security; Email security,barracuda.com,
+beyondtrust,BeyondTrust,Identity,beyondtrust.com,
+bitdefender,Bitdefender,Endpoint security,bitdefender.com,
 broadcom,Broadcom,Virtualization; Networking,broadcom.com; vmware.com,"VMware, Brocade and Emulex products. Symantec enterprise security products are out of scope for this file."
+cato-networks,Cato Networks,Network security,catonetworks.com,
+check-point,Check Point,Network security,checkpoint.com,
+chrome-chromium,Google Chrome and Chromium,Libraries and clients,chromium.org; chromestatus.com; google.com; googleblog.com; googlesource.com,The Chrome browser and the Chromium project.
+ciena,Ciena,Networking,ciena.com,
+cirrus-data,Cirrus Data Solutions,Storage,cirrusdata.com,
 cisco,Cisco,Network security; Networking,cisco.com; ciscolive.com; meraki.com; splunk.com; duo.com; webex.com; thousandeyes.com,"Cisco networking and security products, including Meraki and Splunk."
-cohesity,Cohesity,Backup,cohesity.com; veritas.com,"Cohesity products, including NetBackup."
+citrix,Citrix,Application delivery; Virtualization,citrix.com; netscaler.com; cloud.com,"Citrix and NetScaler, both part of Cloud Software Group."
+claroty,Claroty,OT and IoT security,claroty.com,"Claroty products, including Medigate."
+cleo,Cleo,File transfer,cleo.com,
+cloudflare,Cloudflare,Application delivery; Network security,cloudflare.com,
+cohesity,Cohesity,Backup,cohesity.com; veritas.com,"Cohesity products, including NetBackup and the other former Veritas data protection lines. Backup Exec is under Arctera."
 commvault,Commvault,Backup,commvault.com,
 crowdstrike,CrowdStrike,Endpoint security,crowdstrike.com; humio.com,
+ctera,CTERA,Storage,ctera.com,
+cyberark,CyberArk,Identity; Certificates,cyberark.com; venafi.com,"CyberArk, including Venafi. CyberArk is now part of Palo Alto Networks."
+cyera,Cyera,Data security,cyera.com,
+delinea,Delinea,Identity,delinea.com,
 dell,Dell,Servers; Storage,dell.com; delltechnologies.com,"Data-center products only: PowerEdge servers, storage, data protection and networking. PCs and other end-user devices are out of scope."
+digicert,DigiCert,Certificates,digicert.com,
+dragos,Dragos,OT and IoT security,dragos.com; dragos.brightspotcdn.com,
+druva,Druva,Backup,druva.com,
+elisity,Elisity,Network security,elisity.com,
+endor-labs,Endor Labs,Developer tools; Security tools,endorlabs.com,
+entrust,Entrust,Key management; Certificates,entrust.com,
 ericsson-cradlepoint,Ericsson Cradlepoint,Networking,cradlepoint.com; ericsson.com,
 everpure,Everpure (formerly Pure Storage),Storage,everpuredata.com; purestorage.com; portworx.com,
+extrahop,ExtraHop,Security operations,extrahop.com,
 extreme-networks,Extreme Networks,Networking,extremenetworks.com,
 f5,F5,Application delivery,f5.com; nginx.com; nginx.org,
+firemon,FireMon,Security tools,firemon.com,
+forcepoint,Forcepoint,Network security; Data security,forcepoint.com,
+fortanix,Fortanix,Key management,fortanix.com,
 fortinet,Fortinet,Network security,fortinet.com,
+fortra,Fortra,Security tools; File transfer,fortra.com; goanywhere.com,
+fujitsu,Fujitsu,Servers; Storage,fujitsu.com,Fujitsu PRIMERGY servers and ETERNUS storage. PCs are not covered.
+futurex,Futurex,Key management,futurex.com,
+gigamon,Gigamon,Networking,gigamon.com,
+gitlab,GitLab,Developer tools,gitlab.com,
+globalsign,GlobalSign,Certificates,globalsign.com,
+google-cloud,Google Cloud,Cloud; Key management,cloud.google.com,"Google Cloud services, including Cloud KMS, load balancers and Cloud VPN."
+hashicorp-vault,HashiCorp Vault,Key management,hashicorp.com,HashiCorp Vault. HashiCorp is part of IBM.
+highway9,Highway 9 Networks,Networking,highway9networks.com,
 hitachi-vantara,Hitachi Vantara,Storage,hitachivantara.com,
+horizon3-ai,Horizon3.ai,Security tools,horizon3.ai,
 hp-inc,HP Inc,PCs and printers,hp.com,PCs and printers.
-hpe,HPE,Servers; Networking; Storage,hpe.com; juniper.net; arubanetworks.com,"HPE servers, storage and networking, including HPE Aruba Networking and Juniper Networks."
+hpe,HPE,Servers; Networking; Storage,hpe.com; juniper.net; arubanetworks.com,"HPE servers, storage and HPE Aruba Networking. Junos and other Juniper Networks products are under Juniper Networks."
+hycu,HYCU,Backup,hycu.com,
+ibm,IBM,Servers; Storage; Security tools,ibm.com,"IBM Z and LinuxONE, Power, FlashSystem and Guardium Quantum Safe."
+illumio,Illumio,Network security,illumio.com,
+imperva,Imperva,Application delivery; Data security,imperva.com,"Imperva, a Thales company."
 imprivata,Imprivata,Identity,imprivata.com,
 infoblox,Infoblox,DNS and network services,infoblox.com,
-jamf,Jamf,Endpoint management,jamf.com,
+island,Island,Libraries and clients,island.io,The Island enterprise browser.
+ivanti,Ivanti,Endpoint management; Network security,ivanti.com,
+jamf,Jamf,Endpoint management,jamf.com,Jamf products. Apple's own operating system support is under Apple.
+jfrog,JFrog,Developer tools,jfrog.com,
+juniper,Juniper Networks,Networking; Network security,juniper.net; networkingdocs.hpe.com,"Juniper Networks, now part of HPE."
+keepit,Keepit,Backup,keepit.com,
+keyfactor,Keyfactor,Certificates,keyfactor.com,
 knowbe4,KnowBe4,Security awareness,knowbe4.com,
+lenovo,Lenovo,Servers; Storage,lenovo.com,"Lenovo ThinkSystem servers, ThinkAgile, and DE and DM storage. PCs are not covered."
 microsoft,Microsoft,Operating systems; Cloud,microsoft.com; windows.com; github.com/microsoft,"Windows, Windows Server, Azure and Microsoft 365."
+mozilla-firefox-nss,Mozilla Firefox and NSS,Libraries and clients,mozilla.org; mozilla.com; firefox.com,The Firefox browser and the NSS library.
+nasuni,Nasuni,Storage,nasuni.com,
 netapp,NetApp,Storage,netapp.com,
+netskope,Netskope,Network security,netskope.com,
+netwrix,Netwrix,Identity; Data security,netwrix.com,
+nile,Nile,Networking,nilesecure.com,
+nokia,Nokia,Networking,nokia.com,Nokia IP routers and optical networking.
 nutanix,Nutanix,Virtualization,nutanix.com,
+nvidia,NVIDIA,Networking; Servers,nvidia.com,"NVIDIA data center products: BlueField DPUs, ConnectX adapters, Spectrum and Quantum switches, and DGX systems."
+okta,Okta,Identity,okta.com,
 omnissa,Omnissa,Virtualization; Endpoint management,omnissa.com,
+opengear,Opengear,Networking,opengear.com; digi.com,"Opengear, a Digi International company."
+openjdk,OpenJDK,Libraries and clients,openjdk.org,OpenJDK releases.
+openssh,OpenSSH,Libraries and clients,openssh.com; openbsd.org,OpenSSH and Portable OpenSSH releases.
+openssl,OpenSSL,Libraries and clients,openssl.org; openssl-library.org,OpenSSL project releases.
+oracle,Oracle,Cloud; Databases; Libraries and clients,oracle.com,"Oracle Database, Oracle Cloud Infrastructure and Java SE."
 palo-alto-networks,Palo Alto Networks,Network security,paloaltonetworks.com,
+panzura,Panzura,Storage,panzura.com,
+ping-identity,Ping Identity,Identity,pingidentity.com,
+proofpoint,Proofpoint,Email security; Data security,proofpoint.com,
+qualys,Qualys,Security tools,qualys.com,
 quantum,Quantum,Storage,quantum.com,
+quest-software,Quest Software,Backup; Identity,quest.com,
+radware,Radware,Application delivery; Network security,radware.com,
 red-hat,Red Hat,Operating systems,redhat.com,
 rubrik,Rubrik,Backup,rubrik.com,
+ruckus,Ruckus Networks,Networking,ruckusnetworks.com; ruckuswireless.com; commscope.com,
+sectigo,Sectigo,Certificates,sectigo.com,
 securitas-healthcare,Securitas Healthcare,Healthcare technology,securitas.com; securitashealthcare.com,
+semperis,Semperis,Identity,semperis.com,
 sentinelone,SentinelOne,Endpoint security,sentinelone.com,
+silverfort,Silverfort,Identity,silverfort.com,
+snyk,Snyk,Developer tools; Security tools,snyk.io,
+sonicwall,SonicWall,Network security,sonicwall.com,
+sophos,Sophos,Network security; Endpoint security,sophos.com,
+sublime-security,Sublime Security,Email security,sublime.security,
+supermicro,Supermicro,Servers,supermicro.com,
+suse,SUSE,Operating systems,suse.com,
+symantec-enterprise,Symantec,Endpoint security; Network security; Email security,broadcom.com/symantec; symantec.com,"Symantec enterprise security products, part of Broadcom."
 synology,Synology,Storage,synology.com,Rackmount business lines only; desktop and consumer models are out of scope.
 tanium,Tanium,Endpoint management,tanium.com,
 tenable,Tenable,Security tools,tenable.com,
+thales,Thales,Key management,thalesgroup.com; thalesdocs.com; thalescpl.com,"Thales Luna HSMs, CipherTrust Manager and High Speed Encryptors. Imperva has its own entry."
+tines,Tines,Security operations,tines.com,
+tintri,Tintri,Storage,tintri.com,
+trellix,Trellix,Endpoint security; Security operations,trellix.com,
 trend-micro,Trend Micro,Endpoint security,trendmicro.com,
+txone-networks,TXOne Networks,OT and IoT security,txone.com,
+utimaco,Utimaco,Key management,utimaco.com,
+varonis,Varonis,Data security,varonis.com,
 veeam,Veeam,Backup,veeam.com,
 verkada,Verkada,Physical security,verkada.com,
+versa-networks,Versa Networks,Network security; Networking,versa-networks.com,
+wasabi,Wasabi,Storage; Cloud,wasabi.com,
 watchguard,WatchGuard,Network security,watchguard.com,
+wiz,Wiz,Cloud; Security tools,wiz.io,
+zero-networks,Zero Networks,Network security,zeronetworks.com,
+zerto-hpe,Zerto,Backup,zerto.com,"Zerto, an HPE company."
+zscaler,Zscaler,Network security,zscaler.com,
