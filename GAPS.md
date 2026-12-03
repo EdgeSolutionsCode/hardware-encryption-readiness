@@ -101,6 +101,7 @@ For each vendor: the products with no public PQC information found, details behi
 - Catalyst 9000 Smart Switches (IOS XE), Firmware signing: please confirm whether it is on by default, how it behaves in FIPS mode, whether an update can change the algorithm and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 9000 Smart Switches (IOS XE), Secure boot: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 9000 Smart Switches (IOS XE), MACsec: please confirm whether it is on by default and whether PQC runs in hardware or software, and its throughput cost.
+- Catalyst 9000 switches (IOS XE), MACsec: please confirm whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 9800 / CW9800 wireless (IOS XE), IPsec / IKEv2: please confirm how installed gear gets it.
 - Cisco wireless (IOS XE), Other: please confirm how installed gear gets it.
 - Nexus (NX-OS), MACsec: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.

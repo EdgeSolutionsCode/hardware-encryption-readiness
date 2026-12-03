@@ -1635,7 +1635,7 @@ def note_text(rel_row):
     return rel_row["notes"].strip().rstrip(".") + "."
 
 
-def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=()):
+def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=(), tops=None):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier. current maps each
     product line and software to the newest branch any model runs on a general release, and that branch's
@@ -1729,9 +1729,29 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
     kem_lines = [f for f in kem_all if f["product_line"] in lines] or [
         f for f in features if f["pqc_key_exchange"] == "yes"]
     first = min(kem_lines, key=lambda f: version_key(f["min_version"])) if kem_lines else None
-    # A data sheet's minimum release is a floor, not the model's last release: it never answers replace.
-    if general and first and not minimum_row(newest) and (
-            version_key(newest["last_release"]) < version_key(first["min_version"])):
+    # Replace compares within each product line that has an ML-KEM row: the model's newest release on that line
+    # against the line's first ML-KEM release. It needs release data for the line that reaches that release, so
+    # a feature newer than the release files never cuts a model off; validate reports that gap. A data sheet's
+    # minimum release is a floor, not the model's last release, and never answers replace.
+    cut_off = []
+    for line in unique(f["product_line"] for f in kem_lines):
+        on_line = [r for r in general if r["product_line"] == line]
+        first_on = min((f for f in kem_lines if f["product_line"] == line), key=lambda f: version_key(f["min_version"]))
+        top = (tops or {}).get(line, "")
+        if not on_line or not top or version_key(top) < version_key(first_on["min_version"]):
+            cut_off = []
+            break
+        mine = max(on_line, key=lambda r: version_key(r["last_release"]))
+        if minimum_row(mine) or version_key(mine["last_release"]) >= version_key(first_on["min_version"]):
+            cut_off = []
+            break
+        cut_off.append((mine, first_on))
+    if cut_off:
+        newest, first = min(cut_off, key=lambda x: version_key(x[1]["min_version"]))
+        software = newest["software"]
+        named = all(f.get("_names") for f in kem_lines)
+        names = first["model_or_series"].rstrip(".") if scope_text(first) else name_list(
+            unique(f["model_or_series"].rstrip(".") for f in kem_lines))
         out.update({"Answer": "replace", "Release source": newest["source_url"], "PQC source": first["source_url"],
                     "PQC feature": "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
                                                 algorithm_text(first) or first["algorithms"])})
@@ -1745,15 +1765,17 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         else:
             out["Why"] = ("The newest %s whose supported-model list names this model is %s; ML-KEM key exchange "
                           "starts at %s." % (software, newest["last_release"], rn(first["min_version"])))
+        if named:
+            # Not every model on that release gets the feature: say whom the vendor names.
+            out["Why"] = out["Why"][:-1] + ", and %s names it only for %s." % (vendor_name, names)
         if scope_text(first):
             out["Why"] += " " + scope_text(first)
         support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
             " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
             if lifecycle_text(part) else "")
-        if scope_text(first):
-            # A release is not enough here: only the models the row names carry the hardware.
-            out["What to do"] = "Replace it with a model the vendor names for this feature: %s.%s" % (
-                first["model_or_series"].rstrip("."), support)
+        if scope_text(first) or named:
+            # A release is not enough here: only the models the rows name get the feature.
+            out["What to do"] = "Replace it with a model the vendor names for this feature: %s.%s" % (names, support)
         else:
             out["What to do"] = ("Replace it with a model that runs %s or later to get an ML-KEM key exchange.%s"
                                  % (rn(first["min_version"]), support))
@@ -1846,8 +1868,12 @@ def part_answers(registry, data, catalog, releases):
             rel_by_model.setdefault(r["model"], []).append(r)
         # Every released ML-KEM row with a first version, including rows that name other models: the
         # first of them decides whether a model's newest release is too old.
-        kem_all = [r for r in data.get(slug, []) if r["availability"] == "ga" and r["pqc_key_exchange"] == "yes"
-                   and version_key(r["min_version"])]
+        kem_all = [dict(r, _names=bool(named_models(r, keys, all_models))) for r in data.get(slug, [])
+                   if r["availability"] == "ga" and r["pqc_key_exchange"] == "yes" and version_key(r["min_version"])]
+        tops = {}  # product line: the newest release any model runs on it
+        for r in releases.get(slug, []):
+            if r["build"] == "general" and version_key(r["last_release"]) > version_key(tops.get(r["product_line"], "")):
+                tops[r["product_line"]] = r["last_release"]
         current = {}  # (product line, software): (newest branch, the list of its newest release)
         for r in releases.get(slug, []):
             line = (r["product_line"], r["software"])
@@ -1874,7 +1900,7 @@ def part_answers(registry, data, catalog, releases):
                    and r["source_access"] == "public"
                    and r["source_type"] in ("vendor-docs", "vendor-announcement")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned, kem_all, current, eol))
+                                   registry[slug]["vendor"], planned, kem_all, current, eol, tops))
     return out
 
 
@@ -2407,15 +2433,65 @@ def parts_summary(parts):
         sum(len(r) for r in catalog.values()), len(catalog), sum(len(r) for r in releases.values()))
 
 
+def check_part_lookup(registry, data, parts, problems):
+    """Send every catalog part number through tools/match_inventory.py, as written and after the vendor's name,
+    as an inventory line with no version. Each must come back as its own model with the answer part-numbers.csv
+    gives it. Returns how many lookups ran."""
+    import match_inventory  # tools/ is on the path: this file runs from there
+    catalog, releases = parts
+    slugs = {e["vendor"]: s for s, e in registry.items()}
+    answers = {(slugs[a["Vendor"]], a["Part number"]): a for a in part_answers(registry, data, catalog, releases)}
+    lookup = (catalog, answers, match_inventory.part_index(catalog))
+    checked = 0
+    for slug, rows in catalog.items():
+        vendor = registry[slug]["vendor"]
+        for row in rows:
+            want = answers[(slug, row["part_number"])]
+            for text in (row["part_number"], "%s %s" % (vendor, row["part_number"])):
+                line = {"vendor": vendor, "model": "", "part": text, "version": "", "quantity": "", "location": ""}
+                got = match_inventory.match(line, registry, data, lookup)
+                checked += 1
+                model = (got.get("part") or {}).get("Model", "")
+                if got["verdict"] != want["Answer"] or model != want["Model"]:
+                    problems.add(rel(CATALOG_DIR / (slug + ".csv")),
+                                 "inventory lookup of %r gives %s%s, not %s for %s" % (
+                                     text, got["verdict"], " for " + model if model else " from the product rows",
+                                     want["Answer"], want["Model"]))
+    return checked
+
+
+def check_release_reach(data, releases, problems):
+    """A released ML-KEM row for a product line with release rows needs a release row that reaches its first
+    version; otherwise the release file is behind the vendor file and no answer can rest on it."""
+    for slug, rows in releases.items():
+        lines = {}
+        for r in rows:
+            if r["build"] == "general":
+                lines.setdefault(r["product_line"], []).append(r)
+        for f in data.get(slug, []):
+            if f["availability"] != "ga" or f["pqc_key_exchange"] != "yes" or not version_key(f["min_version"]):
+                continue
+            on_line = lines.get(f["product_line"])
+            if on_line and not any(reach(f["min_version"], r) for r in on_line):
+                problems.add(rel(RELEASES_DIR / (slug + ".csv")),
+                             "no general release of %s reaches %s, the first release of its ML-KEM row in "
+                             "data/vendors/%s.csv; add the releases that have it" % (
+                                 f["product_line"], f["min_version"], slug))
+
+
 def cmd_validate(args):
     registry, data, problems = load_all()
     parts = load_parts(registry, data, problems)
     check_docs(problems)
+    if not problems.items:
+        check_release_reach(data, parts[1], problems)
+    lookups = 0 if problems.items else check_part_lookup(registry, data, parts, problems)
     if problems:
         print("\n".join(problems.items))
         print("%d problem(s)" % len(problems.items))
         return 1
-    print("ok: %d vendors, %d rows; %s" % (len(data), sum(len(r) for r in data.values()), parts_summary(parts)))
+    print("ok: %d vendors, %d rows; %s; %d part-number lookups give their own answer" % (
+        len(data), sum(len(r) for r in data.values()), parts_summary(parts), lookups))
     return 0
 
 

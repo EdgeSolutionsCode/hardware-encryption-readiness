@@ -50,7 +50,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 |---|---|---|---|---|---|
 | [Arista Networks](vendors/arista-part-numbers.md) | 306 | 1027 | 116 | 54 | 136 |
 | [Check Point](vendors/check-point-part-numbers.md) | 78 | 231 | 55 | 14 | 9 |
-| [Cisco](vendors/cisco-part-numbers.md) | 278 | 502 | 27 | 197 | 54 |
+| [Cisco](vendors/cisco-part-numbers.md) | 408 | 752 | 56 | 208 | 144 |
 | [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
@@ -265,7 +265,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Cato Networks](vendors/cato-networks.md) | Network security | Shipping in part |  |  | 2 | [14 rows](data/vendors/cato-networks.csv) |
 | [Check Point](vendors/check-point.md) | Network security | Shipping in part | 11 | 5 | 1 | [19 rows](data/vendors/check-point.csv) |
 | [Ciena](vendors/ciena.md) | Networking | Shipping in part | 2 | 3 |  | [10 rows](data/vendors/ciena.csv) |
-| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 15 | 4 | [68 rows](data/vendors/cisco.csv) |
+| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 15 | 15 | 4 | [72 rows](data/vendors/cisco.csv) |
 | [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 12 | 1 | [21 rows](data/vendors/citrix.csv) |
 | [Cloudflare](vendors/cloudflare.md) | Application delivery, Network security | Shipping in part | 13 | 3 |  | [25 rows](data/vendors/cloudflare.csv) |
 | [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 12 | 1 | [45 rows](data/vendors/cohesity.csv) |
@@ -402,24 +402,24 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: method -->
-Across the 579 generally available PQC product rows (detection tooling left out):
+Across the 583 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 141, opt-in 256, not applicable 52, not stated 130.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 52, waiting on FIPS validation 26, not stated 459.
-- Algorithm family: lattice 399, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
-- Hybrid with a classical algorithm: yes 300, PQC only 159, not stated 120.
-- How installed gear gets it: turn on a setting 79, software update 383, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
-- Whether a later update can change the algorithm: by update 503, new hardware needed 14, not stated 62.
-- Where the PQC runs: hardware 64, software 321, not stated 194.
+- On by default or opt-in: on by default 142, opt-in 256, not applicable 52, not stated 133.
+- In FIPS mode: works in FIPS mode 43, off in FIPS mode 52, waiting on FIPS validation 26, not stated 462.
+- Algorithm family: lattice 402, hash-based 33, code-based 1, mixed 56, not applicable 26, not stated 65.
+- Hybrid with a classical algorithm: yes 301, PQC only 160, not stated 122.
+- How installed gear gets it: turn on a setting 79, software update 387, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
+- Whether a later update can change the algorithm: by update 506, new hardware needed 15, not stated 62.
+- Where the PQC runs: hardware 64, software 322, not stated 197.
 
 Claim checks, where a claim about a product and the vendor's documentation differ: 397 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3041 product rows, including rows with no PQC feature:
+Key exchange across all 3045 product rows, including rows with no PQC feature:
 
-- Post-quantum ready: 288
+- Post-quantum ready: 291
 - Classical only: 390
 - Post-quantum, not ML-KEM: 30
-- Not applicable: 741
+- Not applicable: 742
 - Not stated: 1592
 <!-- END GENERATED: method -->
 

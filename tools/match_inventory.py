@@ -19,9 +19,11 @@ Each inventory line gets one answer:
 
 Lines are matched by vendor name, then by the part number or model on each line.
 For a vendor with part-number data (data/catalog), the part number or model is
-looked up as written: case, spaces and punctuation do not matter, a leading vendor
-name is ignored, and a suffix after a known part number (a bundle such as
-FG-60F-BDL-950-12, a region code such as FWF-70G-A) is set aside. The answer then
+looked up as written: case, spaces and punctuation do not matter, and a suffix
+after a known part number (a bundle such as FG-60F-BDL-950-12, a region code such
+as FWF-70G-A) is set aside. When the text as written is not found, a leading vendor
+name ("Check Point 5600") or the vendor's own order prefix (PAN-PA-440) is set
+aside and the lookup is tried again. The answer then
 comes from part-numbers.csv, refined by the version on the line. Otherwise lines
 are matched against the product rows by model, part number and version.
 
@@ -97,12 +99,25 @@ def is_model_number(token):
 
 
 def version_tuple(text):
-    """The first dotted number, or a lone number of two or more digits that is not a year."""
+    """The first dotted number, or a lone number of two or more digits that is not a year. Check Point's R82
+    reads as 82, which compares equal to 82.0."""
     for m in re.finditer(r"\d+(?:\.\d+)*", text or ""):
         parts = tuple(int(x) for x in m.group(0).split("."))
         if len(parts) > 1 or (len(m.group(0)) >= 2 and not 1990 <= parts[0] <= 2100):
             return parts
     return None
+
+
+def padded(a, b):
+    """Two version tuples padded with zeros to one length, so 82 and 82.0 compare equal."""
+    n = max(len(a), len(b))
+    return a + (0,) * (n - len(a)), b + (0,) * (n - len(b))
+
+
+def hotfix_take(text):
+    """The Jumbo Hotfix take a version names ("R82 JHF Take 41", "R82 with Jumbo Hotfix Take 41"), or None."""
+    m = re.search(r"(?i)\btake\s*(\d+)|\bjhfa?\s*t?(\d+)\b", text or "")
+    return int(m.group(1) or m.group(2)) if m else None
 
 
 def at_or_past(have, need):
@@ -118,8 +133,14 @@ def at_or_past(have, need):
     listed = [n for n in listed if n and abs(h[0] - n[0]) <= 50]
     if not listed:
         return None
-    branch = [n for n in listed if n[:2] == h[:2]]
-    return h >= (min(branch) if branch else max(listed))
+    branch = [n for n in listed if padded(n[:2], h[:2])[0] == padded(n[:2], h[:2])[1]]
+    floor = min(branch) if branch else max(listed)
+    mine, need_floor = padded(h, floor)
+    if mine != need_floor:
+        return mine > need_floor
+    # The same release: a hotfix take the answer asks for has to be installed too.
+    take = hotfix_take(need)
+    return take is None or (hotfix_take(have) or 0) >= take
 
 
 def version_prefixes(version):
@@ -277,16 +298,27 @@ def part_index(catalog):
         exact, named = {}, {}
         for row in rows:
             exact.setdefault(build.part_key(row["part_number"]), []).append(row)
-            for name in [row["model"], row["model_name"]] + build.split_list(row["aliases"]):
+            # A bare number as another name ("1240" for the Secure Firewall 1240) would also match other
+            # products' numbers, so only model codes and names count.
+            aliases = [a for a in build.split_list(row["aliases"]) if not build.part_key(a).isdigit()]
+            for name in [row["model"], row["model_name"]] + aliases:
                 named.setdefault(build.part_key(name), []).append(row)
-        index[slug] = (exact, named)
+        # The vendor's own order prefixes: a part number whose first word, set aside, leaves a model code of
+        # the same catalog (PAN in PAN-PA-440).
+        models = set(named)
+        prefixes = set()
+        for row in rows:
+            words = [w for w in re.split(r"[^A-Za-z0-9]+", row["part_number"]) if w]
+            if len(words) > 1 and build.part_key("".join(words[1:])) in models:
+                prefixes.add(build.part_key(words[0]))
+        index[slug] = (exact, named, prefixes)
     return index
 
 
 def find_part(text, slug, vendor_name, index):
     """The catalog row for a part number or model as an inventory writes it, how it matched, and any suffix
     that was set aside. None when nothing in the vendor's catalog fits."""
-    exact, named = index[slug]
+    exact, named, prefixes = index[slug]
 
     def lookup(key):
         if exact.get(key):
@@ -299,26 +331,36 @@ def find_part(text, slug, vendor_name, index):
         return None
 
     text = (text or "").strip()
-    vendor_key = build.part_key(vendor_name)
     words = [w for w in re.split(r"[^A-Za-z0-9]+", text) if w]
-    if words and build.part_key(words[0]) == vendor_key:
-        words = words[1:]
-    for n in range(len(words), 0, -1):
-        key = build.part_key("".join(words[:n]))
-        if len(key) < 3 or not any(c.isdigit() for c in key):
-            continue
-        row = lookup(key)
-        if row:
-            if key == build.part_key(row["part_number"]):
-                how = "the part number"
-            elif key == build.part_key(row["model"]):
-                how = "the model code"
-            elif key == build.part_key(row["model_name"]):
-                how = "the model name"
-            else:
-                how = "another name for the model"
-            rest = "-".join(words[n:]).upper()
-            return row, "by %s%s" % (how, ", with the suffix -%s set aside" % rest if rest else "")
+    # The text as written first (F5's own part numbers start F5-), then without a leading vendor name of one
+    # or more words, then without the vendor's order prefix.
+    tries = [words]
+    vendor_key = build.part_key(vendor_name)
+    for k in range(1, min(len(words), 4)):
+        lead = build.part_key("".join(words[:k]))
+        if lead == vendor_key or (k > 1 and len(lead) >= 6 and vendor_key.startswith(lead)):
+            tries.append(words[k:])
+    for w in list(tries):
+        if len(w) > 1 and build.part_key(w[0]) in prefixes:
+            tries.append(w[1:])
+    for words in tries:
+        for n in range(len(words), 0, -1):
+            key = build.part_key("".join(words[:n]))
+            # A shorter piece needs a digit to count as a model code; the whole text can be a name (nShield Edge).
+            if len(key) < 3 or (n < len(words) and not any(c.isdigit() for c in key)):
+                continue
+            row = lookup(key)
+            if row:
+                if key == build.part_key(row["part_number"]):
+                    how = "the part number"
+                elif key == build.part_key(row["model"]):
+                    how = "the model code"
+                elif key == build.part_key(row["model_name"]):
+                    how = "the model name"
+                else:
+                    how = "another name for the model"
+                rest = "-".join(words[n:]).upper()
+                return row, "by %s%s" % (how, ", with the suffix -%s set aside" % rest if rest else "")
     return None
 
 
