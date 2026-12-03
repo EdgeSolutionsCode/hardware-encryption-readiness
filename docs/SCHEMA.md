@@ -243,17 +243,17 @@ Separate names with `; `. Standing: *standard* is a NIST standard or IETF draft 
 | `XMSS` | hash-based | no | standard | XMSS (NIST SP 800-208). |
 | `XMSS^MT` | hash-based | no | standard | XMSS^MT (NIST SP 800-208). |
 | `HQC` | code-based | no | standard | HQC, the code-based KEM NIST selected in 2025. |
-| `Kyber-512` | lattice | no | pre-standard | Round 3 Kyber; does not interoperate with ML-KEM. |
-| `Kyber-768` | lattice | no | pre-standard | Round 3 Kyber; does not interoperate with ML-KEM. |
-| `Kyber-1024` | lattice | no | pre-standard | Round 3 Kyber; does not interoperate with ML-KEM. |
+| `Kyber-512` | lattice | no | pre-standard | Third-round Kyber submission; does not interoperate with ML-KEM. |
+| `Kyber-768` | lattice | no | pre-standard | Third-round Kyber submission; does not interoperate with ML-KEM. |
+| `Kyber-1024` | lattice | no | pre-standard | Third-round Kyber submission; does not interoperate with ML-KEM. |
 | `Kyber` | lattice | no | pre-standard | Kyber, parameter set not stated; does not interoperate with ML-KEM. |
 | `X25519Kyber768` | lattice | yes | pre-standard | Draft hybrid TLS group X25519Kyber768Draft00; does not interoperate with X25519MLKEM768. |
-| `Dilithium2` | lattice | no | pre-standard | Round 3 Dilithium; does not interoperate with ML-DSA. |
-| `Dilithium3` | lattice | no | pre-standard | Round 3 Dilithium; does not interoperate with ML-DSA. |
-| `Dilithium5` | lattice | no | pre-standard | Round 3 Dilithium; does not interoperate with ML-DSA. |
+| `Dilithium2` | lattice | no | pre-standard | Third-round Dilithium submission; does not interoperate with ML-DSA. |
+| `Dilithium3` | lattice | no | pre-standard | Third-round Dilithium submission; does not interoperate with ML-DSA. |
+| `Dilithium5` | lattice | no | pre-standard | Third-round Dilithium submission; does not interoperate with ML-DSA. |
 | `Dilithium` | lattice | no | pre-standard | Dilithium, parameter set not stated; does not interoperate with ML-DSA. |
-| `Falcon` | lattice | no | pre-standard | Round 3 Falcon; the standard version is FN-DSA. |
-| `SPHINCS+` | hash-based | no | pre-standard | Round 3 SPHINCS+; does not interoperate with SLH-DSA. |
+| `Falcon` | lattice | no | pre-standard | Third-round Falcon submission; the standard version is FN-DSA. |
+| `SPHINCS+` | hash-based | no | pre-standard | Third-round SPHINCS+ submission; does not interoperate with SLH-DSA. |
 | `FrodoKEM` | lattice | no | not-nist | FrodoKEM; not a NIST standard. |
 | `NTRU-Prime` | lattice | no | not-nist | NTRU Prime (sntrup761); not a NIST standard. |
 | `sntrup761x25519-sha512` | lattice | yes | not-nist | Hybrid SSH key exchange: sntrup761 plus X25519. |

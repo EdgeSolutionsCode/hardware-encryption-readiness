@@ -40,9 +40,9 @@ These find where older cryptography is in use. They do not add PQC protection.
 
 - **Crypto inventory**. Models: Fujitsu and DigiCert certificate lifecycle and post-quantum readiness offering. Announced (August 18, 2026). How to get it: not stated.
   What to do: If you are in Australia or New Zealand and want help inventorying certificates, ask Fujitsu about this service; it does not change the crypto in PRIMERGY or ETERNUS gear.
-  **Claim check:** Says 'A clear path to post-quantum readiness' for a certificate-lifecycle and managed service; no algorithm is named and it changes no key exchange in PRIMERGY or ETERNUS, so it does not make Fujitsu products post-quantum ready.
+  **Claim check:** DigiCert's release on its partnership with Fujitsu offers "A clear path to post-quantum readiness" for a certificate-lifecycle and managed service. It names no algorithm and no change to key exchange in PRIMERGY or ETERNUS.
   Vendor's wording: n/a (certificate discovery and lifecycle management on DigiCert ONE)
-  Notes: DigiCert-hosted release: offering gives 'A clear path to post-quantum readiness' and the model is 'explicitly designed to support future cryptographic change'. A service for Australia and New Zealand, not a PRIMERGY or ETERNUS feature. Fujitsu's own copy at global.fujitsu returned HTTP 429 (bot checkpoint) and was not read.
+  Notes: DigiCert-hosted release: offering gives 'A clear path to post-quantum readiness' and the model is 'explicitly designed to support future cryptographic change'. A service for Australia and New Zealand, not a PRIMERGY or ETERNUS feature. Fujitsu's own copy at global.fujitsu could not be opened.
   [Source, third party](https://www.digicert.com/news/fujitsu-and-digicert-partner-to-simplify-digital-trust)
 
 ## Nothing found

@@ -1,6 +1,6 @@
 # Post-quantum readiness by vendor
 
-Which of the IT gear you already run can use post-quantum cryptography (PQC), and what has to change first? This repository answers that product by product for <!-- BEGIN GENERATED: vendor-count -->140<!-- END GENERATED: vendor-count --> vendors and open-source projects: network and security appliances, servers, storage, backup, operating systems, cloud services, key managers, certificate authorities, and the libraries and browsers underneath them. Every finding links to its source.
+Which of the IT gear you already run can use post-quantum cryptography (PQC), and what has to change first? This repository answers that product by product for <!-- BEGIN GENERATED: vendor-count -->139<!-- END GENERATED: vendor-count --> vendors and open-source projects: network and security appliances, servers, storage, backup, operating systems, cloud services, key managers, certificate authorities, and the libraries and browsers underneath them. Every finding links to its source.
 
 ## Check your gear
 
@@ -28,9 +28,9 @@ Vendors change PQC support often. Use this list to find where to look and what t
 
 ## Why now
 
-On December 2, 2026, the NSA urged federal agencies and contractors responsible for National Security Systems to "immediately accelerate" their transition to PQC, citing rapid advances in AI. The same day, the NSA, CISA and the Office of the National Cyber Director said in a joint statement that AI companies had disclosed discoveries that affect some cryptography in use today, and that their current assessment is that these advances "do not present an immediate and widespread threat to that cryptography." The NSA did not say what prompted the new urgency, and its guidance leaves the lattice-based standards, ML-KEM and ML-DSA, unchanged ([Breaking Defense](https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)).
+On December 2, 2026, the NSA advised "National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC)." Its press release says "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use" ([NSA press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)). The same day, the NSA, CISA and the Office of the National Cyber Director said in a joint statement that "recent SI advances do not present an immediate and widespread threat to that cryptography" ([joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities)). The NSA's guidance leaves the lattice-based standards, ML-KEM and ML-DSA, unchanged ([NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)).
 
-Days earlier, Anthropic said one of its internal Claude models had found a way to crack a decades-old mathematics problem critical to post-quantum cryptography, and that the finding poses no immediate threat to today's computer systems. Shortly after the NSA's announcement, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle said in a joint statement that they support the government's guidance to move to the NIST PQC standards "and to accelerate the migration as soon as possible" ([CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)).
+Two days earlier, on November 30, 2026, Anthropic published a theoretical quantum algorithm for certain module-lattice problems, the kind of math under ML-KEM and ML-DSA, found with one of its internal Claude models. Anthropic says "the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA" and that the results "do not have practical, real-world consequences for today's security systems" ([Anthropic](https://github.com/anthropics/formal-math/tree/main/lattices), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance), [CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html)). Shortly after the NSA's announcement, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle said in a joint statement that they support the government's guidance to move to the NIST PQC standards "and to accelerate the migration as soon as possible" ([CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)).
 
 [Where to start](docs/where-to-start.md) puts the work in order. [Deadlines that apply](docs/deadlines.md) lists the US government dates, each with the page it comes from.
 
@@ -61,7 +61,7 @@ More: [government guidance](docs/government-guidance.md), [where to start](docs/
 <!-- BEGIN GENERATED: status-counts -->
 | Status | Vendors | Meaning |
 |---|---|---|
-| Shipping in part | 68 | At least one generally available product has a PQC feature. Detection tooling does not count. |
+| Shipping in part | 67 | At least one generally available product has a PQC feature. Detection tooling does not count. |
 | Planned or in preview | 16 | No generally available PQC feature, but a preview or an announced plan. |
 | Detection tooling only | 5 | Sells tooling that finds classical cryptography, but no PQC was found in the products themselves. |
 | No public position found | 51 | No PQC feature, plan or detection tooling found in public sources. |
@@ -71,11 +71,11 @@ A product row is post-quantum ready when its session keys come from ML-KEM, alon
 
 ### More PQC is opt-in than on by default
 
-Among generally available PQC product rows, opt-in outnumbers on by default, in network and security products as elsewhere. The counts are under [How this list was built](#how-this-list-was-built). Chrome, Firefox, OpenSSL 3.5 and OpenSSH 10 turn hybrid ML-KEM on by default. Fortinet's solution brief says Diffie-Hellman combined with PQC is the default for IPsec, but its administration guide shows no PQC key exchange until additional key exchange (addke) groups are configured ([Fortinet](vendors/fortinet.md)).
+Among generally available PQC product rows, opt-in outnumbers on by default, in network and security products as elsewhere. The counts are under [How this list was built](#how-this-list-was-built). Chrome, Firefox, OpenSSL 3.5 and OpenSSH 10 turn hybrid ML-KEM on by default. Fortinet's solution brief says that with FortiOS 7.6 or higher "DH combined with PQC is the default encryption mechanism" for IPsec; its administration guide describes turning on PQC by configuring additional key exchange (addke) groups ([Fortinet](vendors/fortinet.md)).
 
 ### PQC and FIPS mode often don't mix
 
-Microsoft, Red Hat, Cisco, Fortinet, Palo Alto Networks, Juniper Networks, NetApp, Veeam, Broadcom and others have at least one PQC feature that FIPS mode turns off or blocks. Thales, Entrust, Sophos, IBM and others have PQC code that sits outside the FIPS-validated module or waits on validation. If you run FIPS mode for compliance, check these rows first.
+Microsoft, Red Hat, Cisco, Fortinet, Palo Alto Networks, Juniper Networks, NetApp, Veeam, Broadcom and others have at least one PQC feature that FIPS mode turns off or blocks. Thales, Entrust, IBM and others ship PQC code that sits outside the FIPS-validated module or waits on validation. If you run FIPS mode for compliance, check these rows first.
 
 ### Some post-quantum key exchange is not ML-KEM
 
@@ -89,91 +89,83 @@ Palo Alto Networks defines "Quantum-Ready" as hardware and software able to run 
 
 In this data, Cisco is the only network vendor that says its PQC key exchange runs in dedicated hardware: the Secure Network Processor in the 8000 Series Secure Routers ([Cisco migration guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/Quantum-Ready-Migration-Guide.html)). Cisco expects "zero throughput and tunnel scale impact," though setting up a tunnel can take some extra processing ([Cisco FAQ](https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/8000-secure-routers/8000-secure-router-pqc-faq.html)). Other network products with PQC key exchange run it in software or do not say where it runs. The other rows marked as hardware are mostly HSMs and key managers, IBM Z and IBM Power crypto hardware, storage, Fibre Channel adapters, and optical and link encryption.
 
-The only vendor-published measurement of ML-KEM's cost in this data is Microsoft's: X25519MLKEM768 against X25519 is "about a 3%-6% latency delta and less than 1% CPU hit" in its tests ([Microsoft FAQ](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389)). The figure of about 25% CPU overhead for NetScaler comes from an [independent consultant's post](https://www.julianjakob.com/netscaler-performance-impact-for-post-quantum-cryptography-pqc/) of August 18, 2026, which attributes it to Citrix's internal benchmarks. Citrix has not published a figure.
+Microsoft's is the only vendor-published measurement in this data of the final ML-KEM hybrid against its classical counterpart: X25519MLKEM768 against X25519 is "about a 3%-6% latency delta and less than 1% CPU hit" ([Microsoft FAQ](https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389)). Google reported that the earlier, pre-standard Kyber draft added a 4% median TLS handshake latency on desktop ([Chrome](vendors/chrome-chromium.md)). The figure of about 25% CPU overhead for NetScaler comes from a [blog post](https://www.julianjakob.com/netscaler-performance-impact-for-post-quantum-cryptography-pqc/) of August 18, 2026, which attributes it to Citrix's internal benchmarks; no figure published by Citrix was found.
 
-### On servers and PCs, PQC firmware signing comes with new hardware
+### On servers, PQC firmware signing starts with the newest hardware
 
-HPE ships LMS-signed firmware and ML-DSA certificates on ProLiant Gen12 servers with iLO 7; nothing public says servers with iLO 6, including some Gen12 models, will get them. HP Inc's LMS firmware verification needs a business PC with its 5th generation Endpoint Security Controller. Dell has announced LMS-signed PowerEdge firmware without naming models. HSMs are different: Entrust, Thales and Utimaco add PQC to current HSM models through firmware updates.
+HPE ships LMS-signed firmware and ML-DSA certificates on ProLiant Gen12 servers with iLO 7; nothing public says servers with iLO 6, including some Gen12 models, will get them. Dell says its platforms are adopting LMS for firmware signing and that quantum-resistant firmware validation is being delivered to production PowerEdge platforms starting in 2026, without naming models. HSMs are different: Entrust, Thales and Utimaco add PQC to current HSM models through firmware updates.
 
 ## What can't be upgraded
 
 Models, platforms and releases that will not get PQC as installed. A row is listed here when the vendor says the model or platform cannot run the release that carries PQC, when the vendor's end-of-life or end-of-sale notice covers it, or when the vendor's sources say PQC needs newer hardware. Each vendor page says which applies and what to do.
 
 <!-- BEGIN GENERATED: cannot-upgrade -->
-262 product rows from 73 vendors. Each vendor's page lists every model, what to do and the source.
+217 product rows from 65 vendors. Each vendor's page lists every model, what to do and the source.
 
 - **APCON**: IntellaFlex blades (3000 series) (IntellaFlex blades incl. EdgeSwitch and more); HyperEngine bundles (3000 series); Packet Controller blades; and 6 more. [Every model and its source](vendors/apcon.md#cant-be-upgraded)
-- **Arcserve**: Arcserve UDP Appliance (Arcserve UDP 9000 Series); Arcserve OneXafe (OneXafe 4500 Series). [Every model and its source](vendors/arcserve.md#cant-be-upgraded)
+- **Arcserve**: Arcserve OneXafe (OneXafe 4500 Series). [Every model and its source](vendors/arcserve.md#cant-be-upgraded)
 - **Arctic Wolf**: MDR / Aurora platform (Physical Sensor AWN200 series (AWN200)); Arctic Wolf Agent (MDR, Managed Risk) (Arctic Wolf Agent on Windows Server 2012 / 2012 R2); Arctic Wolf Agent (MDR, Managed Risk) (Arctic Wolf Agent on macOS 11 and 12). [Every model and its source](vendors/arctic-wolf.md#cant-be-upgraded)
 - **Arista Networks**: EOS (end of software support) (DCS-7050X and 7050X2 series, first-generation 7300X series and more); EOS (end of software support) (DCS-7280R and 7280R2 series, DCS-7500R and 7500R2 series and more); EOS (end of software support) (DCS-7260X and DCS-7320X series); and 4 more. [Every model and its source](vendors/arista.md#cant-be-upgraded)
 - **AvePoint**: AvePoint tyGraph (legacy platform) (Legacy tyGraph platform); AvePoint Cloud Archiving; AvePoint DocAve Server 6 (on-premises, retired modules) (DocAve Server 6 modules: High Availability and more); and 1 more. [Every model and its source](vendors/avepoint.md#cant-be-upgraded)
-- **Backblaze**: Computer Backup / Business Backup (Client on Windows 7, Windows 8, Windows 10 32-bit and more); B2 Cloud Storage (Clients limited to TLS 1.0 or TLS 1.1). [Every model and its source](vendors/backblaze.md#cant-be-upgraded)
-- **Barracuda**: CloudGen Firewall (F18 Rev. A); CloudGen Firewall (F400 Rev. A, F400 Rev. B); CloudGen Firewall (F600 Rev. A, F600 Rev. B, F600 Rev. C); and 12 more. [Every model and its source](vendors/barracuda.md#cant-be-upgraded)
+- **Backblaze**: Computer Backup / Business Backup (Client on Windows 7, Windows 8, Windows 10 32-bit and more). [Every model and its source](vendors/backblaze.md#cant-be-upgraded)
+- **Barracuda**: CloudGen Firewall (F18 Rev. A); CloudGen Firewall (F400 Rev. A, F400 Rev. B); CloudGen Firewall (F600 Rev. A, F600 Rev. B, F600 Rev. C); and 11 more. [Every model and its source](vendors/barracuda.md#cant-be-upgraded)
 - **Broadcom**: Brocade Fibre Channel (Brocade X6-4/X6-8 Director chassis and G620 Switch). [Every model and its source](vendors/broadcom.md#cant-be-upgraded)
 - **Cato Networks**: Cato Socket (X1500A); Cato Socket (X1700A). [Every model and its source](vendors/cato-networks.md#cant-be-upgraded)
 - **Check Point**: Quantum Security Gateway (23500, 23800, 23900); Quantum Security Gateway (15400, 15600); Quantum Security Gateway (6500, 6800); and 3 more. [Every model and its source](vendors/check-point.md#cant-be-upgraded)
-- **Cisco**: Catalyst 9800 / CW9800 wireless (IOS XE) (Cisco CW9800H1, CW9800H1-MCG, CW9800H2, CW9800M, CW9800L and more); Cisco ISR 4000 (IOS XE) (Cisco ISR 4000 Series (ISR4K)); Cisco ASR 1000 (IOS XE) (Cisco ASR 1000 Series (ASR1K) and more). [Every model and its source](vendors/cisco.md#cant-be-upgraded)
-- **Citrix**: NetScaler MPX (NetScaler MPX 5500 and MPX 7500); NetScaler MPX (NetScaler MPX 9700); NetScaler MPX FIPS (NetScaler MPX 15000-50G FIPS certified (Cert #4043)). [Every model and its source](vendors/citrix.md#cant-be-upgraded)
-- **Cohesity**: NetBackup Appliance (NetBackup Appliance 5330); NetBackup Access Appliance (formerly Veritas Access Appliance) (Access Appliance 3340 and 3350). [Every model and its source](vendors/cohesity.md#cant-be-upgraded)
+- **Citrix**: NetScaler MPX (NetScaler MPX 9700). [Every model and its source](vendors/citrix.md#cant-be-upgraded)
+- **Cohesity**: NetBackup Access Appliance (formerly Veritas Access Appliance) (Access Appliance 3340 and 3350). [Every model and its source](vendors/cohesity.md#cant-be-upgraded)
 - **Commvault**: Commvault HyperScale X (HyperScale 1.5 Appliance); Commvault HyperScale X (HyperScale 1.5 Reference Architecture). [Every model and its source](vendors/commvault.md#cant-be-upgraded)
 - **CTERA**: CTERA Edge Filer (X Series Edge Filers XC600, XC600H, XC1200, XC1200H); CTERA Edge Filer (C200 and C400 Edge Filers (x86)); CTERA Edge Filer (C800 and C800+ Edge Filers); and 2 more. [Every model and its source](vendors/ctera.md#cant-be-upgraded)
-- **Dell**: PowerEdge servers (Emulex SecureHBA) (Broadcom Emulex LPe38102 64G SecureHBA); PowerEdge servers (Emulex SecureHBA) (Emulex LPe37102 SecureHBA 32GFC dual-port (Dell-branded)); PowerStore (PowerStore systems and Fibre Channel cards other than PowerStore Gen 3 32/64 Gb FC network cards). [Every model and its source](vendors/dell.md#cant-be-upgraded)
-- **Druva**: Druva Data Resiliency Cloud - Endpoints (inSync Client for Windows, 32-bit builds); Druva Data Resiliency Cloud - Endpoints (inSync Client for macOS Catalina 10.15 and more); Druva Data Resiliency Cloud - Endpoints (inSync Client for Linux on CentOS (5.9.3 and 5.9.0 GovCloud)); and 2 more. [Every model and its source](vendors/druva.md#cant-be-upgraded)
+- **Dell**: PowerStore (PowerStore systems other than Gen 3 and more). [Every model and its source](vendors/dell.md#cant-be-upgraded)
+- **Druva**: Druva Data Resiliency Cloud - Endpoints (inSync Client for macOS Catalina 10.15 and more); Druva Data Resiliency Cloud - Endpoints (inSync Client for Linux on CentOS (5.9.3 and 5.9.0 GovCloud)); Druva Data Resiliency Cloud - SaaS Apps (inSync Salesforce 1.0 and sfXOrgData (On-Prem)); and 1 more. [Every model and its source](vendors/druva.md#cant-be-upgraded)
 - **Entrust**: nShield HSM (nShield Solo+ and Connect+). [Every model and its source](vendors/entrust.md#cant-be-upgraded)
 - **Ericsson Cradlepoint**: AER series routers (AER2200); AER series routers (AER1600 Router (AER1600 Series)); E-series enterprise routers (E300-C7C and E300-C7D); and 3 more. [Every model and its source](vendors/ericsson-cradlepoint.md#cant-be-upgraded)
 - **Extreme Networks**: ExtremeWireless WiNG (WiNG 7.9.7.0); Summit X440-G2 (ExtremeXOS) (X440-G2-12t-10GE4, X440-G2-12p-10GE4, X440-G2-24t-10GE4 and more); Summit X450-G2 (ExtremeXOS) (X450-G2-24t-GE4-Base, X450-G2-24p-GE4-Base and more); and 11 more. [Every model and its source](vendors/extreme-networks.md#cant-be-upgraded)
-- **F5**: BIG-IP TMOS (LTM) (iSeries, VIPRION); BIG-IP Next. [Every model and its source](vendors/f5.md#cant-be-upgraded)
-- **Forcepoint**: Forcepoint NGFW appliances and Network Security Platform software (Per-model end of sale and end of support dates). [Every model and its source](vendors/forcepoint.md#cant-be-upgraded)
-- **Fortinet**: FortiGate / FortiOS (FortiGate 40F and more); FortiManager (FMG-400E). [Every model and its source](vendors/fortinet.md#cant-be-upgraded)
+- **F5**: BIG-IP TMOS (LTM) (iSeries and more); BIG-IP Next. [Every model and its source](vendors/f5.md#cant-be-upgraded)
+- **Fortinet**: FortiManager (FMG-400E). [Every model and its source](vendors/fortinet.md#cant-be-upgraded)
 - **Fortra**: Digital Guardian (Agent for Linux on RHEL 7.x and Ubuntu 18.04 LTS); Digital Guardian (Agent for Linux on Ubuntu 20.04 LTS); Clearswift (ARgon for Email 5.x). [Every model and its source](vendors/fortra.md#cant-be-upgraded)
 - **Fujitsu**: PRIMERGY servers (iRMC) (PRIMERGY M5 generation: CX2550 M5, CX2560 M5, CX2570 M5 and more); PRIMERGY servers (iRMC) (PRIMERGY M4 generation and earlier: CX2550/CX2560/CX2570/CX400 M4 and more). [Every model and its source](vendors/fujitsu.md#cant-be-upgraded)
-- **Gigamon**: GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series) (GigaVUE-HC2); GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series) (GigaSMART Gen 2 modules, Inline SSL flex configuration and more). [Every model and its source](vendors/gigamon.md#cant-be-upgraded)
-- **Google Chrome and Chromium**: Chrome desktop (Windows 7, Windows 8/8.1, Windows Server 2012 and more); Chrome desktop (macOS 12 Monterey and older); Chrome for Android (Android 9 and older); and 1 more. [Every model and its source](vendors/chrome-chromium.md#cant-be-upgraded)
-- **HP Inc**: HP business PCs. [Every model and its source](vendors/hp-inc.md#cant-be-upgraded)
-- **HPE**: HPE ProLiant servers (iLO 8) (HPE ProLiant DL525 Gen13, HPE ProLiant DL585a Gen13 and more). [Every model and its source](vendors/hpe.md#cant-be-upgraded)
-- **IBM**: IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11) (Crypto Express7S (carry-forward on z17; z16, z15)); IBM Power: firmware (IBM Power9); IBM FlashSystem (IBM FlashSystem 5600, 7600 and more); and 2 more. [Every model and its source](vendors/ibm.md#cant-be-upgraded)
+- **Gigamon**: GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series) (GigaVUE-HC2). [Every model and its source](vendors/gigamon.md#cant-be-upgraded)
+- **Google Chrome and Chromium**: Chrome desktop (Windows 7, Windows 8/8.1, Windows Server 2012 and more); Chrome browser on ChromeOS (ChromeOS devices past Auto Update Expiration (AUE)). [Every model and its source](vendors/chrome-chromium.md#cant-be-upgraded)
+- **IBM**: IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11) (Crypto Express7S (carry-forward on z17; z16, z15)); IBM Power: firmware (IBM Power9); IBM FlashSystem (FlashSystem models using FlashCore Module 4 (U.2)); and 1 more. [Every model and its source](vendors/ibm.md#cant-be-upgraded)
 - **Imperva**: WAF Gateway (On-Prem WAF, formerly SecureSphere) (Appliances M110, X1010, X2010 (end-of-life)); WAF Gateway (On-Prem WAF, formerly SecureSphere) (Appliances M160, X2510, X4510, X6510, X8510 and more); WAF Gateway (On-Prem WAF, formerly SecureSphere) (Appliances M120, X1020, X2020 (end-of-sale)). [Every model and its source](vendors/imperva.md#cant-be-upgraded)
 - **Imprivata**: Enterprise Access Management (OneSign), SSO (Imprivata G3 appliance); Enterprise Access Management (OneSign), SSO (Imprivata G2 appliance). [Every model and its source](vendors/imprivata.md#cant-be-upgraded)
-- **Infoblox**: Infoblox Hardware appliances (Trinzic) (PT-1405, PT-2205, PT-2205-10GE, IB-4030-10GE); NIOS-X (B1-212); Threat Defense (Infoblox Endpoint Agent on Windows 10); and 1 more. [Every model and its source](vendors/infoblox.md#cant-be-upgraded)
-- **Jamf**: Jamf Pro (Jamf Pro 11.34.0 managed-device OS compatibility). [Every model and its source](vendors/jamf.md#cant-be-upgraded)
+- **Infoblox**: Infoblox Hardware appliances (Trinzic) (PT-1405, PT-2205, PT-2205-10GE, IB-4030-10GE); Threat Defense (Infoblox Endpoint Agent on Windows 10); NetMRI. [Every model and its source](vendors/infoblox.md#cant-be-upgraded)
 - **JFrog**: Pipelines (JFrog Pipelines); Release Lifecycle Management (RLM) (Release Bundle v2 promotion and RLM signing). [Every model and its source](vendors/jfrog.md#cant-be-upgraded)
-- **Juniper Networks**: Junos OS - SRX Series firewalls (SRX1500); Junos OS - SRX Series firewalls (SRX4100); Junos OS - EX Series (EX3400, EX3400-VC); and 7 more. [Every model and its source](vendors/juniper.md#cant-be-upgraded)
+- **Juniper Networks**: Junos OS - SRX Series firewalls (SRX1500); Junos OS - SRX Series firewalls (SRX4100); Junos OS - EX Series (EX3400, EX3400-VC); and 6 more. [Every model and its source](vendors/juniper.md#cant-be-upgraded)
 - **Keyfactor**: EJBCA Hardware Appliance (Legacy EJBCA Hardware Appliance (3.x line, 3.17 last)). [Every model and its source](vendors/keyfactor.md#cant-be-upgraded)
 - **Microsoft**: Azure Front Door (Azure Front Door (classic)); Azure Application Gateway (Application Gateway V1 (Standard and WAF SKUs)); Azure VPN Gateway (VPN Gateway legacy SKUs: Standard, High Performance); and 4 more. [Every model and its source](vendors/microsoft.md#cant-be-upgraded)
 - **Mozilla Firefox and NSS**: Firefox ESR (ESR 115 on Windows 7, 8, 8.1); Firefox ESR (ESR 115 on macOS 10.12, 10.13, 10.14). [Every model and its source](vendors/mozilla-firefox-nss.md#cant-be-upgraded)
 - **Nasuni**: Nasuni Edge Appliance (NEA) (NF-60, NF-200, NF-400, NF-440, NF-600); Nasuni Edge Appliance (NEA) (NF-50, NF-100 (Gen 2), NF-200 (Gen 1, Gen 2), NF-400 (Gen 2) and more). [Every model and its source](vendors/nasuni.md#cant-be-upgraded)
 - **NetApp**: ONTAP (AFF A300, FAS8200); ONTAP (AFF A320, AFF A700s); ONTAP (AFF A200, FAS2650, FAS2620); and 1 more. [Every model and its source](vendors/netapp.md#cant-be-upgraded)
-- **Netskope**: Netskope One Gateway (SD-WAN / edge router) (NSG-100 (iXEdge-100) appliance with 2.4GHz/5GHz WiFi); Netskope One Gateway (SD-WAN / edge router) (NSG-1000 (iXEdge-1000) appliance with 2.4GHz/5GHz WiFi); Netskope One Client (endpoint agent) (Client on operating systems past Netskope end-of-support: macOS 11 and more); and 1 more. [Every model and its source](vendors/netskope.md#cant-be-upgraded)
+- **Netskope**: Netskope One Gateway (SD-WAN / edge router) (NSG-100 (iXEdge-100) appliance with 2.4GHz/5GHz WiFi); Netskope One Gateway (SD-WAN / edge router) (NSG-1000 (iXEdge-1000) appliance with 2.4GHz/5GHz WiFi); Netskope One Client (endpoint agent) (Client on operating systems past Netskope end-of-support: macOS 11 and more). [Every model and its source](vendors/netskope.md#cant-be-upgraded)
 - **Netwrix**: Endpoint Protector (DLP) (Windows Client on Windows XP, 7, 8, Server 2008 and more). [Every model and its source](vendors/netwrix.md#cant-be-upgraded)
-- **Nokia**: SR OS ANYsec (7750 SR-1, 7750 SR-1 (FP5), 7750 SR-12e, 7750 SR-s); Nokia Quantum-Safe Networks optical (1830) (1830 PSS / PSS-x encrypting transponders under 1830 SMS key control); Nokia Quantum-Safe Networks optical (1830) (1830 PSI-M encrypting transponders); and 1 more. [Every model and its source](vendors/nokia.md#cant-be-upgraded)
 - **NVIDIA**: Spectrum Ethernet switches (Cumulus Linux) (Non-Spectrum switches running Cumulus Linux 4.3.1 and later); BlueField DPU (BlueField-2 P-Series BF2500 and E-Series); ConnectX NIC (ConnectX-5 VPI and ConnectX-5 Ex VPI adapters); and 3 more. [Every model and its source](vendors/nvidia.md#cant-be-upgraded)
-- **Omnissa**: Horizon 7 (Horizon 7.13); Horizon Cloud Service - Next-Gen (Horizon Cloud Service First-Gen Control Plane); Horizon 8 (Horizon Agent and Horizon Client on Windows 7 and more). [Every model and its source](vendors/omnissa.md#cant-be-upgraded)
+- **Omnissa**: Horizon Cloud Service - Next-Gen (Horizon Cloud Service First-Gen Control Plane); Horizon 8 (Horizon Agent and Horizon Client on Windows 7 and more). [Every model and its source](vendors/omnissa.md#cant-be-upgraded)
 - **Opengear**: Resilience Gateway / ACM5000 / ACM5500 (ACM5000 and ACM5500 series); Infrastructure Manager / IM4200 (IM4200 series); Console Server / CM4100 / SD4000 / KCS6000 (CM4100 (CM41XX-SAC), SD4000 (SD4001, SD4002) and more); and 2 more. [Every model and its source](vendors/opengear.md#cant-be-upgraded)
 - **Palo Alto Networks**: Prisma SD-WAN (ION 7000); PAN-OS hardware firewalls (PA-220, PA-220R); PAN-OS hardware firewalls (PA-800 Series (PA-820, PA-850)); and 7 more. [Every model and its source](vendors/palo-alto-networks.md#cant-be-upgraded)
 - **Proofpoint**: Proofpoint Protection Server (PPS) on-prem (P370, P360, P350, P340, P320); Proofpoint Protection Server (PPS) on-prem (P665, P660, P650, P640, P620); Proofpoint Protection Server (PPS) on-prem (P860 / P860M, P850 / P850M, P845M, P840, P825 / P825M, P820). [Every model and its source](vendors/proofpoint.md#cant-be-upgraded)
 - **Qualys**: Qualys Scanner Appliance (physical, end-of-support) (QGSA-2102-A1, QGSA-2100-B1, QGSA-2120-C1 and more). [Every model and its source](vendors/qualys.md#cant-be-upgraded)
 - **Quest Software**: Rapid Recovery (DL Series backup and recovery appliances); QoreStor (DR Series appliances (DR4100, DR6000, DR4300, DR6300)); KACE Systems Management Appliance (KACE SMA physical appliances (Dell 12G and 13G based)). [Every model and its source](vendors/quest-software.md#cant-be-upgraded)
 - **Red Hat**: Red Hat Enterprise Linux (RHEL 10 on x86-64-v1 and x86-64-v2 CPUs). [Every model and its source](vendors/red-hat.md#cant-be-upgraded)
-- **Ruckus Networks**: ICX switches (FastIron) (ICX 7150/7250 (FIPS 140-3 cert #4843)); ICX switches (FastIron) (ICX 7250); ICX switches (FastIron) (ICX 7150 (all models)); and 4 more. [Every model and its source](vendors/ruckus.md#cant-be-upgraded)
-- **Securitas Healthcare**: Legacy Hugs, Kisses, Pedz and Passport (LonWorks/HPS platform) (Legacy Hugs, Pedz, Passport, LonWorks/HPS-based Kisses); Bed-Check fall management (Bed-Check monitors); T5a temperature tag (Environmental Monitoring). [Every model and its source](vendors/securitas-healthcare.md#cant-be-upgraded)
-- **Snyk**: Snyk Learn (Post-quantum computing lesson (training content)). [Every model and its source](vendors/snyk.md#cant-be-upgraded)
-- **SonicWall**: SonicOS firewalls (Gen 6) (SuperMassive 9200, SuperMassive 9400, SuperMassive 9600 and more); SonicOS firewalls (Gen 6 / 6.5) (NSA 2600, NSA 3600, NSA 4600, NSA 5600, NSA 6600, NSa 2650 and more); SonicOS firewalls (Gen 6.5) (NSsp 12400, NSsp 12800); and 2 more. [Every model and its source](vendors/sonicwall.md#cant-be-upgraded)
+- **Ruckus Networks**: ICX switches (FastIron) (ICX 7150/7250 (FIPS 140-3 cert #4843)); ICX switches (FastIron) (ICX 7250); ICX switches (FastIron) (ICX 7150 (all models)); and 3 more. [Every model and its source](vendors/ruckus.md#cant-be-upgraded)
+- **Securitas Healthcare**: Legacy Hugs, Kisses, Pedz and Passport (LonWorks/HPS platform) (Legacy Hugs, Pedz, Passport, LonWorks/HPS-based Kisses); T5a temperature tag (Environmental Monitoring). [Every model and its source](vendors/securitas-healthcare.md#cant-be-upgraded)
+- **SonicWall**: SonicOS firewalls (Gen 6) (SuperMassive 9200, SuperMassive 9400, SuperMassive 9600 and more); SonicOS firewalls (Gen 6 / 6.5) (NSA 2600, NSA 3600, NSA 4600, NSA 5600, NSA 6600, NSa 2650 and more); SonicOS firewalls (Gen 6.5) (NSsp 12400, NSsp 12800); and 1 more. [Every model and its source](vendors/sonicwall.md#cant-be-upgraded)
 - **Sophos**: Sophos Firewall (SFOS) (XG Series hardware (for example XG 210)); Sophos Firewall (SFOS) (SG Series appliances running SFOS). [Every model and its source](vendors/sophos.md#cant-be-upgraded)
 - **Sublime Security**: Sublime Platform (Self-hosted Docker Compose (sublime-platform repo)). [Every model and its source](vendors/sublime-security.md#cant-be-upgraded)
-- **Supermicro**: Trusted Platform Module add-on (AOM-TPM-9672V and AOM-TPM-9672H / AOM-TPM-9672H-FIPS); Trusted Platform Module add-on (AOM-TPM-9672V / AOM-TPM-9672H on X14DBHM and X14SBHM). [Every model and its source](vendors/supermicro.md#cant-be-upgraded)
-- **SUSE**: SUSE Linux Enterprise Server (SLES 16 on x86-64 CPUs below x86-64-v2); SUSE Linux Enterprise Server (SLES 16 on IBM Power below POWER10 (including POWER9)); SUSE Linux Enterprise Server (SLES 16 on IBM Z below z14). [Every model and its source](vendors/suse.md#cant-be-upgraded)
+- **SUSE**: SUSE Linux Enterprise Server (SLES 16 and its PQC defaults on x86-64 CPUs below x86-64-v2); SUSE Linux Enterprise Server (SLES 16 and its PQC defaults on IBM Power below POWER10); SUSE Linux Enterprise Server (SLES 16 and its PQC defaults on IBM Z below z14). [Every model and its source](vendors/suse.md#cant-be-upgraded)
 - **Synology**: RackStation XS series (DSM) (RS18016xs+, RS18017xs+, RS3617xs, RS3617RPxs, RS3617xs+ and more); RackStation Plus series (DSM) (RS2416+, RS2416RP+, RS2418+, RS2418RP+, RS2818RP+, RS818+ and more); RackStation Value series (DSM) (RS816, RS217); and 3 more. [Every model and its source](vendors/synology.md#cant-be-upgraded)
-- **Tanium**: Tanium Platform (FIPS mode and more); Tanium Platform (Tanium Client on Oracle Solaris 10 U8, U9, U10 (SPARC, x86)); Tanium Platform (Tanium Client on Windows Server 2008 and Windows Vista); and 2 more. [Every model and its source](vendors/tanium.md#cant-be-upgraded)
+- **Tanium**: Tanium Platform (Tanium Client on Oracle Solaris 10 U8, U9, U10 (SPARC, x86)); Tanium Platform (Tanium Client on Windows Server 2008 and Windows Vista). [Every model and its source](vendors/tanium.md#cant-be-upgraded)
 - **Tenable**: Nessus (Nessus on Windows 32-bit and macOS 13); Nessus Agent (Tenable Agent on Windows 32-bit and macOS 13); Tenable Core (Tenable Core with CentOS 7). [Every model and its source](vendors/tenable.md#cant-be-upgraded)
-- **Thales**: Luna 8 Network HSM (Luna 100, Luna 150, Luna 190); Luna Network HSM and PCIe HSM (Luna 5 and 6) (Luna SA / Luna Network HSM 5 and 6, Luna PCIe HSM 5 and 6); Luna G5 HSM for Government (Thales TCT) (Luna G5 HSMs for Government, Luna Remote Backup HSM (G5)); and 1 more. [Every model and its source](vendors/thales.md#cant-be-upgraded)
+- **Thales**: Luna Network HSM and PCIe HSM (Luna 5 and 6) (Luna SA / Luna Network HSM 5 and 6, Luna PCIe HSM 5 and 6); Luna G5 HSM for Government (Thales TCT) (Luna G5 HSMs for Government, Luna Remote Backup HSM (G5)). [Every model and its source](vendors/thales.md#cant-be-upgraded)
 - **Tintri**: Tintri VMstore (VMstore EC6000 series: EC6090, EC6075, EC6055, EC6030). [Every model and its source](vendors/tintri.md#cant-be-upgraded)
-- **Trellix**: Network Security (NX) (x400 series (4th generation appliances) and NX 10550); Intrusion Prevention System (NS-series sensors; former McAfee Network Security Platform) (NS9100, NS9200, NS9300, NS9500, NS-5100, NS-5200, NS-3500). [Every model and its source](vendors/trellix.md#cant-be-upgraded)
+- **Trellix**: Network Security (NX) (x400 series (4th generation appliances) and NX 10550). [Every model and its source](vendors/trellix.md#cant-be-upgraded)
 - **Trend Micro**: TrendAI TippingPoint Security Management System (SMS) (TippingPoint SMS H3 XL HW); TrendAI TippingPoint TPS T-Series (TippingPoint 440T HW, TippingPoint 2200T HW). [Every model and its source](vendors/trend-micro.md#cant-be-upgraded)
 - **Utimaco**: CryptoServer General Purpose HSM (older Se-Series, end of life) (Se12, Se52, Se500, Se1500 (PCIe card and LAN V5 appliance)). [Every model and its source](vendors/utimaco.md#cant-be-upgraded)
 - **Varonis**: Varonis Data Security Platform (on-prem) (DatAdvantage, DataPrivilege, Data Classification Engine and more); Varonis Data Security Platform (self-hosted / on-prem) (All self-hosted versions). [Every model and its source](vendors/varonis.md#cant-be-upgraded)
 - **Wasabi**: Wasabi Hot Cloud Storage (Wasabi Client for Mac or Windows (desktop client)). [Every model and its source](vendors/wasabi.md#cant-be-upgraded)
 - **WatchGuard**: Firebox network security (Fireware OS) (Firebox M270, M370, M470, M570, M670); Firebox network security (Fireware OS) (Firebox M4600, M5600); Firebox network security (Fireware OS) (Firebox T20, T20-W, T40, T40-W and more); and 4 more. [Every model and its source](vendors/watchguard.md#cant-be-upgraded)
-- **Zerto**: Zerto for Hyper-V (legacy) (Zerto 9.7 for Hyper-V (with Windows ZVM)); Zerto Virtual Manager (Windows-based) (Windows-based ZVM for VMware vSphere/VCD and more). [Every model and its source](vendors/zerto-hpe.md#cant-be-upgraded)
+- **Zerto**: Zerto for Hyper-V (legacy) (Zerto 9.7 for Hyper-V (with Windows ZVM)). [Every model and its source](vendors/zerto-hpe.md#cant-be-upgraded)
 - **Zscaler**: Zscaler Private Access (ZPA) (App Connector and Private Service Edge on CentOS 7.x and more); Zscaler Authentication Bridge (ZAB) (ZAB hardware appliance). [Every model and its source](vendors/zscaler.md#cant-be-upgraded)
 <!-- END GENERATED: cannot-upgrade -->
 
@@ -234,14 +226,14 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Cato Networks](vendors/cato-networks.md) | Network security | Shipping in part |  |  | 2 | [14 rows](data/vendors/cato-networks.csv) |
 | [Check Point](vendors/check-point.md) | Network security | Shipping in part | 9 | 5 | 6 | [22 rows](data/vendors/check-point.csv) |
 | [Ciena](vendors/ciena.md) | Networking | Shipping in part | 2 | 3 |  | [10 rows](data/vendors/ciena.csv) |
-| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 12 | 3 | [64 rows](data/vendors/cisco.csv) |
-| [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 16 | 3 | [21 rows](data/vendors/citrix.csv) |
+| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 12 |  | [64 rows](data/vendors/cisco.csv) |
+| [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 16 | 1 | [21 rows](data/vendors/citrix.csv) |
 | [Cloudflare](vendors/cloudflare.md) | Application delivery, Network security | Shipping in part | 13 | 3 |  | [25 rows](data/vendors/cloudflare.csv) |
-| [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 10 | 2 | [45 rows](data/vendors/cohesity.csv) |
+| [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 10 | 1 | [45 rows](data/vendors/cohesity.csv) |
 | [Commvault](vendors/commvault.md) | Backup | Shipping in part |  | 9 | 2 | [22 rows](data/vendors/commvault.csv) |
 | [CyberArk](vendors/cyberark.md) | Identity, Certificates | Shipping in part |  |  |  | [20 rows](data/vendors/cyberark.csv) |
 | [Delinea](vendors/delinea.md) | Identity | Shipping in part | 1 | 1 |  | [15 rows](data/vendors/delinea.csv) |
-| [Dell](vendors/dell.md) | Servers, Storage | Shipping in part | 2 | 1 | 4 | [22 rows](data/vendors/dell.csv) |
+| [Dell](vendors/dell.md) | Servers, Storage | Shipping in part | 2 | 1 | 1 | [22 rows](data/vendors/dell.csv) |
 | [DigiCert](vendors/digicert.md) | Certificates | Shipping in part | 1 |  |  | [31 rows](data/vendors/digicert.csv) |
 | [Elisity](vendors/elisity.md) | Network security | Shipping in part |  |  |  | [16 rows](data/vendors/elisity.csv) |
 | [Entrust](vendors/entrust.md) | Key management, Certificates | Shipping in part | 5 | 4 | 1 | [29 rows](data/vendors/entrust.csv) |
@@ -249,31 +241,30 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [ExtraHop](vendors/extrahop.md) | Security operations | Shipping in part |  | 1 |  | [24 rows](data/vendors/extrahop.csv) |
 | [F5](vendors/f5.md) | Application delivery | Shipping in part | 14 | 2 | 2 | [50 rows](data/vendors/f5.csv) |
 | [FireMon](vendors/firemon.md) | Security tools | Shipping in part |  |  |  | [17 rows](data/vendors/firemon.csv) |
-| [Forcepoint](vendors/forcepoint.md) | Network security, Data security | Shipping in part |  | 8 | 1 | [19 rows](data/vendors/forcepoint.csv) |
+| [Forcepoint](vendors/forcepoint.md) | Network security, Data security | Shipping in part |  | 8 |  | [19 rows](data/vendors/forcepoint.csv) |
 | [Fortanix](vendors/fortanix.md) | Key management | Shipping in part | 3 | 1 |  | [16 rows](data/vendors/fortanix.csv) |
-| [Fortinet](vendors/fortinet.md) | Network security | Shipping in part | 17 | 3 | 2 | [63 rows](data/vendors/fortinet.csv) |
+| [Fortinet](vendors/fortinet.md) | Network security | Shipping in part | 17 | 3 | 1 | [63 rows](data/vendors/fortinet.csv) |
 | [Fortra](vendors/fortra.md) | Security tools, File transfer | Shipping in part |  | 2 | 3 | [23 rows](data/vendors/fortra.csv) |
 | [Fujitsu](vendors/fujitsu.md) | Servers, Storage | Shipping in part | 1 | 2 | 2 | [16 rows](data/vendors/fujitsu.csv) |
 | [Futurex](vendors/futurex.md) | Key management | Shipping in part | 2 | 2 |  | [16 rows](data/vendors/futurex.csv) |
-| [Gigamon](vendors/gigamon.md) | Networking | Shipping in part | 1 | 9 | 2 | [18 rows](data/vendors/gigamon.csv) |
+| [Gigamon](vendors/gigamon.md) | Networking | Shipping in part | 1 | 9 | 1 | [18 rows](data/vendors/gigamon.csv) |
 | [GitLab](vendors/gitlab.md) | Developer tools | Shipping in part | 1 |  |  | [14 rows](data/vendors/gitlab.csv) |
-| [Google Chrome and Chromium](vendors/chrome-chromium.md) | Libraries and clients | Shipping in part | 6 | 2 | 4 | [19 rows](data/vendors/chrome-chromium.csv) |
+| [Google Chrome and Chromium](vendors/chrome-chromium.md) | Libraries and clients | Shipping in part | 6 | 2 | 2 | [19 rows](data/vendors/chrome-chromium.csv) |
 | [Google Cloud](vendors/google-cloud.md) | Cloud, Key management | Shipping in part | 11 | 5 |  | [26 rows](data/vendors/google-cloud.csv) |
 | [HashiCorp Vault](vendors/hashicorp-vault.md) | Key management | Shipping in part | 4 | 2 |  | [20 rows](data/vendors/hashicorp-vault.csv) |
-| [HP Inc](vendors/hp-inc.md) | PCs and printers | Shipping in part |  |  | 1 | [3 rows](data/vendors/hp-inc.csv) |
-| [HPE](vendors/hpe.md) | Servers, Networking, Storage | Shipping in part |  |  | 1 | [13 rows](data/vendors/hpe.csv) |
-| [IBM](vendors/ibm.md) | Servers, Storage, Security tools | Shipping in part | 8 | 7 | 5 | [40 rows](data/vendors/ibm.csv) |
+| [HPE](vendors/hpe.md) | Servers, Networking, Storage | Shipping in part |  |  |  | [13 rows](data/vendors/hpe.csv) |
+| [IBM](vendors/ibm.md) | Servers, Storage, Security tools | Shipping in part | 8 | 7 | 4 | [40 rows](data/vendors/ibm.csv) |
 | [Imperva](vendors/imperva.md) | Application delivery, Data security | Shipping in part | 5 | 3 | 3 | [30 rows](data/vendors/imperva.csv) |
 | [Island](vendors/island.md) | Libraries and clients | Shipping in part |  |  |  | [12 rows](data/vendors/island.csv) |
 | [Ivanti](vendors/ivanti.md) | Endpoint management, Network security | Shipping in part | 2 |  |  | [18 rows](data/vendors/ivanti.csv) |
-| [Juniper Networks](vendors/juniper.md) | Networking, Network security | Shipping in part |  | 44 | 10 | [55 rows](data/vendors/juniper.csv) |
+| [Juniper Networks](vendors/juniper.md) | Networking, Network security | Shipping in part |  | 44 | 9 | [55 rows](data/vendors/juniper.csv) |
 | [Keyfactor](vendors/keyfactor.md) | Certificates | Shipping in part | 3 |  | 1 | [44 rows](data/vendors/keyfactor.csv) |
 | [Lenovo](vendors/lenovo.md) | Servers, Storage | Shipping in part | 4 | 6 |  | [24 rows](data/vendors/lenovo.csv) |
 | [Microsoft](vendors/microsoft.md) | Operating systems, Cloud | Shipping in part | 12 | 9 | 7 | [115 rows](data/vendors/microsoft.csv) |
 | [Mozilla Firefox and NSS](vendors/mozilla-firefox-nss.md) | Libraries and clients | Shipping in part | 9 | 5 | 2 | [23 rows](data/vendors/mozilla-firefox-nss.csv) |
 | [NetApp](vendors/netapp.md) | Storage | Shipping in part | 2 | 6 | 4 | [23 rows](data/vendors/netapp.csv) |
 | [Netwrix](vendors/netwrix.md) | Identity, Data security | Shipping in part |  |  | 1 | [22 rows](data/vendors/netwrix.csv) |
-| [Nokia](vendors/nokia.md) | Networking | Shipping in part | 2 | 19 | 4 | [23 rows](data/vendors/nokia.csv) |
+| [Nokia](vendors/nokia.md) | Networking | Shipping in part | 2 | 19 |  | [23 rows](data/vendors/nokia.csv) |
 | [NVIDIA](vendors/nvidia.md) | Networking, Servers | Shipping in part |  | 2 | 6 | [28 rows](data/vendors/nvidia.csv) |
 | [OpenJDK](vendors/openjdk.md) | Libraries and clients | Shipping in part | 5 | 10 |  | [25 rows](data/vendors/openjdk.csv) |
 | [OpenSSH](vendors/openssh.md) | Libraries and clients | Shipping in part | 4 | 4 |  | [15 rows](data/vendors/openssh.csv) |
@@ -284,10 +275,10 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Radware](vendors/radware.md) | Application delivery, Network security | Shipping in part | 5 | 9 |  | [26 rows](data/vendors/radware.csv) |
 | [Red Hat](vendors/red-hat.md) | Operating systems | Shipping in part | 16 | 5 | 1 | [67 rows](data/vendors/red-hat.csv) |
 | [Sophos](vendors/sophos.md) | Network security, Endpoint security | Shipping in part |  | 7 | 2 | [21 rows](data/vendors/sophos.csv) |
-| [Supermicro](vendors/supermicro.md) | Servers | Shipping in part |  |  | 2 | [19 rows](data/vendors/supermicro.csv) |
+| [Supermicro](vendors/supermicro.md) | Servers | Shipping in part |  |  |  | [19 rows](data/vendors/supermicro.csv) |
 | [SUSE](vendors/suse.md) | Operating systems | Shipping in part | 5 | 4 | 3 | [40 rows](data/vendors/suse.csv) |
 | [Symantec](vendors/symantec-enterprise.md) | Endpoint security, Network security, Email security | Shipping in part | 5 |  |  | [37 rows](data/vendors/symantec-enterprise.csv) |
-| [Thales](vendors/thales.md) | Key management | Shipping in part | 13 | 4 | 4 | [30 rows](data/vendors/thales.csv) |
+| [Thales](vendors/thales.md) | Key management | Shipping in part | 13 | 4 | 2 | [30 rows](data/vendors/thales.csv) |
 | [Utimaco](vendors/utimaco.md) | Key management | Shipping in part | 2 | 5 | 1 | [12 rows](data/vendors/utimaco.csv) |
 | [Varonis](vendors/varonis.md) | Data security | Shipping in part |  | 3 | 2 | [11 rows](data/vendors/varonis.csv) |
 | [Veeam](vendors/veeam.md) | Backup | Shipping in part | 1 | 4 |  | [20 rows](data/vendors/veeam.csv) |
@@ -299,14 +290,14 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Ericsson Cradlepoint](vendors/ericsson-cradlepoint.md) | Networking | Planned or in preview |  |  | 6 | [27 rows](data/vendors/ericsson-cradlepoint.csv) |
 | [GlobalSign](vendors/globalsign.md) | Certificates | Planned or in preview |  | 1 |  | [15 rows](data/vendors/globalsign.csv) |
 | [Hitachi Vantara](vendors/hitachi-vantara.md) | Storage | Planned or in preview |  |  |  | [15 rows](data/vendors/hitachi-vantara.csv) |
-| [Netskope](vendors/netskope.md) | Network security | Planned or in preview | 3 | 2 | 4 | [20 rows](data/vendors/netskope.csv) |
+| [Netskope](vendors/netskope.md) | Network security | Planned or in preview | 3 | 2 | 3 | [20 rows](data/vendors/netskope.csv) |
 | [Okta](vendors/okta.md) | Identity | Planned or in preview |  | 1 |  | [16 rows](data/vendors/okta.csv) |
 | [Opengear](vendors/opengear.md) | Networking | Planned or in preview |  | 10 | 5 | [21 rows](data/vendors/opengear.csv) |
 | [Ping Identity](vendors/ping-identity.md) | Identity | Planned or in preview |  |  |  | [15 rows](data/vendors/ping-identity.csv) |
 | [Quantum](vendors/quantum.md) | Storage | Planned or in preview |  |  |  | [11 rows](data/vendors/quantum.csv) |
 | [Sectigo](vendors/sectigo.md) | Certificates | Planned or in preview |  |  |  | [16 rows](data/vendors/sectigo.csv) |
-| [Tanium](vendors/tanium.md) | Endpoint management | Planned or in preview |  | 3 | 5 | [29 rows](data/vendors/tanium.csv) |
-| [Trellix](vendors/trellix.md) | Endpoint security, Security operations | Planned or in preview |  | 7 | 2 | [21 rows](data/vendors/trellix.csv) |
+| [Tanium](vendors/tanium.md) | Endpoint management | Planned or in preview |  | 3 | 2 | [29 rows](data/vendors/tanium.csv) |
+| [Trellix](vendors/trellix.md) | Endpoint security, Security operations | Planned or in preview |  | 7 | 1 | [21 rows](data/vendors/trellix.csv) |
 | [Trend Micro](vendors/trend-micro.md) | Endpoint security | Planned or in preview |  |  | 2 | [18 rows](data/vendors/trend-micro.csv) |
 | [Zscaler](vendors/zscaler.md) | Network security | Planned or in preview | 1 | 2 | 2 | [20 rows](data/vendors/zscaler.csv) |
 | [Axonius](vendors/axonius.md) | Security tools | Detection tooling only |  | 1 |  | [12 rows](data/vendors/axonius.csv) |
@@ -316,19 +307,19 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Tenable](vendors/tenable.md) | Security tools | Detection tooling only |  | 1 | 3 | [27 rows](data/vendors/tenable.csv) |
 | [Abnormal AI](vendors/abnormal-ai.md) | Email security | No public position found |  | 1 |  | [13 rows](data/vendors/abnormal-ai.csv) |
 | [APCON](vendors/apcon.md) | Networking | No public position found |  | 1 | 9 | [20 rows](data/vendors/apcon.csv) |
-| [Arcserve](vendors/arcserve.md) | Backup | No public position found |  | 2 | 2 | [16 rows](data/vendors/arcserve.csv) |
+| [Arcserve](vendors/arcserve.md) | Backup | No public position found |  | 2 | 1 | [16 rows](data/vendors/arcserve.csv) |
 | [Arctera](vendors/arctera.md) | Backup, Data security | No public position found |  | 1 |  | [23 rows](data/vendors/arctera.csv) |
 | [Armis](vendors/armis.md) | Security tools, OT and IoT security | No public position found |  |  |  | [17 rows](data/vendors/armis.csv) |
 | [ArmorText](vendors/armortext.md) | Messaging | No public position found |  | 2 |  | [7 rows](data/vendors/armortext.csv) |
 | [AvePoint](vendors/avepoint.md) | Backup, Data security | No public position found |  |  | 4 | [22 rows](data/vendors/avepoint.csv) |
-| [Backblaze](vendors/backblaze.md) | Storage, Cloud | No public position found |  | 2 | 2 | [12 rows](data/vendors/backblaze.csv) |
-| [Barracuda](vendors/barracuda.md) | Network security, Email security | No public position found |  | 1 | 15 | [38 rows](data/vendors/barracuda.csv) |
+| [Backblaze](vendors/backblaze.md) | Storage, Cloud | No public position found |  | 2 | 1 | [12 rows](data/vendors/backblaze.csv) |
+| [Barracuda](vendors/barracuda.md) | Network security, Email security | No public position found |  | 1 | 14 | [38 rows](data/vendors/barracuda.csv) |
 | [Cirrus Data Solutions](vendors/cirrus-data.md) | Storage | No public position found |  |  |  | [6 rows](data/vendors/cirrus-data.csv) |
 | [Claroty](vendors/claroty.md) | OT and IoT security | No public position found |  |  |  | [17 rows](data/vendors/claroty.csv) |
 | [Cleo](vendors/cleo.md) | File transfer | No public position found |  | 3 |  | [11 rows](data/vendors/cleo.csv) |
 | [CTERA](vendors/ctera.md) | Storage | No public position found |  |  | 5 | [19 rows](data/vendors/ctera.csv) |
 | [Dragos](vendors/dragos.md) | OT and IoT security | No public position found |  |  |  | [8 rows](data/vendors/dragos.csv) |
-| [Druva](vendors/druva.md) | Backup | No public position found |  | 1 | 5 | [19 rows](data/vendors/druva.csv) |
+| [Druva](vendors/druva.md) | Backup | No public position found |  | 1 | 4 | [19 rows](data/vendors/druva.csv) |
 | [Endor Labs](vendors/endor-labs.md) | Developer tools, Security tools | No public position found |  |  |  | [10 rows](data/vendors/endor-labs.csv) |
 | [Extreme Networks](vendors/extreme-networks.md) | Networking | No public position found |  | 3 | 14 | [40 rows](data/vendors/extreme-networks.csv) |
 | [Highway 9 Networks](vendors/highway9.md) | Networking | No public position found |  | 2 |  | [7 rows](data/vendors/highway9.csv) |
@@ -336,35 +327,35 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [HYCU](vendors/hycu.md) | Backup | No public position found |  | 2 |  | [13 rows](data/vendors/hycu.csv) |
 | [Illumio](vendors/illumio.md) | Network security | No public position found |  | 1 |  | [14 rows](data/vendors/illumio.csv) |
 | [Imprivata](vendors/imprivata.md) | Identity | No public position found |  |  | 2 | [21 rows](data/vendors/imprivata.csv) |
-| [Infoblox](vendors/infoblox.md) | DNS and network services | No public position found |  |  | 4 | [32 rows](data/vendors/infoblox.csv) |
-| [Jamf](vendors/jamf.md) | Endpoint management | No public position found |  | 1 | 1 | [14 rows](data/vendors/jamf.csv) |
+| [Infoblox](vendors/infoblox.md) | DNS and network services | No public position found |  |  | 3 | [32 rows](data/vendors/infoblox.csv) |
+| [Jamf](vendors/jamf.md) | Endpoint management | No public position found |  | 1 |  | [14 rows](data/vendors/jamf.csv) |
 | [Keepit](vendors/keepit.md) | Backup | No public position found |  |  |  | [14 rows](data/vendors/keepit.csv) |
 | [KnowBe4](vendors/knowbe4.md) | Security awareness | No public position found |  |  |  | [13 rows](data/vendors/knowbe4.csv) |
 | [Nasuni](vendors/nasuni.md) | Storage | No public position found |  |  | 2 | [12 rows](data/vendors/nasuni.csv) |
 | [Nile](vendors/nile.md) | Networking | No public position found |  | 5 |  | [9 rows](data/vendors/nile.csv) |
 | [Nutanix](vendors/nutanix.md) | Virtualization | No public position found |  | 1 |  | [20 rows](data/vendors/nutanix.csv) |
-| [Omnissa](vendors/omnissa.md) | Virtualization, Endpoint management | No public position found |  | 1 | 3 | [29 rows](data/vendors/omnissa.csv) |
+| [Omnissa](vendors/omnissa.md) | Virtualization, Endpoint management | No public position found |  | 1 | 2 | [29 rows](data/vendors/omnissa.csv) |
 | [Panzura](vendors/panzura.md) | Storage | No public position found |  |  |  | [7 rows](data/vendors/panzura.csv) |
 | [Proofpoint](vendors/proofpoint.md) | Email security, Data security | No public position found |  | 1 | 3 | [20 rows](data/vendors/proofpoint.csv) |
 | [Quest Software](vendors/quest-software.md) | Backup, Identity | No public position found |  |  | 3 | [24 rows](data/vendors/quest-software.csv) |
 | [Rubrik](vendors/rubrik.md) | Backup | No public position found |  | 2 |  | [18 rows](data/vendors/rubrik.csv) |
-| [Ruckus Networks](vendors/ruckus.md) | Networking | No public position found |  | 15 | 7 | [21 rows](data/vendors/ruckus.csv) |
-| [Securitas Healthcare](vendors/securitas-healthcare.md) | Healthcare technology | No public position found |  |  | 3 | [22 rows](data/vendors/securitas-healthcare.csv) |
+| [Ruckus Networks](vendors/ruckus.md) | Networking | No public position found |  | 15 | 6 | [21 rows](data/vendors/ruckus.csv) |
+| [Securitas Healthcare](vendors/securitas-healthcare.md) | Healthcare technology | No public position found |  |  | 2 | [22 rows](data/vendors/securitas-healthcare.csv) |
 | [Semperis](vendors/semperis.md) | Identity | No public position found |  |  |  | [14 rows](data/vendors/semperis.csv) |
 | [SentinelOne](vendors/sentinelone.md) | Endpoint security | No public position found |  | 1 |  | [13 rows](data/vendors/sentinelone.csv) |
 | [Silverfort](vendors/silverfort.md) | Identity | No public position found |  |  |  | [11 rows](data/vendors/silverfort.csv) |
-| [Snyk](vendors/snyk.md) | Developer tools, Security tools | No public position found |  |  | 1 | [15 rows](data/vendors/snyk.csv) |
-| [SonicWall](vendors/sonicwall.md) | Network security | No public position found |  | 6 | 5 | [26 rows](data/vendors/sonicwall.csv) |
+| [Snyk](vendors/snyk.md) | Developer tools, Security tools | No public position found |  |  |  | [15 rows](data/vendors/snyk.csv) |
+| [SonicWall](vendors/sonicwall.md) | Network security | No public position found |  | 6 | 4 | [26 rows](data/vendors/sonicwall.csv) |
 | [Sublime Security](vendors/sublime-security.md) | Email security | No public position found |  |  | 1 | [10 rows](data/vendors/sublime-security.csv) |
 | [Synology](vendors/synology.md) | Storage | No public position found |  | 5 | 6 | [26 rows](data/vendors/synology.csv) |
 | [Tines](vendors/tines.md) | Security operations | No public position found |  |  |  | [16 rows](data/vendors/tines.csv) |
-| [Tintri](vendors/tintri.md) | Storage | No public position found |  | 2 | 3 | [14 rows](data/vendors/tintri.csv) |
+| [Tintri](vendors/tintri.md) | Storage | No public position found |  | 2 | 1 | [14 rows](data/vendors/tintri.csv) |
 | [TXOne Networks](vendors/txone-networks.md) | OT and IoT security | No public position found |  |  |  | [14 rows](data/vendors/txone-networks.csv) |
 | [Verkada](vendors/verkada.md) | Physical security | No public position found |  |  |  | [34 rows](data/vendors/verkada.csv) |
 | [Wasabi](vendors/wasabi.md) | Storage, Cloud | No public position found |  |  | 1 | [12 rows](data/vendors/wasabi.csv) |
 | [WatchGuard](vendors/watchguard.md) | Network security | No public position found |  | 1 | 7 | [25 rows](data/vendors/watchguard.csv) |
 | [Zero Networks](vendors/zero-networks.md) | Network security | No public position found |  | 1 |  | [10 rows](data/vendors/zero-networks.csv) |
-| [Zerto](vendors/zerto-hpe.md) | Backup | No public position found |  |  | 2 | [19 rows](data/vendors/zerto-hpe.csv) |
+| [Zerto](vendors/zerto-hpe.md) | Backup | No public position found |  |  | 1 | [19 rows](data/vendors/zerto-hpe.csv) |
 <!-- END GENERATED: vendor-table -->
 
 ## How this list was built
@@ -372,24 +363,24 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: how-built -->
-Across the 577 generally available PQC product rows (detection tooling left out):
+Across the 573 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 142, opt-in 253, not applicable 52, not stated 130.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 50, waiting on FIPS validation 26, not stated 459.
-- Algorithm family: lattice 394, hash-based 33, code-based 1, mixed 56, not applicable 26, not stated 67.
-- Hybrid with a classical algorithm: yes 296, PQC only 159, not stated 122.
-- How installed gear gets it: turn on a setting 79, software update 378, firmware update 50, new hardware needed 12, end of life 7, none announced 13, not stated 38.
-- Whether a later update can change the algorithm: by update 498, new hardware needed 15, not stated 64.
-- Where the PQC runs: hardware 64, software 319, not stated 194.
+- On by default or opt-in: on by default 141, opt-in 251, not applicable 52, not stated 129.
+- In FIPS mode: works in FIPS mode 42, off in FIPS mode 49, waiting on FIPS validation 26, not stated 456.
+- Algorithm family: lattice 393, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
+- Hybrid with a classical algorithm: yes 294, PQC only 159, not stated 120.
+- How installed gear gets it: turn on a setting 78, software update 378, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
+- Whether a later update can change the algorithm: by update 497, new hardware needed 14, not stated 62.
+- Where the PQC runs: hardware 64, software 319, not stated 190.
 
-Claim checks, where a vendor's wording and its documentation differ: 401 rows from 86 vendors.
+Claim checks, where a claim about a product and the vendor's documentation differ: 401 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3042 product rows, including rows with no PQC feature:
+Key exchange across all 3039 product rows, including rows with no PQC feature:
 
 - Post-quantum ready: 284
 - Classical only: 391
 - Post-quantum, not ML-KEM: 28
-- Not applicable: 744
+- Not applicable: 741
 - Not stated: 1595
 <!-- END GENERATED: how-built -->
 

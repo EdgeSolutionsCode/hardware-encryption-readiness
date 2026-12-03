@@ -236,17 +236,17 @@ ALGORITHMS = OrderedDict([
     ("XMSS", ("hash-based", False, "standard", "XMSS (NIST SP 800-208).")),
     ("XMSS^MT", ("hash-based", False, "standard", "XMSS^MT (NIST SP 800-208).")),
     ("HQC", ("code-based", False, "standard", "HQC, the code-based KEM NIST selected in 2025.")),
-    ("Kyber-512", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
-    ("Kyber-768", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
-    ("Kyber-1024", ("lattice", False, "pre-standard", "Round 3 Kyber; does not interoperate with ML-KEM.")),
+    ("Kyber-512", ("lattice", False, "pre-standard", "Third-round Kyber submission; does not interoperate with ML-KEM.")),
+    ("Kyber-768", ("lattice", False, "pre-standard", "Third-round Kyber submission; does not interoperate with ML-KEM.")),
+    ("Kyber-1024", ("lattice", False, "pre-standard", "Third-round Kyber submission; does not interoperate with ML-KEM.")),
     ("Kyber", ("lattice", False, "pre-standard", "Kyber, parameter set not stated; does not interoperate with ML-KEM.")),
     ("X25519Kyber768", ("lattice", True, "pre-standard", "Draft hybrid TLS group X25519Kyber768Draft00; does not interoperate with X25519MLKEM768.")),
-    ("Dilithium2", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
-    ("Dilithium3", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
-    ("Dilithium5", ("lattice", False, "pre-standard", "Round 3 Dilithium; does not interoperate with ML-DSA.")),
+    ("Dilithium2", ("lattice", False, "pre-standard", "Third-round Dilithium submission; does not interoperate with ML-DSA.")),
+    ("Dilithium3", ("lattice", False, "pre-standard", "Third-round Dilithium submission; does not interoperate with ML-DSA.")),
+    ("Dilithium5", ("lattice", False, "pre-standard", "Third-round Dilithium submission; does not interoperate with ML-DSA.")),
     ("Dilithium", ("lattice", False, "pre-standard", "Dilithium, parameter set not stated; does not interoperate with ML-DSA.")),
-    ("Falcon", ("lattice", False, "pre-standard", "Round 3 Falcon; the standard version is FN-DSA.")),
-    ("SPHINCS+", ("hash-based", False, "pre-standard", "Round 3 SPHINCS+; does not interoperate with SLH-DSA.")),
+    ("Falcon", ("lattice", False, "pre-standard", "Third-round Falcon submission; the standard version is FN-DSA.")),
+    ("SPHINCS+", ("hash-based", False, "pre-standard", "Third-round SPHINCS+ submission; does not interoperate with SLH-DSA.")),
     ("FrodoKEM", ("lattice", False, "not-nist", "FrodoKEM; not a NIST standard.")),
     ("NTRU-Prime", ("lattice", False, "not-nist", "NTRU Prime (sntrup761); not a NIST standard.")),
     ("sntrup761x25519-sha512", ("lattice", True, "not-nist", "Hybrid SSH key exchange: sntrup761 plus X25519.")),
@@ -287,6 +287,20 @@ PRICE_RE = re.compile(r"[$€£¥]\s?\d|\b(?:USD|EUR|GBP)\s?\d", re.I)
 LEAK_PHRASES = ("company confidential", "strictly confidential", "confidential and proprietary",
                 "internal use only", "do not distribute", "not for distribution", "under nda:",
                 "partner tier", "deal registration", "edge solutions", "edge-solutions")
+# Research notes and internal process never reach the public files; these words mark them. Matched as whole
+# words, case-insensitive, in every data value with its URLs left out, and in the README, docs, generated
+# pages and GitHub templates.
+PROCESS_RE = re.compile(
+    r"\b(?:architect|coordinator|herdr|unverified-fetch|per the brief|the brief says|partner list|round[- ][1-9]|"
+    r"this round|addendum|t-00\d\d|webfetch|firecrawl|playwright|fetch tool|as scraped|research host|"
+    r"http [1-5]\d\d|(?:returned|returns) (?:an? )?(?:http )?[45]\d\d|I've|I'd|I'm|"
+    r"I (?:could|couldn't|found|opened|checked|searched|read|tried|fetched|saw|did|didn't|treat|think|believe|"
+    r"marked|used|got|confirmed|looked))\b", re.I)
+# Vendor document titles that contain one of those words.
+PROCESS_ALLOWED = ("Information Security Addendum",)
+TEXT_URL_RE = re.compile(r"https?://\S+")
+PUBLIC_DOCS = ("README.md", "CONTRIBUTING.md", "GAPS.md", "docs", "vendors", ".github")
+MAINTAINER_LINE = "Maintained by Edge Solutions."
 EARLIEST_CHECK = datetime.date(2024, 1, 1)
 
 
@@ -363,6 +377,8 @@ def load_registry(problems):
         for domain in split_list(entry["domains"]):
             if not re.match(r"^[a-z0-9.-]+\.[a-z]{2,}(/[A-Za-z0-9._~-]+)*$", domain):
                 problems.add("%s:%d" % (where, line_no), "domain %r: write a host name such as example.com" % domain)
+        for column in ("vendor", "category", "scope"):
+            check_text("%s:%d" % (where, line_no), column, entry[column], problems)
         key = entry["vendor"].strip().lower()
         if key in names:
             problems.add("%s:%d" % (where, line_no), "duplicate vendor %r" % entry["vendor"])
@@ -483,6 +499,37 @@ def check_text(where, column, value, problems):
     for phrase in LEAK_PHRASES:
         if phrase in lowered:
             problems.add(where, "%s contains %r; only public facts go in this repo" % (column, phrase))
+    for word in process_words(value):
+        problems.add(where, "%s contains %r, a research or process note; state the public fact instead"
+                     % (column, word))
+
+
+def process_words(text):
+    """The research or process markers in text, with URLs and vendor document titles left out."""
+    text = TEXT_URL_RE.sub(" ", text)
+    for title in PROCESS_ALLOWED:
+        text = text.replace(title, " ")
+    return sorted({m.group(0) for m in PROCESS_RE.finditer(text)})
+
+
+def check_docs(problems):
+    """The README, docs, generated pages and GitHub templates hold no research notes or internal names."""
+    paths = []
+    for name in PUBLIC_DOCS:
+        path = ROOT / name
+        if path.is_dir():
+            paths += sorted(p for p in path.rglob("*") if p.suffix in (".md", ".yml", ".yaml"))
+        elif path.exists():
+            paths.append(path)
+    for path in paths:
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            where = "%s:%d" % (rel(path), number)
+            for word in process_words(line):
+                problems.add(where, "contains %r, a research or process note" % word)
+            lowered = line.replace(MAINTAINER_LINE, " ").lower()
+            for phrase in LEAK_PHRASES:
+                if phrase in lowered:
+                    problems.add(where, "contains %r; only public facts go in this repo" % phrase)
 
 
 def check_date(where, column, value, problems):
@@ -1132,7 +1179,7 @@ def gap_lines(rows):
                      % (name_list([r["product_line"] for r in gated]), label(SOURCE_ACCESS, gated[0]["source_access"]).lower(), url))
     third = third_party_only(rows)
     if third:
-        lines.append("%s: we found this only on third-party pages. Is there vendor documentation we can cite?"
+        lines.append("%s: this is only on third-party pages. Is there vendor documentation to cite?"
                      % name_list(third))
     pre = unique(r["product_line"] for r in rows if any(
         ALGORITHMS.get(t, ("", False, ""))[2] == "pre-standard" for t in split_list(r["pqc_algorithms"])))
@@ -1144,7 +1191,7 @@ def gap_lines(rows):
 def gaps_md(registry, data):
     out = ["# Open questions by vendor", "",
            "Generated by `tools/build.py` from `data/vendors/`. Do not edit by hand.", "",
-           "For each vendor: the products where we found no public PQC information, details behind a login or a "
+           "For each vendor: the products with no public PQC information found, details behind a login or a "
            "sales contact, and facts the public sources leave out. Each list is short enough to paste into a "
            "message to the vendor. If you can answer one with a public link, see [CONTRIBUTING.md](CONTRIBUTING.md).", ""]
     for slug in ordered_vendors(registry, data):
@@ -1193,9 +1240,11 @@ def readme_blocks(registry, data):
              "- Where the PQC runs: " + tally("implementation", IMPLEMENTATION) + ".",
              ""]
     every = [r for rows in data.values() for r in rows]
-    checked = [slug for slug, rows in data.items() for r in rows if r["claim_check"]]
-    built += ["Claim checks, where a vendor's wording and its documentation differ: %d rows from %d vendors."
-              % (len(checked), len(set(checked))), ""]
+    checked = [(slug, r["source_type"]) for slug, rows in data.items() for r in rows if r["claim_check"]]
+    built += ["Claim checks, where a claim about a product and the vendor's documentation differ: %d rows from %d "
+              "vendors. On %d of them the claim is on a third-party page, such as a reseller listing or a news "
+              "report, and the claim check names it."
+              % (len(checked), len({s for s, _ in checked}), sum(t == "third-party" for _, t in checked)), ""]
     kx = Counter(r["pqc_key_exchange"] for r in every)
     built += ["Key exchange across all %d product rows, including rows with no PQC feature:" % len(every), ""]
     built += ["- %s: %d" % (PQC_KEY_EXCHANGE[v]["label"], kx[v]) for v in PQC_KEY_EXCHANGE if kx.get(v)]
@@ -1520,6 +1569,7 @@ def cmd_import(args):
 
 def cmd_validate(args):
     registry, data, problems = load_all()
+    check_docs(problems)
     if problems:
         print("\n".join(problems.items))
         print("%d problem(s)" % len(problems.items))
@@ -1565,6 +1615,7 @@ def cmd_build(args):
 
 def cmd_check(args):
     registry, data, problems = load_all()
+    check_docs(problems)
     if problems:
         print("\n".join(problems.items))
         return 1
