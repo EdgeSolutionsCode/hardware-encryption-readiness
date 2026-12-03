@@ -8,7 +8,7 @@ Everything here is public. Send only what is already published, or what you are 
 
 ## Three ways to help
 
-1. **Open an issue** with the "Vendor correction or detail" form. Give the vendor, the product and models, what is wrong or missing, and a public link. This is the easiest route, and the right one for answering a question in [GAPS.md](GAPS.md).
+1. **Open an issue.** Use "Vendor correction or detail" to fix or add a row, or "Ask about a product" to ask whether a model, part number or firmware version supports post-quantum cryptography; answers go back into the data. Both give the vendor, the product and models, what is wrong or missing, and a public link. This is the easiest route, and the right one for answering a question in [GAPS.md](GAPS.md).
 2. **Edit a vendor file** in a pull request: `data/vendors/<slug>.csv`. The fields and their rules are in [docs/SCHEMA.md](docs/SCHEMA.md).
 3. **Add a vendor**: add a line to `data/registry.csv`, then follow [docs/COLLECTING.md](docs/COLLECTING.md) to research it and import the rows.
 

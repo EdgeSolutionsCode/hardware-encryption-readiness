@@ -92,8 +92,9 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · X25519MLKEM768**. Models: DigiCert public service endpoints. On by default. FIPS behavior not stated. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: none announced.
   What to do: Make sure clients that call DigiCert APIs use TLS 1.3 libraries that offer X25519MLKEM768 (OpenSSL 3.5 or later).
+  **Observed, answered by another provider:** one.digicert.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 9:56 PM UTC, answered by Imperva (CNAME sjmqo3x.impervadns.net, an Imperva Cloud WAF name). Answered by Imperva, not by DigiCert. It shows Imperva's key exchange for this host and says nothing about DigiCert's own servers.
   Vendor's wording: X25519MLKEM768 (hybrid key exchange)
-  Notes: The blog says major DigiCert public endpoints already support x25519mlkem768 and that internal systems use it. DigiCert also states internal authentication will move to ML-DSA-44 and targets completing its core migration by 2029.
+  Notes: DigiCert's blog says: "Major public-facing DigiCert TLS endpoints, including www.digicert.com and one.digicert.com, already support x25519mlkem768 key exchange." Its Phase 1 plan is to "Get every TLS connection across DigiCert infrastructure to support TLS 1.3 with x25519mlkem768 key exchange." DigiCert also states internal authentication will move to ML-DSA-44 and targets completing its core migration by 2029.
   [Source, vendor announcement](https://www.digicert.com/blog/digicert-post-quantum-infrastructure-migration-plan)
 
 ## Planned or in preview

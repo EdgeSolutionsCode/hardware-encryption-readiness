@@ -22,6 +22,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
   [Source, vendor docs](https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html) · [KB or guide](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html)
 - **TLS · X25519MLKEM768**. Models: KMS API endpoints (public, FIPS); n/a (cloud service). From n/a. On by default. Works in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Update the AWS SDK or CLI to a build that offers ML-KEM (see the SDK row), then check CloudTrail tlsDetails.keyExchange for MLKEM on KMS calls.
+  **Observed:** kms.us-east-1.amazonaws.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:45 PM UTC, answered by AWS (A records in AWS's published ranges (ip-ranges.amazonaws.com)). Matches the claim.
   Vendor's wording: Hybrid X25519MLKEM768 (ECDH + ML-KEM) key exchange in TLS 1.3
   Notes: The KMS guide says hybrid PQ TLS works in all Regions where KMS is available, on all endpoints including FIPS 140-3 validated endpoints. The April 2025 launch blog said non-FIPS endpoints only, so the FIPS statement is newer. The server side is on automatically and uses PQ only when the client offers it. The server uses s2n-tls. CloudTrail tlsDetails.keyExchange shows the group used. AWS warns that proxies or DPI firewalls can block the larger ClientHello.
   [Source, vendor docs](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html) · [Announcement](https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/)
@@ -30,6 +31,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · X25519MLKEM768**. Models: Public service endpoints; n/a (cloud service). From n/a. On by default. Works in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Update the SDK or CLI to a build that offers ML-KEM (see the SDK row) and confirm in CloudTrail tlsDetails.keyExchange.
+  **Observed:** acm.us-east-1.amazonaws.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:46 PM UTC, answered by AWS (A records in AWS's published ranges (ip-ranges.amazonaws.com)). Matches the claim.
   Vendor's wording: Hybrid ML-KEM (X25519MLKEM768 family) key exchange in TLS 1.3
   Notes: AWS lists this as transparent: the endpoint prefers PQ key exchange when the client offers it, in commercial and US GovCloud Regions, FIPS and non-FIPS endpoints. Covers the public API endpoints only, not the certificates ACM issues (see the ACM certificates row). Customers must update the client.
   [Source, vendor docs](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) · [Announcement](https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/) · [KB or guide](https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html)
@@ -38,6 +40,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · X25519MLKEM768**. Models: Public service endpoints; n/a (cloud service). From n/a. On by default. Works in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Update the SDK or CLI to a build that offers ML-KEM (see the SDK row) and confirm in CloudTrail tlsDetails.keyExchange.
+  **Observed:** secretsmanager.us-east-1.amazonaws.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:46 PM UTC, answered by AWS (A records in AWS's published ranges (ip-ranges.amazonaws.com)). Matches the claim.
   Vendor's wording: Hybrid ML-KEM (X25519MLKEM768 family) key exchange in TLS 1.3
   Notes: AWS lists this as transparent: the endpoint prefers PQ key exchange when the client offers it, in commercial and US GovCloud Regions, FIPS and non-FIPS endpoints. As of April 2026 the Secrets Manager caching clients, including the Secrets Manager Agent, prefer hybrid PQ key exchange by default. Customers must update the client.
   [Source, vendor docs](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) · [Announcement](https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/) · [KB or guide](https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html)
@@ -46,6 +49,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · X25519MLKEM768**. Models: Public service endpoints; n/a (cloud service). From n/a. On by default. Works in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Update the SDK or CLI to a build that offers ML-KEM (see the SDK row) and confirm in CloudTrail tlsDetails.keyExchange.
+  **Observed:** s3.us-east-1.amazonaws.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:46 PM UTC, answered by AWS (A records in AWS's published ranges (ip-ranges.amazonaws.com)). Matches the claim.
   Vendor's wording: Hybrid ML-KEM (X25519MLKEM768 family) key exchange in TLS 1.3
   Notes: AWS lists this as transparent: the endpoint prefers PQ key exchange when the client offers it, in commercial and US GovCloud Regions, FIPS and non-FIPS endpoints. Covers regional S3, S3 Tables, S3 Express One Zone and S3 Vectors. S3 data-plane logs show TLS version and cipher suite; key exchange logging is listed as coming soon. Customers must update the client.
   [Source, vendor docs](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) · [Announcement](https://aws.amazon.com/about-aws/whats-new/2025/11/s3-post-quantum-tls-key-exchange-endpoints/) · [KB or guide](https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html)
@@ -62,6 +66,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · hybrid-ML-KEM**. Models: Public non-FIPS endpoints; n/a (cloud service). From n/a. On by default. Off in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Use the non-FIPS endpoint with an ML-KEM capable client if policy allows; otherwise wait for the FIPS endpoint support AWS lists as coming soon.
+  **Observed:** dynamodb.us-east-1.amazonaws.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:46 PM UTC, answered by AWS (A records in AWS's published ranges (ip-ranges.amazonaws.com)). Matches the claim.
   Vendor's wording: Hybrid ML-KEM key exchange in TLS 1.3
   Notes: Launched in commercial and US GovCloud Regions on non-FIPS endpoints only. Customers who must use FIPS endpoints do not get PQ key exchange here yet.
   [Source, vendor docs](https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/) · [KB or guide](https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html)

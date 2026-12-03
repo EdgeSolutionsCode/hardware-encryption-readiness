@@ -25,9 +25,15 @@ import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pqc_probe  # noqa: E402  (its answer rules also check data/observed.csv)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "vendors"
 REGISTRY = ROOT / "data" / "registry.csv"
+OBSERVED_ENDPOINTS = ROOT / "data" / "observed-endpoints.csv"
+OBSERVED_CSV = ROOT / "data" / "observed.csv"
+OBSERVED_MD = ROOT / "OBSERVED.md"
 README = ROOT / "README.md"
 VENDORS_CSV = ROOT / "vendors.csv"
 PRODUCTS_CSV = ROOT / "products.csv"
@@ -51,6 +57,13 @@ IMPORT_COLUMNS = COLUMNS[:27]
 BASE_COLUMNS = COLUMNS[:16]
 URL_COLUMNS = ("source_url", "announcement_url", "kb_url")
 REGISTRY_COLUMNS = ["slug", "vendor", "category", "domains", "scope"]
+# data/observed-endpoints.csv says which vendor row each probed endpoint tests;
+# data/observed.csv is the record of what the probe saw (tools/observe.py writes it).
+ENDPOINT_COLUMNS = ["vendor", "endpoint", "product_line", "model_or_series", "terminated_by", "evidence"]
+OBSERVED_COLUMNS = ["vendor", "endpoint", "protocol", "negotiated_key_exchange", "post_quantum",
+                    "terminated_by", "observed_at", "tool_version"]
+OBSERVED_ANSWERS = ("yes", "non-standard", "no")
+OBSERVED_AT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 def vocab(*rows):
@@ -337,7 +350,7 @@ RESEARCH_CLASSES = (
         r"|\b(?:no )?content read\b|\bnot tried\b|\breturned only\b|\bURL patterns?\b|\bnot located\b"
         r"|\b(?:could not|couldn't|cannot|can't) (?:be )?locate[d]?\b|\bverified by (?:a )?packet capture\b"
         r"|\b30[0-8][- ]redirect\w*", re.I)),
-    ("first person", "data", re.compile(r"\b(?:[Ww]e|[Oo]urs?|us)\b")),
+    ("first person", "data", re.compile(r"\b(?:[Ww]e|[Oo]urs?)\b|\bus\b(?!-)")),
     ("process marker", "everywhere", re.compile(
         r"\bround[- ][1-9]\b|\bthis round\b|\baddendum\b|\bwording (?:note|check)s?\b", re.I)),
     ("status code", "everywhere", re.compile(
@@ -370,7 +383,7 @@ CLAIM_VERDICT_RE = re.compile(
 # Vendor names and titles that one of the classes above would match.
 PROCESS_ALLOWED = ("Information Security Addendum",)
 TEXT_URL_RE = re.compile(r"https?://\S+|\b[\w.-]+\.(?:com|net|org|io|gov|edu|co|de|jp|uk)/\S*")
-PUBLIC_DOCS = ("README.md", "CONTRIBUTING.md", "GAPS.md", "docs", "vendors", ".github")
+PUBLIC_DOCS = ("README.md", "CONTRIBUTING.md", "GAPS.md", "OBSERVED.md", "docs", "vendors", ".github")
 MAINTAINER_RE = re.compile(r"^Maintained by [A-Z][A-Za-z ]+\.")
 EARLIEST_CHECK = datetime.date(2024, 1, 1)
 
@@ -802,6 +815,119 @@ def load_vendor(path, registry, problems):
         problems.add(where, "not in canonical CSV form; run: python3 tools/build.py fmt")
     return rows
 
+# Observations of live endpoints, keyed by the vendor row each one tests. load_all fills it.
+OBSERVED_BY_ROW = {}
+OBSERVATIONS = []
+
+
+def row_key(row):
+    return (row["vendor"], row["product_line"], row["model_or_series"])
+
+
+def load_observed(registry, data, problems):
+    """Read the endpoint list and the observations, check them against the vendor rows, and link each
+    observation to the rows it tests. Returns the list of (endpoint entry, latest observation)."""
+    OBSERVED_BY_ROW.clear()
+    del OBSERVATIONS[:]
+    names = {entry["vendor"]: slug for slug, entry in registry.items()}
+    tables = []
+    for path, columns in ((OBSERVED_ENDPOINTS, ENDPOINT_COLUMNS), (OBSERVED_CSV, OBSERVED_COLUMNS)):
+        where = rel(path)
+        if not path.exists():
+            tables.append([])
+            continue
+        text, header, raw = read_csv(path)
+        if header != columns:
+            problems.add(where, "header must be: " + ",".join(columns))
+            tables.append([])
+            continue
+        entries = []
+        for line_no, values in raw:
+            loc = "%s:%d" % (where, line_no)
+            if len(values) != len(columns):
+                problems.add(loc, "expected %d values, found %d" % (len(columns), len(values)))
+                continue
+            entry = OrderedDict(zip(columns, values))
+            for column, value in entry.items():
+                if value != value.strip():
+                    problems.add(loc, "%s has leading or trailing spaces" % column)
+                check_text(loc, column, value, problems)
+            if entry["vendor"] not in names:
+                problems.add(loc, "vendor %r is not in data/registry.csv" % entry["vendor"])
+            if ":" not in entry["endpoint"]:
+                problems.add(loc, "endpoint %r: write host:port" % entry["endpoint"])
+            else:
+                try:
+                    pqc_probe.parse_target(entry["endpoint"])
+                except pqc_probe.ProbeError as err:
+                    problems.add(loc, "endpoint: %s" % err)
+            if "terminated_by" in entry and not entry["terminated_by"]:
+                problems.add(loc, "terminated_by is required: the provider whose server answered the handshake")
+            if "evidence" in entry and not entry["evidence"]:
+                problems.add(loc, "evidence is required: the DNS or banner fact that shows who answered")
+            entry["_where"] = loc
+            entries.append(entry)
+        if text != csv_text(columns, entries) and len(entries) == len(raw):
+            problems.add(where, "not in canonical CSV form: LF line ends, minimal quoting")
+        tables.append(entries)
+    endpoints, observed = tables
+
+    linked = set()
+    for entry in endpoints:
+        slug = names.get(entry["vendor"])
+        if slug not in data:
+            continue
+        match = [r for r in data[slug] if r["product_line"] == entry["product_line"]
+                 and r["model_or_series"] == entry["model_or_series"]]
+        if len(match) != 1:
+            problems.add(entry["_where"], "%d rows in data/vendors/%s.csv have this product_line and "
+                         "model_or_series; it must be exactly one" % (len(match), slug))
+            continue
+        key = (entry["vendor"], entry["endpoint"], match[0]["product_line"], match[0]["model_or_series"])
+        if key in linked:
+            problems.add(entry["_where"], "duplicate endpoint line")
+        linked.add(key)
+
+    listed = {(e["vendor"], e["endpoint"]) for e in endpoints}
+    if len(listed) > pqc_probe.MAX_ENDPOINTS:
+        problems.add(rel(OBSERVED_ENDPOINTS), "%d endpoints; at most %d, the same cap as the probe"
+                     % (len(listed), pqc_probe.MAX_ENDPOINTS))
+    latest = OrderedDict()
+    for obs in observed:
+        loc = obs["_where"]
+        if (obs["vendor"], obs["endpoint"]) not in listed:
+            problems.add(loc, "endpoint is not in data/observed-endpoints.csv for this vendor")
+        if obs["post_quantum"] not in OBSERVED_ANSWERS:
+            problems.add(loc, "post_quantum %r: one of %s" % (obs["post_quantum"], ", ".join(OBSERVED_ANSWERS)))
+        elif obs["negotiated_key_exchange"]:
+            rule = pqc_probe.classify_kex if obs["protocol"] == "SSH" else pqc_probe.classify_group
+            if rule(obs["negotiated_key_exchange"]) != obs["post_quantum"]:
+                problems.add(loc, "post_quantum %r does not follow from negotiated_key_exchange %r"
+                             % (obs["post_quantum"], obs["negotiated_key_exchange"]))
+        if not obs["negotiated_key_exchange"] or not obs["tool_version"] or not obs["protocol"] \
+                or not obs["terminated_by"]:
+            problems.add(loc, "protocol, negotiated_key_exchange, terminated_by and tool_version are required")
+        if not OBSERVED_AT_RE.match(obs["observed_at"]):
+            problems.add(loc, "observed_at %r: use YYYY-MM-DDTHH:MM:SSZ in UTC" % obs["observed_at"])
+        else:
+            check_date(loc, "observed_at", obs["observed_at"][:10], problems)
+        key = (obs["vendor"], obs["endpoint"])
+        if key not in latest or obs["observed_at"] > latest[key]["observed_at"]:
+            latest[key] = obs
+
+    result = []
+    for entry in endpoints:
+        slug = names.get(entry["vendor"])
+        obs = latest.get((entry["vendor"], entry["endpoint"]))
+        if not obs or slug not in data:
+            continue
+        for r in data[slug]:
+            if r["product_line"] == entry["product_line"] and r["model_or_series"] == entry["model_or_series"]:
+                OBSERVED_BY_ROW.setdefault(row_key(r), []).append((entry, obs))
+                result.append((entry, obs, r))
+    OBSERVATIONS.extend(result)
+    return result
+
 
 def load_all():
     problems = Problems()
@@ -815,6 +941,7 @@ def load_all():
     for slug in registry:
         if not (DATA_DIR / (slug + ".csv")).exists():
             problems.add(rel(REGISTRY), "%s has no data/vendors/%s.csv" % (slug, slug))
+    load_observed(registry, data, problems)
     return registry, data, problems
 
 
@@ -1141,6 +1268,59 @@ def claim_line(row, indent="  "):
     return indent + "**Claim check:** " + md(row["claim_check"]) if row["claim_check"] else ""
 
 
+def display_time(iso):
+    """2026-12-03T19:43:28Z as December 3, 2026, 7:43 PM UTC."""
+    moment = datetime.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ")
+    return "%s %d, %d, %d:%02d %s UTC" % (moment.strftime("%B"), moment.day, moment.year, moment.hour % 12 or 12,
+                                          moment.minute, "AM" if moment.hour < 12 else "PM")
+
+
+def compare_claim(row, obs):
+    """How an observation sits against the row it tests: ("match", "mismatch" or "edge", one plain sentence).
+    An observation answered by another provider's server, such as a CDN or web application firewall in
+    front of the vendor's site, is that provider's answer and is neither a match nor a mismatch."""
+    seen, name = obs["post_quantum"], obs["negotiated_key_exchange"]
+    if obs["terminated_by"] != row["vendor"]:
+        return "edge", ("Answered by %s, not by %s. It shows %s's key exchange for this host and says nothing "
+                        "about %s's own servers." % (obs["terminated_by"], row["vendor"], obs["terminated_by"],
+                                                      row["vendor"]))
+    claimed, availability = row["pqc_key_exchange"], row["availability"]
+    expect = {"yes": "yes", "non-standard-pqc": "non-standard"}.get(claimed)
+    if availability == "ga" and expect:
+        if seen == expect:
+            return "match", "Matches the claim."
+        if seen == "no":
+            return "mismatch", ("The row claims this in a released version, but the endpoint negotiated %s, a "
+                                "classical exchange. The feature may need a setting, a plan or a client that this "
+                                "probe did not use." % name)
+        return "mismatch", "The row describes %s, but the endpoint negotiated %s." % (
+            "an ML-KEM key exchange" if expect == "yes" else "a post-quantum key exchange that is not ML-KEM", name)
+    if availability in ("preview", "announced"):
+        if seen != "no":
+            return "mismatch", "The row lists this as %s, but the endpoint already negotiates %s." % (
+                label(AVAILABILITY, availability).lower(), name)
+        return "match", "Consistent with the row (%s): no post-quantum key exchange was observed." % (
+            label(AVAILABILITY, availability).lower())
+    if seen != "no":
+        said = ("records no post-quantum key exchange in the vendor's documents" if availability == "none-found"
+                else "does not describe a post-quantum key exchange")
+        return "mismatch", "The row %s, but the endpoint negotiated %s." % (said, name)
+    return "match", "Consistent with the row: no post-quantum key exchange was observed."
+
+
+def observed_lines(row, indent="  "):
+    """Lines that show what the probe saw beside the vendor's claim on this row."""
+    lines = []
+    for entry, obs in OBSERVED_BY_ROW.get(row_key(row), []):
+        status, text = compare_claim(row, obs)
+        head = {"mismatch": "Observed, differs from this row", "edge": "Observed, answered by another provider"}.get(
+            status, "Observed")
+        lines.append("%s**%s:** %s negotiated %s over %s on %s, answered by %s (%s). %s" % (
+            indent, head, md(obs["endpoint"]), md(obs["negotiated_key_exchange"]), md(obs["protocol"]),
+            display_time(obs["observed_at"]), md(obs["terminated_by"]), md(entry["evidence"]), md(text)))
+    return lines
+
+
 def feature_line(row):
     head = label(FEATURE_AREA, row["feature_area"])
     if algorithm_text(row):
@@ -1161,6 +1341,7 @@ def feature_line(row):
     lines.append("  What to do: " + md(row["customer_action"]))
     if row["claim_check"]:
         lines.append(claim_line(row))
+    lines += observed_lines(row)
     if row["algorithms"] and row["algorithms"] != algorithm_text(row):
         lines.append("  Vendor's wording: " + md(row["algorithms"]))
     if row["notes"]:
@@ -1192,7 +1373,7 @@ def nothing_line(row):
     if row["claim_check"]:
         text += " Claim check: " + md(row["claim_check"])
     links = row_links(row)
-    return text + (" " + links if links else "")
+    return "\n".join([text + (" " + links if links else "")] + observed_lines(row))
 
 
 def vendor_page(slug, entry, rows):
@@ -1230,6 +1411,113 @@ def vendor_page(slug, entry, rows):
 def vendor_pages(registry, data):
     return OrderedDict((PAGES_DIR / (slug + ".md"), vendor_page(slug, registry[slug], data[slug]))
                        for slug in sorted(data))
+
+
+# ------------------------------------------------------------- observed
+
+OBSERVED_INTRO = """# Observed on live endpoints
+
+Vendors describe their products in documents. This page records what a probe saw when it connected to public endpoints that rows in this repository describe. Each endpoint got one TLS handshake or one SSH key exchange, the same as a browser or an SSH client visiting it. The client was OpenSSL 3.5 or later, or OpenSSH 9.9 or later, so it offered the post-quantum key exchanges and the server's choice shows.
+
+Who answers matters. A site behind a CDN or a web application firewall is answered by that provider's server, not the vendor's, so each observation names who answered and the DNS or banner fact that shows it. Only an answer from the vendor's own servers is compared with the vendor's claim; an answer from another provider's edge is recorded as that provider's.
+
+What an observation shows: the key exchange that one endpoint negotiated with that client at that time. What it does not show: other host names, plans or settings of the same vendor, how the vendor's products behave inside your network, or anything about signatures and certificates. A difference from a row is a question for that row, not a verdict: check the vendor's documentation and the endpoint's settings. Observations are dated; a vendor can change an endpoint at any time.
+
+You can check your own servers the same way: [Test your own servers](docs/test-your-own.md). The probe is [tools/pqc_probe.py](tools/pqc_probe.py). The record is [data/observed.csv](data/observed.csv), and [data/observed-endpoints.csv](data/observed-endpoints.csv) says which vendor row each endpoint tests and how the answering provider was identified. Each vendor page shows its observations beside the claim they test.
+"""
+
+
+def observed_rows(registry):
+    slug_of = {entry["vendor"]: slug for slug, entry in registry.items()}
+    out = []
+    for entry, obs, row in sorted(OBSERVATIONS, key=lambda t: (t[1]["vendor"].lower(), t[1]["endpoint"],
+                                                               t[2]["model_or_series"])):
+        status, text = compare_claim(row, obs)
+        out.append((slug_of[obs["vendor"]], obs, entry, row, status, text))
+    return out
+
+
+def observed_summary():
+    """Counts of distinct endpoints: (all, vendors, own servers, own servers that are post-quantum,
+    own servers that differ from their row, answered by another provider)."""
+    kinds = {}
+    for _, obs, row in OBSERVATIONS:
+        key = (obs["vendor"], obs["endpoint"])
+        status = compare_claim(row, obs)[0]
+        kind = kinds.setdefault(key, {"pq": obs["post_quantum"] != "no", "edge": status == "edge", "differ": False})
+        kind["differ"] |= status == "mismatch"
+    own = [k for k in kinds.values() if not k["edge"]]
+    return (len(kinds), len({v for v, _ in kinds}), len(own), sum(k["pq"] for k in own),
+            sum(k["differ"] for k in own), len(kinds) - len(own))
+
+
+def differ_phrase(count):
+    """"1 differs from the row it tests" or "2 differ from the row they test"."""
+    return "%d differs from the row it tests" % count if count == 1 else "%d differ from the row they test" % count
+
+
+def observed_block():
+    if not OBSERVATIONS:
+        return "\nNo endpoints observed yet.\n"
+    total, vendors, own, own_pq, differ, edge = observed_summary()
+    return ("\nOne handshake to each of %d public endpoints named in the rows, across %d vendors, with a client "
+            "that offers post-quantum groups. Answered by the vendor's own servers: %d (%d negotiated a "
+            "post-quantum key exchange, %d a classical one; %s). Answered by another "
+            "provider's edge, such as a CDN or web application firewall, and recorded as that provider's: %d. "
+            "[Every observation](OBSERVED.md), and how to run the same check on your own "
+            "servers: [Test your own servers](docs/test-your-own.md).\n"
+            % (total, vendors, own, own_pq, own - own_pq, differ_phrase(differ), edge))
+
+
+def observed_md(registry, data):
+    rows = observed_rows(registry)
+    out = [OBSERVED_INTRO.rstrip("\n"), ""]
+    if not rows:
+        return "\n".join(out + ["No observations yet.", ""])
+    total, vendors, own, own_pq, differ, edge = observed_summary()
+    out += ["%d endpoints from %d vendors. Answered by the vendor's own servers: %d (%d post-quantum, %d classical; "
+            "%s). Answered by another provider's edge: %d."
+            % (total, vendors, own, own_pq, own - own_pq, differ_phrase(differ), edge), ""]
+    differing = [r for r in rows if r[4] == "mismatch"]
+    out += ["## Where an observation differs from the data", ""]
+    if differing:
+        for slug, obs, entry, row, _, text in differing:
+            out.append("- [%s](vendors/%s.md): **%s** negotiated %s (post-quantum: %s) on %s, answered by %s. Row: %s, %s. %s" % (
+                md(obs["vendor"]), slug, md(obs["endpoint"]), md(obs["negotiated_key_exchange"]),
+                obs["post_quantum"], display_time(obs["observed_at"]), md(obs["terminated_by"]),
+                md(row["product_line"]), md(row["model_or_series"]), md(text)))
+    else:
+        out.append("None.")
+    edged = []
+    for slug, obs, entry, row, status, text in rows:
+        if status == "edge" and (obs["vendor"], obs["endpoint"]) not in [(o["vendor"], o["endpoint"]) for _, o, *_ in edged]:
+            edged.append((slug, obs, entry, row, status, text))
+    out += ["", "## Answered by another provider's edge", ""]
+    if edged:
+        for slug, obs, entry, row, _, _ in edged:
+            out.append("- [%s](vendors/%s.md): **%s** was answered by %s (%s), which negotiated %s (post-quantum: %s) on %s. "
+                       "That is %s's key exchange for this host, not %s's own." % (
+                           md(obs["vendor"]), slug, md(obs["endpoint"]), md(obs["terminated_by"]), md(entry["evidence"]),
+                           md(obs["negotiated_key_exchange"]), obs["post_quantum"], display_time(obs["observed_at"]),
+                           md(obs["terminated_by"]), md(obs["vendor"])))
+    else:
+        out.append("None.")
+    out += ["", "## Every observation", "",
+            "| Vendor | Endpoint | Protocol | Negotiated key exchange | Post-quantum | Answered by | Observed | Against the data | Probe |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    by_endpoint = OrderedDict()
+    for slug, obs, entry, row, status, _ in rows:
+        item = by_endpoint.setdefault((obs["vendor"], obs["endpoint"]), [slug, obs, set()])
+        item[2].add(status)
+    for slug, obs, statuses in by_endpoint.values():
+        against = ("Another provider's answer" if "edge" in statuses
+                   else "Differs" if "mismatch" in statuses else "Matches")
+        out.append("| [%s](vendors/%s.md) | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+            md(obs["vendor"]), slug, md(obs["endpoint"]), md(obs["protocol"]), md(obs["negotiated_key_exchange"]),
+            obs["post_quantum"], md(obs["terminated_by"]), display_time(obs["observed_at"]), against,
+            md(obs["tool_version"])))
+    out.append("")
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ gaps
@@ -1379,6 +1667,7 @@ def readme_blocks(registry, data):
             len(no_upgrade_rows(rows)) or "", count, "row" if count == 1 else "rows", slug))
     table.append("")
     return {
+        "observed-summary": observed_block(),
         "vendor-count": str(len(data)),
         "status-counts": "\n".join(counts),
         "method": "\n".join(built),
@@ -1425,6 +1714,7 @@ def generated(registry, data):
         (GAPS_MD, gaps_md(registry, data)),
         (README, readme_text(registry, data)),
         (SCHEMA_MD, schema_text()),
+        (OBSERVED_MD, observed_md(registry, data)),
     ])
     files.update(vendor_pages(registry, data))
     return files

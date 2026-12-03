@@ -321,6 +321,11 @@ For each vendor: the products with no public PQC information found, details behi
 - GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series), TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series) use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
 
+## GitHub
+
+- No public PQC information found for GitHub.com and GitHub Enterprise Cloud with data residency, GitHub Enterprise Server, GitHub Actions, GitHub Codespaces and GitHub commit and tag signing. Is PQC supported or planned, and from which release?
+- GitHub.com and GitHub Enterprise Cloud with data residency, SSH: please confirm the first release that has it, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
+
 ## GitLab
 
 - No public PQC information found for GitLab self-managed (Omnibus and Helm), GitLab.com SaaS, GitLab Dedicated, GitLab Runner, GitLab agent for Kubernetes and KAS, GitLab CI/CD, GitLab (all offerings), GitLab Ultimate, GitLab Duo and GitLab self-managed FIPS releases and GitLab Dedicated for Government. Is PQC supported or planned, and from which release?

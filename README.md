@@ -1,6 +1,6 @@
 # Post-quantum readiness by vendor
 
-Which of the IT gear you already run can use post-quantum cryptography (PQC), and what has to change first? This repository answers that product by product for <!-- BEGIN GENERATED: vendor-count -->139<!-- END GENERATED: vendor-count --> vendors and open-source projects: network and security appliances, servers, storage, backup, operating systems, cloud services, key managers, certificate authorities, and the libraries and browsers underneath them. Every finding links to its source.
+Which of the IT gear you already run can use post-quantum cryptography (PQC), and what has to change first? This repository answers that product by product for <!-- BEGIN GENERATED: vendor-count -->140<!-- END GENERATED: vendor-count --> vendors and open-source projects: network and security appliances, servers, storage, backup, operating systems, cloud services, key managers, certificate authorities, and the libraries and browsers underneath them. Every finding links to its source.
 
 ## Check your gear
 
@@ -24,7 +24,14 @@ Vendors change PQC support often. Use this list to find where to look and what t
    | unknown | Nothing here settles it. Ask the vendor. |
 
    A row whose key exchange is classical, or post-quantum but not ML-KEM, is never ready. The matcher works from model names and version numbers, so check each match against its source. [Finding what you own](docs/inventory.md) shows how to collect the model, part number and firmware version of each device, and how to find the cryptography it uses.
-3. Before you buy, renew or extend support, work through the [buying checklist](docs/buying-checklist.md). [Reading vendor claims](docs/reading-vendor-claims.md) gives two tests for any "quantum-safe" or "quantum-ready" claim.
+3. To see what your own TLS and SSH servers actually agree to, run the probe against systems you own or are authorized to test:
+
+   ```
+   python3 tools/pqc_probe.py intranet.example.com ssh://jump.example.com
+   ```
+
+   It makes one handshake per server and reports the key exchange the server picked and whether it is post-quantum. It needs OpenSSL 3.5 or later and OpenSSH 9.9 or later. [Test your own servers](docs/test-your-own.md) explains each answer and how to check IPsec.
+4. Before you buy, renew or extend support, work through the [buying checklist](docs/buying-checklist.md). [Reading vendor claims](docs/reading-vendor-claims.md) gives two tests for any "quantum-safe" or "quantum-ready" claim.
 
 ## Why now
 
@@ -61,7 +68,7 @@ More: [government guidance](docs/government-guidance.md), [where to start](docs/
 <!-- BEGIN GENERATED: status-counts -->
 | Status | Vendors | Meaning |
 |---|---|---|
-| Shipping in part | 68 | At least one generally available product has a PQC feature. Detection tooling does not count. |
+| Shipping in part | 69 | At least one generally available product has a PQC feature. Detection tooling does not count. |
 | Planned or in preview | 15 | No generally available PQC feature, but a preview or an announced plan. |
 | Detection tooling only | 5 | Sells tooling that finds classical cryptography, but no PQC was found in the products themselves. |
 | No public position found | 51 | No PQC feature, plan or detection tooling found in public sources. |
@@ -84,6 +91,12 @@ NetBackup 11.0 and Commvault use pre-standard Kyber. OpenSSH 9.0 through 9.8 def
 ### A quantum-safe label often covers less than it sounds
 
 Palo Alto Networks defines "Quantum-Ready" as hardware and software able to run PQC "even if those protocols are not yet activated." Dell's support article calls iDRAC10's AES-256 encryption "quantum safe" without naming a key-exchange algorithm, and AES-256 alone does not make a session post-quantum ready. Gaps like these are recorded as a claim check on the row, next to its source ([Palo Alto Networks](vendors/palo-alto-networks.md), [Dell](vendors/dell.md)).
+
+### What public endpoints negotiate
+
+<!-- BEGIN GENERATED: observed-summary -->
+One handshake to each of 17 public endpoints named in the rows, across 10 vendors, with a client that offers post-quantum groups. Answered by the vendor's own servers: 15 (13 negotiated a post-quantum key exchange, 2 a classical one; 1 differs from the row it tests). Answered by another provider's edge, such as a CDN or web application firewall, and recorded as that provider's: 2. [Every observation](OBSERVED.md), and how to run the same check on your own servers: [Test your own servers](docs/test-your-own.md).
+<!-- END GENERATED: observed-summary -->
 
 ### Hardware PQC is rare outside HSMs, and few vendors publish what it costs
 
@@ -249,6 +262,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Fujitsu](vendors/fujitsu.md) | Servers, Storage | Shipping in part | 1 | 2 | 2 | [16 rows](data/vendors/fujitsu.csv) |
 | [Futurex](vendors/futurex.md) | Key management | Shipping in part | 2 | 2 |  | [16 rows](data/vendors/futurex.csv) |
 | [Gigamon](vendors/gigamon.md) | Networking | Shipping in part | 1 | 9 | 1 | [18 rows](data/vendors/gigamon.csv) |
+| [GitHub](vendors/github.md) | Developer tools | Shipping in part | 2 | 2 |  | [12 rows](data/vendors/github.csv) |
 | [GitLab](vendors/gitlab.md) | Developer tools | Shipping in part | 1 |  |  | [14 rows](data/vendors/gitlab.csv) |
 | [Google Chrome and Chromium](vendors/chrome-chromium.md) | Libraries and clients | Shipping in part | 6 | 2 | 2 | [19 rows](data/vendors/chrome-chromium.csv) |
 | [Google Cloud](vendors/google-cloud.md) | Cloud, Key management | Shipping in part | 11 | 5 |  | [26 rows](data/vendors/google-cloud.csv) |
@@ -363,25 +377,25 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: method -->
-Across the 576 generally available PQC product rows (detection tooling left out):
+Across the 578 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 141, opt-in 253, not applicable 52, not stated 130.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 52, waiting on FIPS validation 26, not stated 456.
-- Algorithm family: lattice 396, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
-- Hybrid with a classical algorithm: yes 297, PQC only 159, not stated 120.
-- How installed gear gets it: turn on a setting 79, software update 380, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
-- Whether a later update can change the algorithm: by update 500, new hardware needed 14, not stated 62.
-- Where the PQC runs: hardware 64, software 321, not stated 191.
+- On by default or opt-in: on by default 143, opt-in 253, not applicable 52, not stated 130.
+- In FIPS mode: works in FIPS mode 42, off in FIPS mode 53, waiting on FIPS validation 26, not stated 457.
+- Algorithm family: lattice 398, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
+- Hybrid with a classical algorithm: yes 299, PQC only 159, not stated 120.
+- How installed gear gets it: turn on a setting 79, software update 382, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
+- Whether a later update can change the algorithm: by update 502, new hardware needed 14, not stated 62.
+- Where the PQC runs: hardware 64, software 321, not stated 193.
 
 Claim checks, where a claim about a product and the vendor's documentation differ: 401 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3039 product rows, including rows with no PQC feature:
+Key exchange across all 3051 product rows, including rows with no PQC feature:
 
-- Post-quantum ready: 286
+- Post-quantum ready: 288
 - Classical only: 387
-- Post-quantum, not ML-KEM: 30
+- Post-quantum, not ML-KEM: 32
 - Not applicable: 741
-- Not stated: 1595
+- Not stated: 1603
 <!-- END GENERATED: method -->
 
 The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](docs/COLLECTING.md) is the recipe for adding or refreshing a vendor.

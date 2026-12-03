@@ -66,6 +66,8 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · hybrid-ML-KEM**. Models: google.com and \*.googleapis.com. On by default. FIPS behavior not stated. Hybrid with a classical algorithm. Key exchange: post-quantum ready. Runs in software. How to get it: software update.
   What to do: Use client libraries or tools built on BoringSSL or another stack that offers hybrid ML-KEM; confirm your API clients actually negotiate it.
+  **Observed:** www.google.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:45 PM UTC, answered by Google Cloud (A records in Google's published ranges (gstatic.com/ipranges/goog.json)). Matches the claim.
+  **Observed:** storage.googleapis.com:443 negotiated X25519MLKEM768 over TLS 1.3 on December 3, 2026, 7:45 PM UTC, answered by Google Cloud (A records in Google's published ranges (gstatic.com/ipranges/goog.json)). Matches the claim.
   Vendor's wording: ML-KEM (FIPS 203) in hybrid mode
   Notes: Roadmap says Google Cloud API endpoints now offer quantum-safe key exchange, and that google.com and \*.googleapis.com have implemented ML-KEM in hybrid mode (listed as 2026, completed). The client must also offer the hybrid group; Client SDKs and gcloud CLI are on a 2026/2027 line. The exact hybrid group name is not stated.
   [Source, vendor docs](https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap)

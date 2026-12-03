@@ -1,0 +1,81 @@
+name: Ask about a product
+description: Ask whether a model, part number or firmware version supports post-quantum cryptography, or what to do about the one you run.
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask about one product, model or version. A maintainer answers from public sources and records the answer in the data, so the next reader finds it on the vendor page. Vendor and partner staff can confirm a fact here too.
+
+        Everything in this repository is public. Do not post anything under NDA, unreleased roadmap detail, pricing, or customer or deal information. Leave your own host names, addresses and serial numbers out.
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+      description: As it appears in data/registry.csv, or the vendor's name if it is not listed yet.
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product, model and part number
+      description: The product line, the model or series, and the part number or SKU if you have it. Name them; the answer is matched against these.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Firmware or software version you run
+      description: Include the hardware generation or revision if it matters, such as Gen12 or Rev. B.
+  - type: dropdown
+    id: feature
+    attributes:
+      label: What you want to know about
+      options:
+        - TLS
+        - SSH
+        - IPsec / IKEv2
+        - VPN client
+        - Management plane (web UI, API, CLI)
+        - Firmware signing or secure boot
+        - Data at rest or key wrapping
+        - Backup transport
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What do you need to decide or confirm? For example, "Does this model get ML-KEM in a software update, or does it need new hardware?"
+    validations:
+      required: true
+  - type: textarea
+    id: probe
+    attributes:
+      label: What you have already checked
+      description: Paste the line from tools/pqc_probe.py for the server, with the host name replaced, or what the matcher in tools/match_inventory.py said. Link the vendor page you read, if any. See docs/test-your-own.md.
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link anyone can open without signing in, if you have one. If the page needs a login, give the login page and say what kind of account it needs.
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the vendor
+      description: A vendor or partner employee can confirm a fact here; the row then records the organization, role, date and this issue's link. No personal names are recorded.
+      options:
+        - Customer
+        - Vendor employee
+        - Vendor partner or reseller
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public information only
+      options:
+        - label: This contains no NDA material, unreleased roadmap detail, pricing, customer or deal information, or private host names and addresses.
+          required: true
