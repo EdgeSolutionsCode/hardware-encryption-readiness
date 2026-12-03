@@ -1,15 +1,255 @@
 # Cisco part numbers
 
-Can each Cisco part number get a post-quantum (ML-KEM) key exchange? 225 part numbers and models from 52 models: unknown 225.
+Can each Cisco part number get a post-quantum (ML-KEM) key exchange? 502 part numbers and models from 278 models: update 27, replace 248, unknown 227.
 
 Generated from [data/catalog/cisco.csv](../data/catalog/cisco.csv), [data/releases/cisco.csv](../data/releases/cisco.csv) and [data/vendors/cisco.csv](../data/vendors/cisco.csv); every part number with its sources is in [part-numbers.csv](../part-numbers.csv). The product page is [Cisco](cisco.md).
 
-## Unknown (52 models)
+## Can get it by a software update (27 models)
+
+A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
+
+| Model | Model name | PQC release | Newest release |
+|---|---|---|---|
+| C8130-G2 | Cisco C8130-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8130-VAI-G2 | Cisco C8130-VAI-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8130-VAP-G2 | Cisco C8130-VAP-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8130H-G2 | Cisco C8130H-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| C8131-G2 | Cisco C8131-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8140-G2 | Cisco C8140-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8151-CVAI-G2 | Cisco C8151-CVAI-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8151-CVAP-G2 | Cisco C8151-CVAP-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8151-G2 | Cisco C8151-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8151H-C-G2 | Cisco C8151H-C-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| C8161-G2 | Cisco C8161-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8211-G2 | Cisco C8211-G2 Secure Router | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |
+| C8221-G2 | Cisco C8221-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| C8221L-G2 | Cisco C8221L-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| C8225-G2 | Cisco C8225-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+| C8231-E-G2 | Cisco C8231-E-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8231-G2 | Cisco C8231-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8235-E-G2 | Cisco C8235-E-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8235-G2 | Cisco C8235-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8255-G2-UCSXE | Cisco C8255-G2-UCSXE Secure Router | Cisco IOS XE 26.2.1 | Cisco IOS XE 26.2.1 |
+| C8355-G2 | Cisco C8355-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8375-E-G2 | Cisco C8375-E-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8455-G2 | Cisco C8455-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8475-G2 | Cisco C8475-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8550-G2 | Cisco C8550-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8570-G2 | Cisco C8570-G2 Secure Router | Cisco IOS XE 26.1.1 | Cisco IOS XE 26.2.1 |
+| C8650-G2 | Cisco C8650-G2 Secure Router | Cisco IOS XE 26.1.2 | Cisco IOS XE 26.2.1 |
+
+## Needs replacement (197 models)
+
+The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
+
+| Model | Model name | Part numbers | Newest release | End of support | Why |
+|---|---|---|---|---|---|
+| C8200-1N-4T | Catalyst 8200 (C8200-1N-4T) | C82-1N-4T-CAP | Cisco IOS XE 26.2.1 | 2032-07-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8200L-1N-4T | Catalyst 8200L (C8200L-1N-4T) | C82L-1N-4T-CAP | Cisco IOS XE 26.2.1 | 2032-07-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8300-1N1S-4T2X | Catalyst 8300 1RU (C8300-1N1S-4T2X) |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8300-1N1S-6T | Catalyst 8300 1RU (C8300-1N1S-6T) | C83-1N1S-6T-CAP and C8300-1N1S-6T-V | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8300-2N2S-4T2X | Catalyst 8300 2RU (C8300-2N2S-4T2X) | C83-2N2S-4T2X-CAP | Cisco IOS XE 26.2.1 | 2032-07-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8300-2N2S-6T | Catalyst 8300 2RU (C8300-2N2S-6T) | C8300-2N2S-6T-V | Cisco IOS XE 26.2.1 | 2032-07-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8500L-8S4X | Catalyst 8500L-8S4X |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8500-12X | Catalyst 8500-12X |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8500-12X4QC | Catalyst 8500-12X4QC |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| C8500-20X6C | Catalyst 8500-20X6C |  | Cisco IOS XE 26.2.1 | 2032-07-31 | Cisco lists C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100-4G | Cisco ISR1100-4G |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100-4GLTEGB | Cisco ISR1100-4GLTEGB |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100-4GLTENA | Cisco ISR1100-4GLTENA |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100X-4G | Cisco ISR1100X-4G |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100-6G | Cisco ISR1100-6G |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR1100X-6G | Cisco ISR1100X-6G |  |  | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4P | Cisco C1101-4P |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEP | Cisco C1101-4PLTEP |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWA | Cisco C1101-4PLTEPWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWB | Cisco C1101-4PLTEPWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWD | Cisco C1101-4PLTEPWD |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWE | Cisco C1101-4PLTEPWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWQ | Cisco C1101-4PLTEPWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1101-4PLTEPWZ | Cisco C1101-4PLTEPWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-2PLTEGB | Cisco C1109-2PLTEGB |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-2PLTEUS | Cisco C1109-2PLTEUS |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-2PLTEVZ | Cisco C1109-2PLTEVZ |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWA | Cisco C1109-4PLTE2PWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWB | Cisco C1109-4PLTE2PWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWD | Cisco C1109-4PLTE2PWD |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWE | Cisco C1109-4PLTE2PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWQ | Cisco C1109-4PLTE2PWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWR | Cisco C1109-4PLTE2PWR |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1109-4PLTE2PWZ | Cisco C1109-4PLTE2PWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4P | Cisco C1111-4P |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4P-DNA | Cisco C1111-4P-DNA |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PLTEEA | Cisco C1111-4PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PLTEEA-DNA | Cisco C1111-4PLTEEA-DNA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PLTELA | Cisco C1111-4PLTELA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PLTELA-DNA | Cisco C1111-4PLTELA-DNA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWA | Cisco C1111-4PWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWB | Cisco C1111-4PWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWD | Cisco C1111-4PWD |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWE | Cisco C1111-4PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWF | Cisco C1111-4PWF |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWH | Cisco C1111-4PWH |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWN | Cisco C1111-4PWN |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWQ | Cisco C1111-4PWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWR | Cisco C1111-4PWR |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-4PWZ | Cisco C1111-4PWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8P | Cisco C1111-8P |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8P-DNA | Cisco C1111-8P-DNA |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEA | Cisco C1111-8PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEA-DNA | Cisco C1111-8PLTEEA-DNA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEAWA | Cisco C1111-8PLTEEAWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEAWB | Cisco C1111-8PLTEEAWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEAWE | Cisco C1111-8PLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTEEAWR | Cisco C1111-8PLTEEAWR |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELA | Cisco C1111-8PLTELA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELA-DNA | Cisco C1111-8PLTELA-DNA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWA | Cisco C1111-8PLTELAWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWD | Cisco C1111-8PLTELAWD |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWE | Cisco C1111-8PLTELAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWF | Cisco C1111-8PLTELAWF |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWH | Cisco C1111-8PLTELAWH |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWN | Cisco C1111-8PLTELAWN |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWQ | Cisco C1111-8PLTELAWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWS | Cisco C1111-8PLTELAWS |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PLTELAWZ | Cisco C1111-8PLTELAWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWA | Cisco C1111-8PWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWB | Cisco C1111-8PWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWE | Cisco C1111-8PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWF | Cisco C1111-8PWF |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWH | Cisco C1111-8PWH |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWN | Cisco C1111-8PWN |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWQ | Cisco C1111-8PWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWR | Cisco C1111-8PWR |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWS | Cisco C1111-8PWS |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111-8PWZ | Cisco C1111-8PWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1111X-8P | Cisco C1111X-8P |  | Cisco IOS XE 26.2.1 | 2031-07-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1112-8P | Cisco C1112-8P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1112-8PLTEEA | Cisco C1112-8PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1112-8PLTEEAWE | Cisco C1112-8PLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1112-8PWE | Cisco C1112-8PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8P | Cisco C1113-8P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTEEA | Cisco C1113-8PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTEEAWA | Cisco C1113-8PLTEEAWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTEEAWB | Cisco C1113-8PLTEEAWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTEEAWE | Cisco C1113-8PLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTELA | Cisco C1113-8PLTELA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PLTELAWZ | Cisco C1113-8PLTELAWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PM | Cisco C1113-8PM |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PMLTEEA | Cisco C1113-8PMLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PMWE | Cisco C1113-8PMWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PWA | Cisco C1113-8PWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PWB | Cisco C1113-8PWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PWE | Cisco C1113-8PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1113-8PWZ | Cisco C1113-8PWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1116-4P | Cisco C1116-4P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1116-4PLTEEA | Cisco C1116-4PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1116-4PLTEEAPM | Cisco C1116-4PLTEEAPM |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1116-4PLTEEAWE | Cisco C1116-4PLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1116-4PWE | Cisco C1116-4PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4P | Cisco C1117-4P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTEEA | Cisco C1117-4PLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTEEAPM | Cisco C1117-4PLTEEAPM |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTEEAWA | Cisco C1117-4PLTEEAWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTEEAWE | Cisco C1117-4PLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTELA | Cisco C1117-4PLTELA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PLTELAWZ | Cisco C1117-4PLTELAWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PM | Cisco C1117-4PM |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PMLTEEA | Cisco C1117-4PMLTEEA |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PMLTEEAWE | Cisco C1117-4PMLTEEAWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PMWE | Cisco C1117-4PMWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PWA | Cisco C1117-4PWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PWE | Cisco C1117-4PWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1117-4PWZ | Cisco C1117-4PWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1118-8P | Cisco C1118-8P |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-4P | Cisco C1121-4P |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-4PLTEP | Cisco C1121-4PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8P | Cisco C1121-8P |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8PLTEP | Cisco C1121-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8PLTEPWB | Cisco C1121-8PLTEPWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8PLTEPWE | Cisco C1121-8PLTEPWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8PLTEPWQ | Cisco C1121-8PLTEPWQ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121-8PLTEPWZ | Cisco C1121-8PLTEPWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8P | Cisco C1121X-8P |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEP | Cisco C1121X-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEPW++ | Cisco C1121X-8PLTEPW++ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEPWA | Cisco C1121X-8PLTEPWA |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEPWB | Cisco C1121X-8PLTEPWB |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEPWE | Cisco C1121X-8PLTEPWE |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1121X-8PLTEPWZ | Cisco C1121X-8PLTEPWZ |  | Cisco IOS XE 26.2.1 | 2028-05-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1126-8PLTEP | Cisco C1126-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1126X-8PLTEP | Cisco C1126X-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1127-8PLTEP | Cisco C1127-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1127-8PMLTEP | Cisco C1127-8PMLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1127X-8PLTEP | Cisco C1127X-8PLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1127X-8PMLTEP | Cisco C1127X-8PMLTEP |  | Cisco IOS XE 26.2.1 |  | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1128-8PLTEP | Cisco C1128-8PLTEP |  | Cisco IOS XE 26.2.1 | 2030-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWA | Cisco C1131-8PLTEPWA |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWB | Cisco C1131-8PLTEPWB |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWD | Cisco C1131-8PLTEPWD |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWE | Cisco C1131-8PLTEPWE |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWF | Cisco C1131-8PLTEPWF |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWQ | Cisco C1131-8PLTEPWQ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PLTEPWZ | Cisco C1131-8PLTEPWZ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWA | Cisco C1131-8PWA |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWB | Cisco C1131-8PWB |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWD | Cisco C1131-8PWD |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWE | Cisco C1131-8PWE |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWQ | Cisco C1131-8PWQ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWS | Cisco C1131-8PWS |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131-8PWZ | Cisco C1131-8PWZ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWA | Cisco C1131X-8PLTEPWA |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWB | Cisco C1131X-8PLTEPWB |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWD | Cisco C1131X-8PLTEPWD |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWE | Cisco C1131X-8PLTEPWE |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWK | Cisco C1131X-8PLTEPWK |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWQ | Cisco C1131X-8PLTEPWQ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PLTEPWZ | Cisco C1131X-8PLTEPWZ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWA | Cisco C1131X-8PWA |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWB | Cisco C1131X-8PWB |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWD | Cisco C1131X-8PWD |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWE | Cisco C1131X-8PWE |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWK | Cisco C1131X-8PWK |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWQ | Cisco C1131X-8PWQ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWS | Cisco C1131X-8PWS |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1131X-8PWZ | Cisco C1131X-8PWZ |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1161-8P | Cisco C1161-8P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1161-8PLTEP | Cisco C1161-8PLTEP |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1161X-8P | Cisco C1161X-8P |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C1161X-8PLTEP | Cisco C1161X-8PLTEP |  | Cisco IOS XE 26.2.1 | 2032-01-31 | Cisco lists Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4221 | Cisco ISR 4221 | ISR4221/K9, ISR4221X/K9 and ISR4221-SEC/K9 | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4321 | Cisco ISR 4321 | ISR4321/K9, ISR4321-AX/K9, ISR4321-AXV/K9 and 5 more | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4331 | Cisco ISR 4331 | ISR4331-DC/K9, ISR4331/K9, ISR4331-AX/K9 and 6 more | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4351 | Cisco ISR 4351 | ISR4351/K9, ISR4351-AX/K9, ISR4351-AXV/K9 and 5 more | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4431 | Cisco ISR 4431 | ISR4431/K9, ISR4431-AX/K9, ISR4431-AXV/K9 and 5 more | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4451-X | Cisco ISR 4451-X | ISR4451-X/K9, ISR4451-DNA, ISR4451-PM20 and 5 more | Cisco IOS XE 17.12.8 | 2028-11-30 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| ISR4461 | Cisco ISR 4461 | ISR4461-K9-CAP, ISR4461/K9, ISR4461-AX/K9 and 5 more | Cisco IOS XE 17.18.5 | 2030-01-31 | Cisco lists Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461) as needing new hardware for PQC. Basis: the vendor states it. |
+| C921-4P | Cisco C921-4P |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921-4PATT | Cisco C921-4PATT |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921-4PLTEAS | Cisco C921-4PLTEAS |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921-4PLTEAU | Cisco C921-4PLTEAU |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921-4PLTEGB | Cisco C921-4PLTEGB |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921J-4P | Cisco C921J-4P |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921J-4PAS | Cisco C921J-4PAS |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C921J-4PJS | Cisco C921J-4PJS |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C926-4P | Cisco C926-4P |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C926-4PLTEGB | Cisco C926-4PLTEGB |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C927-4P | Cisco C927-4P |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C927-4PLTEAU | Cisco C927-4PLTEAU |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C927-4PLTEGB | Cisco C927-4PLTEGB |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C927-4PM | Cisco C927-4PM |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C927-4PMLTEGB | Cisco C927-4PMLTEGB |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C931-4P | Cisco C931-4P |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+| C931-4PATT | Cisco C931-4PATT |  | Cisco IOS 15.9(3)M13 | 2031-07-31 | Cisco lists Cisco 900 Series Integrated Services Routers as needing new hardware for PQC. Basis: the vendor states it. |
+
+## Unknown (54 models)
 
 No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line. 22 of these models are not on a current branch: their newest release is on an older branch than the newest one for their software.
 
 | Model | Model name | Part numbers | End of sale | Why |
 |---|---|---|---|---|
+| C8200-UCPE-1N8 | Catalyst 8200 Edge uCPE |  | 2026-01-26 | No supported-release list in this repository names this model. Catalog note: Cisco's datasheet names NFVIS as the platform software, with Catalyst 8000V as the router VNF; the hardware is not listed in the Catalyst 8200 and 8300 IOS XE release notes. Dates are the End-of-Sale Date and Last Date of Support in Cisco's end-of-sale and end-of-life bulletin for this model; the bulletin names no migration product. |
+| C8300-UCPE-1N20 | Catalyst 8300 Edge uCPE |  | 2026-08-01 | No supported-release list in this repository names this model. Catalog note: Cisco's datasheet names NFVIS as the platform software, with Catalyst 8000V as the router VNF; the hardware is not listed in the Catalyst 8200 and 8300 IOS XE release notes. Dates are the End-of-Sale Date and Last Date of Support in Cisco's end-of-sale and end-of-life bulletin for this model; the bulletin names no migration product. |
 | Firepower 1010 | Firepower 1010 | FPR1010-ASA-K9, FPR1010-FTD-HA-BUN and FPR1010-NGFW-K9 |  | Cisco has no generally available ML-KEM key exchange for Secure Firewall ASA and Secure Firewall Threat Defense (FTD) yet. Announced or in preview: Cisco Secure Firewall Threat Defense, Cisco Secure Firewall ASA and Cisco Secure Firewall Threat Defense and ASA. |
 | Firepower 1010E | Firepower 1010E | FPR1010E-ASA-K9 and FPR1010E-NGFW-K9 |  | Cisco has no generally available ML-KEM key exchange for Secure Firewall ASA and Secure Firewall Threat Defense (FTD) yet. Announced or in preview: Cisco Secure Firewall Threat Defense, Cisco Secure Firewall ASA and Cisco Secure Firewall Threat Defense and ASA. |
 | Firepower 1120 | Firepower 1120 | FPR1120-ASA-K9, FPR1120-FTD-HA-BUN and FPR1120-NGFW-K9 |  | Cisco has no generally available ML-KEM key exchange for Secure Firewall ASA and Secure Firewall Threat Defense (FTD) yet. Announced or in preview: Cisco Secure Firewall Threat Defense, Cisco Secure Firewall ASA and Cisco Secure Firewall Threat Defense and ASA. |

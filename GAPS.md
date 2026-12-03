@@ -87,17 +87,16 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## Cisco
 
-- No public PQC information found for Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight, Cisco cryptographic modules (CMVP) and 3 more. Is PQC supported or planned, and from which release?
+- No public PQC information found for Catalyst 8000 Edge (IOS XE), Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight and 4 more. Is PQC supported or planned, and from which release?
 - Cisco 8000 Series Secure Routers (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), SSH: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), MACsec: please confirm whether it is on by default and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), Secure boot: please confirm the first release that has it, whether it is on by default, how it behaves in FIPS mode and whether an update can change the algorithm.
 - Cisco 8000 Series Secure Routers (IOS XE), Firmware signing: please confirm the first release that has it, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm and whether PQC runs in hardware or software, and its throughput cost.
-- Catalyst SD-WAN, IPsec / IKEv2: please confirm how installed gear gets it.
+- Catalyst SD-WAN, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst SD-WAN, TLS: please confirm how installed gear gets it.
 - Catalyst 8000 Edge and ASR 1000 (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 8000 Edge and ISR 1000 (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
-- Catalyst 8000 Edge (IOS XE), IPsec / IKEv2: please confirm how installed gear gets it.
 - Catalyst IR and ESR industrial routers (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 9000 Smart Switches (IOS XE), Firmware signing: please confirm whether it is on by default, how it behaves in FIPS mode, whether an update can change the algorithm and whether PQC runs in hardware or software, and its throughput cost.
 - Catalyst 9000 Smart Switches (IOS XE), Secure boot: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.

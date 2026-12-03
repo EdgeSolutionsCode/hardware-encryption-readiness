@@ -48,8 +48,9 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 <!-- BEGIN GENERATED: part-numbers -->
 | Vendor | Models | Part numbers and models | Update | Replace | Unknown |
 |---|---|---|---|---|---|
+| [Arista Networks](vendors/arista-part-numbers.md) | 306 | 1027 | 116 | 54 | 136 |
 | [Check Point](vendors/check-point-part-numbers.md) | 78 | 231 | 55 | 14 | 9 |
-| [Cisco](vendors/cisco-part-numbers.md) | 52 | 225 |  |  | 52 |
+| [Cisco](vendors/cisco-part-numbers.md) | 278 | 502 | 27 | 197 | 54 |
 | [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
@@ -137,7 +138,7 @@ HPE ships LMS-signed firmware and ML-DSA certificates on ProLiant Gen12 servers 
 Models, platforms and releases that will not get PQC as installed. A row is listed here when the vendor says the model or platform cannot run the release that carries PQC, when the vendor's end-of-life or end-of-sale notice covers it, or when the vendor's sources say PQC needs newer hardware. Each vendor page says which applies and what to do.
 
 <!-- BEGIN GENERATED: cannot-upgrade -->
-212 product rows from 65 vendors. Each vendor's page lists every model, what to do and the source.
+216 product rows from 66 vendors. Each vendor's page lists every model, what to do and the source.
 
 - **APCON**: IntellaFlex blades (3000 series) (IntellaFlex blades incl. EdgeSwitch and more); HyperEngine bundles (3000 series); Packet Controller blades; and 6 more. [Every model and its source](vendors/apcon.md#cant-be-upgraded)
 - **Arcserve**: Arcserve OneXafe (OneXafe 4500 Series). [Every model and its source](vendors/arcserve.md#cant-be-upgraded)
@@ -149,6 +150,7 @@ Models, platforms and releases that will not get PQC as installed. A row is list
 - **Broadcom**: Brocade Fibre Channel (Brocade X6-4/X6-8 Director chassis and G620 Switch). [Every model and its source](vendors/broadcom.md#cant-be-upgraded)
 - **Cato Networks**: Cato Socket (X1500A); Cato Socket (X1700A). [Every model and its source](vendors/cato-networks.md#cant-be-upgraded)
 - **Check Point**: Quantum Scalable Chassis (44000, 64000 (SSM440 and SGM400 only on R82)). [Every model and its source](vendors/check-point.md#cant-be-upgraded)
+- **Cisco**: Catalyst 8000 Edge (IOS XE) (C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T and more); Cisco ISR 900 (IOS) (Cisco 900 Series Integrated Services Routers); Catalyst 8000 Edge and ISR 1000 (IOS XE) (Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers); and 1 more. [Every model and its source](vendors/cisco.md#cant-be-upgraded)
 - **Citrix**: NetScaler MPX (NetScaler MPX 9700). [Every model and its source](vendors/citrix.md#cant-be-upgraded)
 - **Cohesity**: NetBackup Access Appliance (formerly Veritas Access Appliance) (Access Appliance 3340 and 3350). [Every model and its source](vendors/cohesity.md#cant-be-upgraded)
 - **Commvault**: Commvault HyperScale X (HyperScale 1.5 Appliance); Commvault HyperScale X (HyperScale 1.5 Reference Architecture). [Every model and its source](vendors/commvault.md#cant-be-upgraded)
@@ -263,7 +265,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Cato Networks](vendors/cato-networks.md) | Network security | Shipping in part |  |  | 2 | [14 rows](data/vendors/cato-networks.csv) |
 | [Check Point](vendors/check-point.md) | Network security | Shipping in part | 11 | 5 | 1 | [19 rows](data/vendors/check-point.csv) |
 | [Ciena](vendors/ciena.md) | Networking | Shipping in part | 2 | 3 |  | [10 rows](data/vendors/ciena.csv) |
-| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 12 |  | [64 rows](data/vendors/cisco.csv) |
+| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 12 | 15 | 4 | [68 rows](data/vendors/cisco.csv) |
 | [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 12 | 1 | [21 rows](data/vendors/citrix.csv) |
 | [Cloudflare](vendors/cloudflare.md) | Application delivery, Network security | Shipping in part | 13 | 3 |  | [25 rows](data/vendors/cloudflare.csv) |
 | [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 12 | 1 | [45 rows](data/vendors/cohesity.csv) |
@@ -400,25 +402,25 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: method -->
-Across the 578 generally available PQC product rows (detection tooling left out):
+Across the 579 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 141, opt-in 255, not applicable 52, not stated 130.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 52, waiting on FIPS validation 26, not stated 458.
-- Algorithm family: lattice 398, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
-- Hybrid with a classical algorithm: yes 299, PQC only 159, not stated 120.
-- How installed gear gets it: turn on a setting 79, software update 382, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
-- Whether a later update can change the algorithm: by update 502, new hardware needed 14, not stated 62.
-- Where the PQC runs: hardware 64, software 321, not stated 193.
+- On by default or opt-in: on by default 141, opt-in 256, not applicable 52, not stated 130.
+- In FIPS mode: works in FIPS mode 42, off in FIPS mode 52, waiting on FIPS validation 26, not stated 459.
+- Algorithm family: lattice 399, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
+- Hybrid with a classical algorithm: yes 300, PQC only 159, not stated 120.
+- How installed gear gets it: turn on a setting 79, software update 383, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
+- Whether a later update can change the algorithm: by update 503, new hardware needed 14, not stated 62.
+- Where the PQC runs: hardware 64, software 321, not stated 194.
 
-Claim checks, where a claim about a product and the vendor's documentation differ: 398 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
+Claim checks, where a claim about a product and the vendor's documentation differ: 397 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3037 product rows, including rows with no PQC feature:
+Key exchange across all 3041 product rows, including rows with no PQC feature:
 
 - Post-quantum ready: 288
-- Classical only: 387
+- Classical only: 390
 - Post-quantum, not ML-KEM: 30
 - Not applicable: 741
-- Not stated: 1591
+- Not stated: 1592
 <!-- END GENERATED: method -->
 
 The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](docs/COLLECTING.md) is the recipe for adding or refreshing a vendor.

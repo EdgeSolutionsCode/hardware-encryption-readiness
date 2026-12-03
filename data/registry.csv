@@ -23,7 +23,7 @@ check-point,Check Point,Network security,checkpoint.com,
 chrome-chromium,Google Chrome and Chromium,Libraries and clients,chromium.org; chromestatus.com; google.com; googleblog.com; googlesource.com,The Chrome browser and the Chromium project.
 ciena,Ciena,Networking,ciena.com,
 cirrus-data,Cirrus Data Solutions,Storage,cirrusdata.com,
-cisco,Cisco,Network security; Networking,cisco.com; ciscolive.com; meraki.com; splunk.com; duo.com; webex.com; thousandeyes.com,"Cisco networking and security products, including Meraki and Splunk."
+cisco,Cisco,Network security; Networking,cisco.com; ciscolive.com; meraki.com; splunk.com; duo.com; webex.com; thousandeyes.com,"Cisco networking and security products, including Meraki and Splunk. Two Cisco lines are called Cisco 8000 Series: the 8000 Series Secure Routers (IOS XE), which the part-number files cover, and the IOS XR service-provider routers (8201, 8608 and similar), which they do not."
 citrix,Citrix,Application delivery; Virtualization,citrix.com; netscaler.com; cloud.com,"Citrix and NetScaler, both part of Cloud Software Group."
 claroty,Claroty,OT and IoT security,claroty.com,"Claroty products, including Medigate."
 cleo,Cleo,File transfer,cleo.com,

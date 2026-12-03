@@ -2,7 +2,7 @@
 
 **Shipping in part.** At least one generally available product has a PQC feature. Detection tooling does not count.
 
-Category: Network security, Networking. Scope: Cisco networking and security products, including Meraki and Splunk.
+Category: Network security, Networking. Scope: Cisco networking and security products, including Meraki and Splunk. Two Cisco lines are called Cisco 8000 Series: the 8000 Series Secure Routers (IOS XE), which the part-number files cover, and the IOS XR service-provider routers (8201, 8608 and similar), which they do not.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/cisco.csv](../data/vendors/cisco.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
@@ -22,10 +22,10 @@ Checking a specific model or part number? See [Cisco part numbers](cisco-part-nu
   Vendor's wording: mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384
   Notes: Algorithm names are from a Cisco Live EMEA 2026 slide showing the ip ssh server algorithm kex command. The 26.1.x release notes list Post Quantum Crypto for IKEv2 and SSH Sessions for Cisco 8000 Series Secure Routers in 26.1.1 but do not name the SSH algorithms. Slide does not state the default.
   [Source, vendor docs](https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKENT-2915.pdf) · [Announcement](https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint) · [KB or guide](https://www.cisco.com/c/en/us/td/docs/routers/secure-routers/cisco-8000-series-secure-routers-release-26-1-x.html)
-- **MACsec · ML-KEM-512, ML-KEM-768, ML-KEM-1024, X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024**. Models: C8200, C8300, C8400, C8500 Series Secure Routers (platforms as listed on the page). From IOS XE 26.1. Default not stated. Off in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. How to get it: software update.
+- **MACsec · ML-KEM-512, ML-KEM-768, ML-KEM-1024, X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024**. Models: C8211-G2, C8221-G2, C8221L-G2, C8225-G2, C8231-G2, C8231-E-G2, C8235-G2, C8235-E-G2, C8255-G2-UCSXE, C8355-G2, C8375-E-G2, C8455-G2, C8475-G2, C8550-G2, C8570-G2. From IOS XE 26.1. Default not stated. Off in FIPS mode. Hybrid with a classical algorithm. Key exchange: post-quantum ready. How to get it: software update.
   What to do: Run Cisco IOS XE 26.1 or later in autonomous mode with TLS 1.3 and set access-session pqc-type to pqc or hybrid on both the MACsec supplicant and authenticator; do not use FIPS mode with this feature.
   Vendor's wording: mlkem512, mlkem768, mlkem1024; hybrid: p256\_mlkem512, p384\_mlkem768, p521\_mlkem1024, x25519\_mlkem512, x448\_mlkem768, X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
-  Notes: MACsec with EAP-TLS. TLS 1.3 is mandatory; TLS 1.0 and 1.2 are not supported with PQC. Page says PQC for EAP-TLS is not supported in FIPS mode in 26.1.1. Setting pqc-type on an unsupported platform shows a warning that only non-pqc is supported. Page names the C8200 through C8500 Series while other Cisco material places MACsec ML-KEM on Cisco 8000 Series Secure Routers in 26.1.1.
+  Notes: MACsec with EAP-TLS. TLS 1.3 is mandatory; TLS 1.0 and 1.2 are not supported with PQC. The page says PQC for EAP-TLS is not supported in FIPS mode in 26.1.1. Setting pqc-type on an unsupported platform shows a warning that only non-pqc is supported. The page's supported-platforms list names the C8200, C8300, C8400 and C8500 Series Secure Routers, so the models listed here are the Cisco 8200, 8300, 8400 and 8500 Series Secure Routers; the 8100 and 8600 Series are not named.
   [Source, vendor docs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/post-quantum-cryptography-eap-tls.html) · [Announcement](https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint)
 - **IPsec / IKEv2 · ML-DSA-44, ML-DSA-65, ML-DSA-87**. Models: Cisco 8000 Series Secure Routers (lab used C8235-G2). From IOS XE 26.2. Opt-in: has to be turned on. FIPS behavior not stated. Hybrid not stated. How to get it: software update.
   What to do: Run Cisco IOS XE 26.2 or later on a Cisco 8000 Series Secure Router and use ML-DSA certificates for IKEv2 authentication as shown in the Cisco DevNet IPsec series.
@@ -42,6 +42,13 @@ Checking a specific model or part number? See [Cisco part numbers](cisco-part-nu
   Vendor's wording: ML-DSA (FIPS 204)
   Notes: FAQ states ML-DSA-signed IOS XE in present tense with no release or default. The Quantum-Ready Migration Guide says the ML-DSA boot-signature hardening arrives with IOS XE 26.2.1.
   [Source, vendor docs](https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/8000-secure-routers/8000-secure-router-pqc-faq.html) · [Announcement](https://blogs.cisco.com/networking/safeguard-your-wan-from-quantum-threats-part-2-the-cnsa-2-0-blueprint)
+
+### Catalyst SD-WAN
+
+- **IPsec / IKEv2 · ML-KEM-768, ML-KEM-1024**. Models: Cisco 8000 Series Secure Routers in SD-WAN mode; G2. From 26.2.1. Opt-in: has to be turned on. FIPS behavior not stated. Hybrid with a classical algorithm. Key exchange: post-quantum ready. How to get it: software update.
+  What to do: Run Cisco IOS XE Catalyst SD-WAN 26.2.1 or later with Cisco Catalyst SD-WAN Manager 26.2.1 on a Cisco 8000 Series Secure Router, select IKEv2 as the data-plane keying method, set Post quantum encryption to PQC in the Fabric Security parcel, and require PQC once all peers are upgraded.
+  Notes: Cisco's SD-WAN IKEv2 and post-quantum encryption chapter lists the feature in Cisco IOS XE Catalyst SD-WAN Release 26.2.1 and Cisco Catalyst SD-WAN Manager Release 26.2.1. The IKEv2 proposal takes ML-KEM-768 (the default) or ML-KEM-1024, with an option to fall back to a classical algorithm or to require PQC, and the chapter's example pairs it with a classical group. The chapter says ML-KEM-based PQC is supported only on Cisco 8000 Series Secure Routers. Manual and dynamic post-quantum preshared keys are also offered and are not ML-KEM. A change to the post-quantum option takes effect at the next IKEv2 authentication. The chapter has no FIPS statement.
+  [Source, vendor docs](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/sd-wan-ikev2-and-post-quantum-encryption.html)
 
 ### Catalyst 8000 Edge and ASR 1000 (IOS XE)
 
@@ -143,25 +150,12 @@ Checking a specific model or part number? See [Cisco part numbers](cisco-part-nu
 
 ### Catalyst SD-WAN
 
-- **IPsec / IKEv2**. Models: IOS XE Catalyst SD-WAN edge routers. Announced (target 2026-12). Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. How to get it: not stated.
-  What to do: No SD-WAN release is named; check Catalyst SD-WAN release notes for PQC before relying on it and use IKEv2 PQC on autonomous-mode 8000 Series Secure Routers in the meantime.
-  **Claim check:** Sources disagree: the 8000 Series FAQ words SD-WAN data plane PQC as current, the migration guide calls native IKEv2 data plane tunnels a future release, and the roadmap targets December 2026.
-  Notes: Roadmap lists SD-WAN IPsec under enterprise routing by December 2026. The Quantum-Ready Migration Guide says future releases will add native IKEv2 data plane tunnels with no version, and the 8000 Series FAQ lists SD-WAN data plane support without a version. Sources do not agree on current availability. Roadmap page states it may change without notice and was last updated November 4, 2026.
-  [Source, vendor docs](https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/quantum-safe-communications-roadmap.pdf)
 - **TLS · ML-KEM**. Models: Cisco 8000 Series Secure Routers in SD-WAN mode. Announced (November 9, 2026). Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange: post-quantum ready. How to get it: not stated.
   What to do: No SD-WAN release is named; ask Cisco which Catalyst SD-WAN release enables ML-KEM on the control plane before planning an upgrade.
   **Claim check:** FAQ words SD-WAN control plane and data plane PQC in present tense with no release, while a Cisco Live slide marks SD-WAN as not post-quantum and the migration guide says native IKEv2 data plane tunnels come in future releases.
   Vendor's wording: ML-KEM (TLS 1.3 based)
   Notes: FAQ (updated November 9, 2026) says the control plane uses a TLS 1.3-based ML-KEM implementation but gives no release. A Cisco Live EMEA 2026 slide (BRKSEC-2175) lists SD-WAN PQC as planned for the second half of 2026 on Cisco 8000 Secure Routers.
   [Source, vendor docs](https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/8000-secure-routers/8000-secure-router-pqc-faq.html)
-
-### Catalyst 8000 Edge (IOS XE)
-
-- **IPsec / IKEv2 · ML-KEM**. Models: Cisco Catalyst 8000 Family (others planned). Announced (target CY2026). Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange: post-quantum ready. How to get it: not stated.
-  What to do: No release is named for Catalyst 8000 Edge Platforms; Cisco documents ML-KEM IKEv2 for Cisco 8000 Series Secure Routers on IOS XE 26.1, so ask Cisco before planning on C8300 or C8500.
-  Vendor's wording: ML-KEM (FIPS 203)
-  Notes: Cisco Live EMEA 2026 slide (BRKSEC-2175) lists native PQC (FIPS 203) and RFC 9370/9242 for IOS XE in calendar 2026 on the Catalyst 8000 family, with other platforms planned. Slide is a conference deck, not release documentation.
-  [Source, vendor docs](https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKSEC-2175.pdf)
 
 ### Catalyst 9000 Smart Switches (IOS XE)
 
@@ -325,6 +319,13 @@ Checking a specific model or part number? See [Cisco part numbers](cisco-part-nu
   Notes: Hardening guide says CiscoSSL and CiscoSSH, the crypto modules in UCSM and CIMC, are in early testing before general availability. Guide says in-field hardware upgrades for PQC are not warranted in most cases. No models, firmware versions or dates are stated.
   [Source, vendor docs](https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/compute-ucs-manager-hardening-guide.html)
 
+## Can't be upgraded
+
+- **Catalyst 8000 Edge (IOS XE) (C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T, C8300-2N2S-4T2X, C8300-2N2S-6T, C8500-12X, C8500-12X4QC, C8500-20X6C, C8500L-8S4X; Catalyst 8000 first generation)**: Not supported, per the vendor's own statement. Newer hardware is needed. Replace first-generation Catalyst 8200, 8300 and 8500 routers with a Cisco 8000 Series Secure Router to get ML-KEM IKEv2; until then use RFC 8784 post-quantum preshared keys (IOS XE 17.11 and later, 17.12.1a for the C8500), which do not use ML-KEM. [Source, vendor docs](https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKSEC-2175.pdf) · [Announcement](https://www.cisco.com/c/en/us/products/collateral/networking/sdwan-routers/8000-secure-routers/8000-secure-router-pqc-faq.pdf) · [KB or guide](https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/security/security-configuration-guide/sd-wan-ikev2-and-post-quantum-encryption.html)
+- **Cisco ISR 900 (IOS) (Cisco 900 Series Integrated Services Routers)**: Not supported, per the vendor's own statement. Newer hardware is needed. Replace it with a Cisco 8000 Series Secure Router to get ML-KEM for IKEv2. [Source, vendor docs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m-pqc-ikev2.html)
+- **Catalyst 8000 Edge and ISR 1000 (IOS XE) (Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers)**: Not supported, per the vendor's own statement. Newer hardware is needed. Replace it with a Cisco 8000 Series Secure Router to get ML-KEM for IKEv2. [Source, vendor docs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m-pqc-ikev2.html)
+- **Cisco ISR 4000 (IOS XE) (Cisco ISR 4000 Series (ISR4221, ISR4321, ISR4331, ISR4351, ISR4431, ISR4451-X, ISR4461))**: Not supported, per the vendor's own statement. Newer hardware is needed. Replace it with a Cisco 8000 Series Secure Router to get ML-KEM for IKEv2. [Source, vendor docs](https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/security-vpn/security-vpn/m-pqc-ikev2.html)
+
 ## Detection tooling
 
 These find where older cryptography is in use. They do not add PQC protection.
@@ -344,6 +345,7 @@ These find where older cryptography is in use. They do not add PQC protection.
 
 No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
+- **Catalyst 8000 Edge (IOS XE) (Cisco Catalyst 8000 Family (roadmap slide; its later slide excludes first-generation Catalyst 8200, 8300 and 8500))**: Cisco Live EMEA 2026 session BRKSEC-2175 has a roadmap table line for native PQC (FIPS 203) and RFC 9370/9242 in IOS XE in calendar 2026 on 'Catalyst 8000 Family (Others planned)'. A later slide in the same deck, titled 'No Post Quantum in Gen 1 Routers', lists Catalyst 8200, 8300 and 8500 Gen 1 Series Routers without post-quantum IKEv2, SSH or TLS 1.3, and 'Post Quantum in Gen 2 Routers' lists Cisco 8000 Series Gen 2 Secure Routers. Cisco's IOS XE 26.1 IKEv2 guide says PQC can be configured only on Cisco 8000 Series Secure Routers. [Source, vendor docs](https://www.ciscolive.com/c/dam/r/ciscolive/emea/docs/2026/pdf/BRKSEC-2175.pdf)
 - **Catalyst 9000 switches (IOS XE) (Cisco Catalyst 9200, 9300, 9400, 9500, 9600 Series)**: Roadmap and Trustworthy Systems Guide name only C9350, C9550 and C9610. Cisco's PQC page says support for one model does not establish support across a product family. [Source, vendor docs](https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/quantum-safe-communications-roadmap.pdf)
 - **Catalyst 9800 wireless controllers (IOS XE) (Cisco Catalyst 9800 Series Wireless Controllers (earlier models))**: Roadmap names only the CW9800 models as future shipments; earlier C9800 controllers are not named. No Cisco document on Catalyst 9800 PQC was found. [Source, vendor docs](https://www.cisco.com/c/dam/en_us/about/doing_business/trust-center/docs/quantum-safe-communications-roadmap.pdf)
 - **Cisco MDS 9000 (Cisco MDS 9124V, 9148V, 9396V and MDS 9000 directors (TrustSec FC link encryption))**: Cisco blog (May 1, 2025) calls AES-256 TrustSec Fibre Channel link encryption quantum resistant citing ETSI GR QSC 006; it names no NIST PQC algorithm such as ML-KEM and no FIPS status. No MDS PQC release was found. Key exchange: not post-quantum ready. Claim check: Cisco's blog says AES-256 'elevates the solution to become quantum resistant'. It names no post-quantum KEM. [Source, vendor announcement](https://blogs.cisco.com/datacenter/bringing-quantum-resistance-to-cisco-mds-9000-with-trustsec-fc-link-encryption)

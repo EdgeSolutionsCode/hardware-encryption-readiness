@@ -6,6 +6,8 @@ Category: Networking.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/arista.csv](../data/vendors/arista.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Arista Networks part numbers](arista-part-numbers.md).
+
 ## Available now
 
 ### EOS
