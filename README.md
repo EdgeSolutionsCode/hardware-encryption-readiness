@@ -32,17 +32,26 @@ On December 2, 2026, the NSA urged federal agencies and contractors responsible 
 
 Days earlier, Anthropic said one of its internal Claude models had found a way to crack a decades-old mathematics problem critical to post-quantum cryptography, and that the finding poses no immediate threat to today's computer systems. Shortly after the NSA's announcement, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle said in a joint statement that they support the government's guidance to move to the NIST PQC standards "and to accelerate the migration as soon as possible" ([CNBC](https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html), [The Record](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance)).
 
-[Where to start](docs/where-to-start.md) puts the work in order. [Deadlines that apply](docs/deadlines.md) lists the U.S. government dates, each with the page it comes from.
+[Where to start](docs/where-to-start.md) puts the work in order. [Deadlines that apply](docs/deadlines.md) lists the US government dates, each with the page it comes from.
 
-## What the U.S. government recommends
+## What the US government recommends
 
-The official guidance and links to it are in [Government guidance](docs/government-guidance.md).
+US guidance agrees on a short list. Most of it binds federal agencies and national security systems; for everyone else it is the best public guidance. Each step links to the official page.
+
+1. Inventory what you run and the cryptography it uses: make, model, patch level and algorithms ([NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), [CISA fact sheet](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography)).
+2. Prioritize by how long the data must stay secret and how exposed the system is ([NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+3. Make TLS 1.3 the baseline and turn on post-quantum key exchange where a product offers it ([NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF), [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)).
+4. Ask vendors for dated PQC roadmaps ([ACSC, CISA and NSA vendor questions](https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors)).
+5. Build PQC into procurement: CISA says to buy only PQC-capable products in categories where they are widely available ([CISA product categories](https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards)).
+6. Hybrid: NIST calls hybrid ML-KEM in TLS a practical path. NSA does not require it and warns that a "hybrid" label alone proves nothing ([NSA CNSA 2.0 FAQ](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF)).
+
+More: [government guidance](docs/government-guidance.md), [where to start](docs/where-to-start.md), [deadlines](docs/deadlines.md).
 
 ## Guides
 
 - [Where to start](docs/where-to-start.md): the work in order, and the two steps to start this month.
-- [Deadlines that apply](docs/deadlines.md): U.S. government dates, each with the page it comes from.
-- [Government guidance](docs/government-guidance.md): what the U.S. government recommends, with official links.
+- [Deadlines that apply](docs/deadlines.md): US government dates, each with the page it comes from.
+- [Government guidance](docs/government-guidance.md): what the US government recommends, with official links.
 - [Reading vendor claims](docs/reading-vendor-claims.md): two tests for any "quantum-safe" or "quantum-ready" claim.
 - [Buying checklist](docs/buying-checklist.md): what to ask before you buy, renew or extend support.
 - [Finding what you own](docs/inventory.md): how to list the model, part number and firmware version of each device, and find the cryptography it uses.
