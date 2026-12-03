@@ -1564,7 +1564,7 @@ def reached_features(features, rows):
     return found
 
 
-def answer_part(part, rels, features, limits, vendor_name, planned=()):
+def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier."""
     out = OrderedDict((c, "") for c in PARTS_COLUMNS)
@@ -1625,9 +1625,10 @@ def answer_part(part, rels, features, limits, vendor_name, planned=()):
         out["Why"] = why + state.get(f["default_state"], "")
         out["What to do"] = prefix + f["customer_action"]
         return out
-    kem_lines = [f for f in features if f["pqc_key_exchange"] == "yes"]
-    if general and kem_lines:
-        first = min(kem_lines, key=lambda f: version_key(f["min_version"]))
+    kem_lines = [f for f in kem_all if f["product_line"] in lines] or [
+        f for f in features if f["pqc_key_exchange"] == "yes"]
+    first = min(kem_lines, key=lambda f: version_key(f["min_version"])) if kem_lines else None
+    if general and first and version_key(newest["last_release"]) < version_key(first["min_version"]):
         out.update({"Answer": "replace", "Release source": newest["source_url"], "PQC source": first["source_url"],
                     "PQC feature": "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
                                                 algorithm_text(first) or first["algorithms"])})
@@ -1646,7 +1647,14 @@ def answer_part(part, rels, features, limits, vendor_name, planned=()):
         out["What to do"] = "Ask the vendor which releases this model runs and whether any adds an ML-KEM key exchange."
         return out
     out["Release source"] = newest["source_url"]
-    if kem_lines:
+    if general and first:
+        out["Why"] = ("%s %s has an ML-KEM key exchange for %s on the models the vendor names, and this model is not "
+                      "among them, though its newest release is %s." % (
+                          software, first["min_version"], label(FEATURE_AREA, first["feature_area"]),
+                          newest["last_release"]))
+        out["What to do"] = "Ask the vendor whether this model gets the ML-KEM key exchange, and in which release."
+        out["PQC source"] = first["source_url"]
+    elif kem_lines:
         out["Why"] = ("No general release lists this model; the vendor lists it only for a special build of "
                       "%s %s, which has no ML-KEM key exchange." % (software, newest["last_release"]))
         out["What to do"] = ("Ask the vendor which general release will support this model and whether it has "
@@ -1673,6 +1681,10 @@ def part_answers(registry, data, catalog, releases):
         rel_by_model = {}
         for r in releases.get(slug, []):
             rel_by_model.setdefault(r["model"], []).append(r)
+        # Every released ML-KEM row with a first version, including rows that name other models: the
+        # first of them decides whether a model's newest release is too old.
+        kem_all = [r for r in data.get(slug, []) if r["availability"] == "ga" and r["pqc_key_exchange"] == "yes"
+                   and version_key(r["min_version"])]
         general, specific = [], {}
         for r in data.get(slug, []):
             named = named_models(r, keys, all_models)
@@ -1687,7 +1699,7 @@ def part_answers(registry, data, catalog, releases):
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned))
+                                   registry[slug]["vendor"], planned, kem_all))
     return out
 
 
