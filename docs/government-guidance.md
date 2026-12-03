@@ -97,7 +97,7 @@ The fact sheet predates the final NIST standards, so its text treats them as sti
 
 ## CISA product categories
 
-CISA published "Product Categories for Technologies That Use Post-Quantum Cryptography Standards" on January 23, 2026, in response to Executive Order 14306. The page says CISA will update it regularly, and it showed no later date when we opened it. It is written for products "typically acquired by the federal government." It says to:
+CISA published "Product Categories for Technologies That Use Post-Quantum Cryptography Standards" on January 23, 2026, in response to Executive Order 14306. The page says CISA will update it regularly. It is written for products "typically acquired by the federal government." It says to:
 
 1. For categories where PQC-capable products are widely available, buy only PQC-capable products. These are cloud infrastructure and platform services, chat and messaging, web browsers and web servers, and endpoint data-at-rest and full disk encryption. CISA notes these are not fully quantum resistant yet: most have PQC for key agreement but not for signatures and authentication.
 2. For categories still transitioning, encourage manufacturers to implement and test PQC for core features and for secondary functions such as software updates. The list includes networking hardware (proxy servers, routers, firewalls, switches and appliances), networking software, storage area networks, identity and certificate software and hardware, operating systems and hypervisors, and databases.
@@ -115,7 +115,7 @@ The Australian Signals Directorate's Australian Cyber Security Centre wrote "Pos
 
 ## G7 call to action
 
-CISA and the G7 Cyber Security Working Group published "Preparing for the Post-Quantum Era: A Call to Action" on September 3, 2026. It binds no one. It names five priorities, most of them aimed at governments: raise awareness, develop national strategies, advance research and development, build public-private partnerships, and integrate PQC into cybersecurity requirements and procurement. We opened CISA's page, which lists the priorities. The full text is on a French government site that we did not open.
+CISA and the G7 Cyber Security Working Group published "Preparing for the Post-Quantum Era: A Call to Action" on September 3, 2026. It binds no one. It names five priorities, most of them aimed at governments: raise awareness, develop national strategies, advance research and development, build public-private partnerships, and integrate PQC into cybersecurity requirements and procurement. CISA's page lists the priorities. The full text is on a French government site.
 
 - <https://www.cisa.gov/resources-tools/resources/preparing-post-quantum-era-call-action>
 

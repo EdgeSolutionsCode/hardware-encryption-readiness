@@ -1,6 +1,6 @@
 # Deadlines that apply
 
-These are the dates set by U.S. government bodies, each with the page it comes from. We list only dates we confirmed on the issuing body's own page. Where a source did not give a date, we say so instead of filling one in.
+These are the dates set by U.S. government bodies, each with the page it comes from. Each date comes from the issuing body's own page. Where a source gives no date, this page says so.
 
 Most of these dates bind federal agencies, federal contractors and national security systems. They do not bind a private company directly. They still matter to you, because they set the dates vendors build to and what federal buyers will ask for. See [Who this affects](#who-this-affects).
 
@@ -30,7 +30,7 @@ Section 4(b) tells federal agencies to move their high value assets (HVAs) and h
 
 Both dates cover only HVAs and high impact systems, not every federal system. National security systems are covered by separate NSA policy (below), and NSA says the order's dates do not change that policy.
 
-Section 6(c) tells the Federal Acquisition Regulatory Council (FAR Council) to publish a proposed rule, within 180 days of the order, requiring covered contractors to comply by December 31, 2030 with NIST's FIPS, "including all applicable FIPS incorporating PQC compliant algorithms." A proposed rule is not a requirement. It binds contractors only if and when a final rule is issued. We have not confirmed that the proposed rule has been published.
+Section 6(c) tells the Federal Acquisition Regulatory Council (FAR Council) to publish a proposed rule, within 180 days of the order, requiring covered contractors to comply by December 31, 2030 with NIST's FIPS, "including all applicable FIPS incorporating PQC compliant algorithms." A proposed rule is not a requirement. It binds contractors only if and when a final rule is issued. Whether it has been published is not stated here.
 
 ## NSA CNSA 2.0 for national security systems
 
@@ -43,7 +43,7 @@ NSA's CNSA 2.0 FAQ (version 2.2, October 2026) gives these dates, citing CNSS Po
 - **December 31, 2031:** CNSA 2.0 algorithms are mandated for use, unless otherwise noted, to reach full quantum resistance.
 - **2035:** The overall goal for NSS under National Security Memorandum 10.
 
-An earlier NSA advisory listed separate dates for each equipment category (networking equipment, operating systems, web servers and so on). The current FAQ does not repeat that table, so we do not either. If you need category dates, ask the NSS program office that governs your system.
+An earlier NSA advisory listed separate dates for each equipment category (networking equipment, operating systems, web servers and so on). The current FAQ does not repeat that table, so this page does not either. If you need category dates, ask the NSS program office that governs your system.
 
 ## NIST IR 8547
 
@@ -72,11 +72,11 @@ Three statements came out on December 2, 2026. None of them sets a new date.
 
 The last row is our reading, not a quote from any source. The federal dates tell vendors when to ship PQC and when to stop selling gear that cannot support it. A private company that buys from those vendors, or sells to federal customers, will see the same product roadmaps and the same procurement questions. NSA's press release says: "Failing to implement quantum-resistant protections during acquisition could create persistent vulnerabilities and require costly hardware replacement."
 
-## What we left out
+## Not covered
 
 - Per-category CNSA 2.0 dates (see above): not confirmed as current.
-- A calendar date for the proposed FAR rule: the order says "within 180 days," and we have not seen the rule.
-- Dates from other countries. The Australian Signals Directorate's vendor questions use 2030 as a planning milestone for Australian readers; we have not checked other governments' timelines.
+- A calendar date for the proposed FAR rule: the order says "within 180 days," and no rule is cited here.
+- Dates from other countries. The Australian Signals Directorate's vendor questions use 2030 as a planning milestone for Australian readers; other governments' timelines are not covered.
 
 ## Sources
 

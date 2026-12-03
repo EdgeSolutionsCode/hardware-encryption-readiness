@@ -73,7 +73,7 @@ A scan shows what a service offers or negotiates today. It does not show the fir
 
 ## Sources
 
-Sources checked December 3, 2026. Product names appear because the pages describe what each product does. We have not tested them, and the list is not exhaustive or ranked.
+Sources checked December 3, 2026. Product names appear because the pages describe what each product does. Descriptions come from each vendor's own pages, not from independent testing. The list is not exhaustive or ranked.
 
 - NSA advisory, "Immediate Actions to Push Toward Post-Quantum": <https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>
 - CISA, NSA and NIST, "Quantum-Readiness: Migration to Post-Quantum Cryptography," August 21, 2023: <https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography>
