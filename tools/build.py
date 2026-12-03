@@ -47,7 +47,7 @@ COLUMNS = [
     "pqc_key_exchange", "implementation", "claim_check",
     "pqc_algorithms", "partner_confirmed",
 ]
-COLLECTOR_COLUMNS = COLUMNS[:27]
+IMPORT_COLUMNS = COLUMNS[:27]
 BASE_COLUMNS = COLUMNS[:16]
 URL_COLUMNS = ("source_url", "announcement_url", "kb_url")
 REGISTRY_COLUMNS = ["slug", "vendor", "category", "domains", "scope"]
@@ -469,7 +469,7 @@ def algorithm_family(tokens):
     return families.pop() if len(families) == 1 else "mixed"
 
 
-# Patterns that map the names collectors and vendors write onto pqc_algorithms.
+# Patterns that map the names contributors and vendors write onto pqc_algorithms.
 # Earlier patterns consume their text first, so a hybrid group is not also
 # read as a bare ML-KEM.
 _KEM = r"ml[\s_-]*kem"
@@ -1505,7 +1505,7 @@ def import_rows(path, registry):
     missing_base = [c for c in BASE_COLUMNS if c not in header]
     if missing_base:
         raise SystemExit("%s: missing import columns: %s" % (path, ", ".join(missing_base)))
-    missing = [c for c in COLLECTOR_COLUMNS if c not in header]
+    missing = [c for c in IMPORT_COLUMNS if c not in header]
     if missing:
         notes.append("missing columns filled: " + ", ".join(missing))
     extra = [c for c in header if c not in COLUMNS]
