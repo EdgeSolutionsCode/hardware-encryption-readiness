@@ -6,7 +6,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Akamai
 
-- No public PQC information found for Akamai Adaptive Media Delivery (Property Manager / Delivery Manager rules), Akamai delivery (CPS edge certificates), Akamai SureRoute (Property Manager behavior), Akamai Enterprise Application Access (EAA), Akamai Zero Trust Network Access (Zero Trust Client / Secure Internet Access Enterprise), Akamai MFA, Akamai Guardicore Segmentation, Akamai API Security (includes former Noname Security), Akamai App & API Protector, Akamai Cloud (Linode) NodeBalancers and Akamai Cloud (Linode) Kubernetes Engine (LKE and LKE Enterprise). Is PQC supported or planned, and from which release?
+- No public PQC information found for Akamai Adaptive Media Delivery (Property Manager / Delivery Manager rules), Akamai delivery (Property Manager), Akamai delivery (CPS edge certificates), Akamai SureRoute (Property Manager behavior), Akamai Enterprise Application Access (EAA), Akamai Zero Trust Network Access (Zero Trust Client / Secure Internet Access Enterprise), Akamai MFA, Akamai Guardicore Segmentation, Akamai API Security (includes former Noname Security), Akamai App & API Protector, Akamai Cloud (Linode) NodeBalancers and Akamai Cloud (Linode) Kubernetes Engine (LKE and LKE Enterprise). Is PQC supported or planned, and from which release?
 - Akamai delivery (Property Manager rule formats), TLS: please confirm the first release that has it, whether it is on by default and how it behaves in FIPS mode.
 - Akamai Intelligent Platform (mid-tier / Akamai-to-Akamai), TLS: please confirm the first release that has it and how it behaves in FIPS mode.
 - Akamai Cloud (Linode) Compute Instances, TLS: please confirm how it behaves in FIPS mode.
@@ -38,7 +38,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## AWS
 
-- No public PQC information found for AWS Key Management Service (KMS), AWS Certificate Manager (ACM) certificates, AWS CloudHSM, Elastic Load Balancing, Amazon API Gateway, AWS Transfer Family, AWS Direct Connect and AWS Nitro System and AWS-managed firmware signing. Is PQC supported or planned, and from which release?
+- No public PQC information found for AWS Key Management Service (KMS), AWS Certificate Manager (ACM) certificates, AWS CloudHSM, Amazon CloudFront, Elastic Load Balancing, Amazon API Gateway, AWS Transfer Family, AWS Site-to-Site VPN, AWS Direct Connect, AWS SDKs and CLI (client side of hybrid PQ TLS) and AWS Nitro System and AWS-managed firmware signing. Is PQC supported or planned, and from which release?
 - AWS Payment Cryptography, TLS: please confirm how it behaves in FIPS mode.
 - Amazon DynamoDB, TLS: please confirm a target release or date.
 - AWS Private Certificate Authority (Private CA), Other: please confirm how it behaves in FIPS mode.
@@ -55,7 +55,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Broadcom
 
-- No public PQC information found for VMware Cloud Foundation, Brocade Fibre Channel, Symantec and Carbon Black (Broadcom enterprise security) and Emulex Fibre Channel HBAs. Is PQC supported or planned, and from which release?
+- No public PQC information found for VMware Cloud Foundation, Brocade Fibre Channel, Symantec and Carbon Black (Broadcom enterprise security), Emulex Fibre Channel HBAs and VMware Avi Load Balancer. Is PQC supported or planned, and from which release?
 - Broadcom Support (VMware ESX tags), Backup transport: please confirm how it behaves in FIPS mode and how installed gear gets it.
 - Emulex Fibre Channel HBAs, Other: please confirm the first release that has it, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm and how installed gear gets it.
 - Emulex Fibre Channel HBAs, Root of trust: please confirm the first release that has it, whether it is on by default, how it behaves in FIPS mode, whether an update can change the algorithm and how installed gear gets it.
@@ -72,7 +72,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Check Point
 
-- No public PQC information found for Harmony Endpoint (VPN client) and Quantum Security Gateway (PKI and certificates). Is PQC supported or planned, and from which release?
+- No public PQC information found for Quantum Security Gateway, Harmony Endpoint (VPN client) and Quantum Security Gateway (PKI and certificates). Is PQC supported or planned, and from which release?
 - Quantum Security Gateway, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Maestro and ElasticXL (Security Groups), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway on virtual machines and open servers, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
@@ -87,7 +87,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Cisco
 
-- No public PQC information found for Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight and Cisco cryptographic modules (CMVP). Is PQC supported or planned, and from which release?
+- No public PQC information found for Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight, Cisco cryptographic modules (CMVP) and 1 more. Is PQC supported or planned, and from which release?
 - Cisco 8000 Series Secure Routers (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), SSH: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), MACsec: please confirm whether it is on by default and whether PQC runs in hardware or software, and its throughput cost.
@@ -120,14 +120,14 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Citrix
 
-- No public PQC information found for NetScaler ADC (includes NetScaler Gateway), NetScaler ADC MPX FIPS, NetScaler ADC VPX FIPS, NetScaler SDX, NetScaler Console (formerly ADM), Citrix Virtual Apps and Desktops and Citrix Workspace app. Is PQC supported or planned, and from which release?
+- No public PQC information found for NetScaler ADC (includes NetScaler Gateway), NetScaler ADC MPX FIPS, NetScaler ADC VPX FIPS, NetScaler SDX, NetScaler Console (formerly ADM), Citrix Virtual Apps and Desktops, Citrix Workspace app and NetScaler MPX. Is PQC supported or planned, and from which release?
 - NetScaler ADC (includes NetScaler Gateway), TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - NetScaler MPX / SDX (hardware SSL offload), TLS: please confirm how it behaves in FIPS mode and how installed gear gets it.
 - NetScaler MPX / SDX (hardware SSL offload): we found this only on third-party pages. Is there vendor documentation we can cite?
 
 ## Cloudflare
 
-- No public PQC information found for Cloudflare Magic Transit, Cloudflare Spectrum and Cloudflare One (Zero Trust). Is PQC supported or planned, and from which release?
+- No public PQC information found for CDN / proxy (all plans), Cloudflare One (Zero Trust), Cloudflare IPsec / Cloudflare WAN (Magic WAN), Cloudflare Magic Transit and Cloudflare Spectrum. Is PQC supported or planned, and from which release?
 - CDN / proxy (all plans), TLS: please confirm how it behaves in FIPS mode and the first release that has it.
 - Cloudflare Tunnel, TLS: please confirm how it behaves in FIPS mode.
 - Cloudflare One (Zero Trust), VPN client: please confirm how it behaves in FIPS mode and the first release that has it.
@@ -139,7 +139,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Cohesity
 
-- No public PQC information found for NetBackup Appliance, NetBackup Flex, Cohesity Helios, Cohesity Data Cloud, Cohesity FortKnox, Cohesity appliances, Cohesity platform (FIPS modules), Veritas Backup Exec (now Arctera), Veritas Enterprise Vault (data compliance, now Arctera), Veritas Alta, NetBackup IT Analytics (formerly Veritas APTARE IT Analytics), Veritas Resiliency Platform and 10 more. Is PQC supported or planned, and from which release?
+- No public PQC information found for NetBackup, NetBackup Appliance, NetBackup Flex, Cohesity Helios, Cohesity Data Cloud, Cohesity FortKnox, Cohesity appliances, Cohesity platform (FIPS modules), Veritas Backup Exec (now Arctera), Veritas Enterprise Vault (data compliance, now Arctera), Veritas Alta, NetBackup IT Analytics (formerly Veritas APTARE IT Analytics) and 11 more. Is PQC supported or planned, and from which release?
 - NetBackup, Backup transport: please confirm the first release that has it, whether PQC runs in hardware or software, and its throughput cost, which algorithms, how it behaves in FIPS mode and whether ML-KEM sets the session keys.
 - Cohesity DataProtect, TLS: please confirm a target release or date and how installed gear gets it.
 - Cohesity platform (company strategy), Other: please confirm how installed gear gets it.
@@ -164,7 +164,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Delinea
 
-- No public PQC information found for Secret Server, Delinea Platform, Server Suite / Privilege Control for Servers, Cloud Suite / Privileged Access Service, Privilege Manager, Privileged Remote Access, Account Lifecycle Manager, Other Delinea products (Connection Manager, Identity Threat Protection, Credential Manager, Fastpath suite, Privilege Control for Cloud Entitlements, Server PAM, Iris AI), Secret Server (legacy Thycotic FIPS module) and Secret Server (crypto inventory guidance). Is PQC supported or planned, and from which release?
+- No public PQC information found for Secret Server, Delinea Platform, Server Suite / Privilege Control for Servers, Cloud Suite / Privileged Access Service, Privilege Manager, Privileged Remote Access, Account Lifecycle Manager, Other Delinea products (Connection Manager, Identity Threat Protection, Credential Manager, Fastpath suite, Privilege Control for Cloud Entitlements, Server PAM, Iris AI), Secret Server (legacy Thycotic FIPS module), Secret Server (crypto inventory guidance) and Secret Server (on-premises). Is PQC supported or planned, and from which release?
 - Secret Server (on-premises), Data at rest: please confirm how it behaves in FIPS mode.
 - Delinea Platform / Secret Server (cloud), Data at rest: please confirm how it behaves in FIPS mode, whether ML-KEM sets the session keys and how installed gear gets it.
 - Secret Server with Utimaco HSM, Root of trust: please confirm how installed gear gets it.
@@ -184,7 +184,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## DigiCert
 
-- No public PQC information found for DigiCert Private CA (DigiCert ONE), DigiCert KeyLocker, DigiCert Device Trust Manager and DigiCert Document Trust (Content Trust Manager). Is PQC supported or planned, and from which release?
+- No public PQC information found for DigiCert Private CA (DigiCert ONE), DigiCert Trust Lifecycle Manager, DigiCert Software Trust Manager (code signing), DigiCert KeyLocker, DigiCert Device Trust Manager and DigiCert Document Trust (Content Trust Manager). Is PQC supported or planned, and from which release?
 - DigiCert Private CA (DigiCert ONE), Other: please confirm how it behaves in FIPS mode and the first release that has it.
 - DigiCert Trust Lifecycle Manager, Other: please confirm how it behaves in FIPS mode and the first release that has it.
 - DigiCert Software Trust Manager (code signing), Other: please confirm the first release that has it and how it behaves in FIPS mode.
@@ -228,7 +228,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## F5
 
-- No public PQC information found for BIG-IP ASM / Advanced WAF, BIG-IP Edge Client / F5 Access (APM clients), F5OS (rSeries F5OS-A, VELOS F5OS-C), BIG-IP TMOS management plane (GUI TLS, iControl REST, SSH), BIG-IP / F5OS appliances, BIG-IP TMOS (FIPS 140-3), BIG-IP TMOS (FIPS 140-3 platforms), F5OS (FIPS 140-3), F5 integrated HSM (Marvell NITROX III CNN35XX-NFBE), BIG-IP Next, BIG-IQ, F5 Distributed Cloud Services and 8 more. Is PQC supported or planned, and from which release?
+- No public PQC information found for BIG-IP ASM / Advanced WAF, BIG-IP Edge Client / F5 Access (APM clients), F5OS (rSeries F5OS-A, VELOS F5OS-C), BIG-IP TMOS management plane (GUI TLS, iControl REST, SSH), BIG-IP / F5OS appliances, BIG-IP TMOS (FIPS 140-3), BIG-IP TMOS (FIPS 140-3 platforms), F5OS (FIPS 140-3), F5 integrated HSM (Marvell NITROX III CNN35XX-NFBE), BIG-IP Next, BIG-IQ, F5 Distributed Cloud Services and 10 more. Is PQC supported or planned, and from which release?
 - BIG-IP TMOS (LTM), TLS: please confirm how it behaves in FIPS mode, whether PQC runs in hardware or software, and its throughput cost, which algorithms, whether it runs hybrid and whether ML-KEM sets the session keys.
 - BIG-IP SSL Orchestrator, TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - BIG-IP AFM, TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
@@ -265,7 +265,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Fortinet
 
-- No public PQC information found for FortiGate / FortiOS, FortiGate-VM / public cloud FortiGate, FortiGate Secure SD-WAN, FortiGuard, FortiAnalyzer, FortiClient / FortiClient EMS, FortiSwitch, FortiMail, FortiNAC, FortiSIEM and FortiDDoS. Is PQC supported or planned, and from which release?
+- No public PQC information found for FortiGate / FortiOS, FortiGate-VM / public cloud FortiGate, FortiGate Secure SD-WAN, FortiGuard, FortiAnalyzer, FortiClient / FortiClient EMS, FortiSwitch, FortiMail, FortiNAC, FortiSIEM, FortiDDoS, FortiADC and 2 more. Is PQC supported or planned, and from which release?
 - FortiGate / FortiOS, IPsec / IKEv2: please confirm how it behaves in FIPS mode, the first release that has it and whether PQC runs in hardware or software, and its throughput cost.
 - FortiGate / FortiOS, TLS: please confirm whether it is on by default, how it behaves in FIPS mode, whether PQC runs in hardware or software, and its throughput cost, which algorithms and whether ML-KEM sets the session keys.
 - FortiGate / FortiOS, SSH: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
@@ -307,20 +307,20 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Gigamon
 
-- No public PQC information found for GigaVUE-OS GigaSMART passive (out-of-band) TLS/SSL decryption, GigaVUE-OS inline TLS/SSL decryption, GigaVUE Cloud Suite / Precryption (virtual, cloud, container), GigaVUE-FM fabric manager, GigaVUE-OS management (SSH CLI, HTTPS GUI/API), GigaVUE-FM UEFI Secure Boot and GigaVUE-OS HC/TA firmware signing and secure boot. Is PQC supported or planned, and from which release?
+- No public PQC information found for GigaVUE-OS FIPS 140-3 mode (Gen 3 GigaSMART inline TLS/SSL), GigaVUE-OS GigaSMART passive (out-of-band) TLS/SSL decryption, GigaVUE-OS inline TLS/SSL decryption, GigaVUE Cloud Suite / Precryption (virtual, cloud, container), GigaVUE-FM fabric manager, GigaVUE-OS management (SSH CLI, HTTPS GUI/API), GigaVUE-FM UEFI Secure Boot, GigaVUE-OS HC/TA firmware signing and secure boot and GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series). Is PQC supported or planned, and from which release?
 - GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series visibility nodes), TLS: please confirm whether PQC runs in hardware or software, and its throughput cost, which algorithms, how it behaves in FIPS mode and whether it runs hybrid.
 - GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series), TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - GigaVUE-OS / GigaSMART inline TLS/SSL decryption (GigaVUE HC Series) use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
 
 ## GitLab
 
-- No public PQC information found for GitLab self-managed (Omnibus and Helm), GitLab.com SaaS, GitLab Dedicated, GitLab Runner, GitLab agent for Kubernetes and KAS, GitLab CI/CD, GitLab (all offerings), GitLab Ultimate and GitLab Duo. Is PQC supported or planned, and from which release?
+- No public PQC information found for GitLab self-managed (Omnibus and Helm), GitLab.com SaaS, GitLab Dedicated, GitLab Runner, GitLab agent for Kubernetes and KAS, GitLab CI/CD, GitLab (all offerings), GitLab Ultimate, GitLab Duo and GitLab self-managed FIPS releases and GitLab Dedicated for Government. Is PQC supported or planned, and from which release?
 - GitLab self-managed (Omnibus and Helm), SSH: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - GitLab self-managed (Omnibus and Helm, FIPS builds), Other: please confirm a target release or date.
 
 ## Google Chrome and Chromium
 
-- No public PQC information found for Chrome for iOS, Chrome desktop, Chrome for Android, Chrome browser on ChromeOS and Chrome PQ TLS middlebox compatibility. Is PQC supported or planned, and from which release?
+- No public PQC information found for Chrome for iOS, Chrome desktop, Chrome Enterprise policy, Chrome for Android, Chrome browser on ChromeOS and Chrome PQ TLS middlebox compatibility. Is PQC supported or planned, and from which release?
 - Chrome desktop, TLS: please confirm how it behaves in FIPS mode.
 - Chrome browser on ChromeOS, TLS: please confirm how it behaves in FIPS mode.
 - Chrome for Android, TLS: please confirm how it behaves in FIPS mode.
@@ -346,7 +346,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## HashiCorp Vault
 
-- No public PQC information found for Vault Enterprise FIPS 140-3 Inside builds, Vault Secrets Operator (VSO), HCP Vault Dedicated, Vault SSH secrets engine (SSH CA), Vault Enterprise Managed Keys (PKCS#11 HSM, AWS KMS, Azure Key Vault, Google Cloud KMS) and Vault TLS listener certificates (ML-DSA authentication). Is PQC supported or planned, and from which release?
+- No public PQC information found for Vault Community and Vault Enterprise (self-managed), Vault Enterprise FIPS 140-3 Inside builds, Vault PKI and Transit (Vault 1.x lines), Vault Secrets Operator (VSO), HCP Vault Dedicated, Vault SSH secrets engine (SSH CA), Vault Enterprise Managed Keys (PKCS#11 HSM, AWS KMS, Azure Key Vault, Google Cloud KMS) and Vault TLS listener certificates (ML-DSA authentication). Is PQC supported or planned, and from which release?
 - Vault Community and Vault Enterprise (self-managed), TLS: please confirm how it behaves in FIPS mode.
 - Vault Enterprise Transit secrets engine, Other: please confirm how it behaves in FIPS mode.
 - Vault PKI secrets engine, Other: please confirm how it behaves in FIPS mode.
@@ -427,7 +427,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Keyfactor
 
-- No public PQC information found for EJBCA Enterprise (self-managed CA), EJBCA SaaS, Keyfactor PKI as a Service (PKIaaS), Keyfactor Control and Keyfactor Remote Access. Is PQC supported or planned, and from which release?
+- No public PQC information found for EJBCA Enterprise (self-managed CA), EJBCA Community (open source), EJBCA Enterprise and Community (older releases), EJBCA SaaS, Keyfactor PKI as a Service (PKIaaS), Bouncy Castle Java FIPS (BC-FJA), Bouncy Castle C# .NET FIPS (BC-FNA), Keyfactor Control and Keyfactor Remote Access. Is PQC supported or planned, and from which release?
 - EJBCA Enterprise (self-managed CA), Other: please confirm how it behaves in FIPS mode.
 - EJBCA Enterprise (self-managed CA), TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid and whether ML-KEM sets the session keys.
 - EJBCA Community (open source), Other: please confirm how it behaves in FIPS mode.
@@ -446,7 +446,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Lenovo
 
-- No public PQC information found for ThinkSystem servers, Lenovo XClarity software, ThinkAgile, ThinkSystem storage (SANtricity-based DE series), ThinkSystem storage networking (Brocade-based FC SAN switch) and ThinkSystem storage (ONTAP-based DM series, withdrawn). Is PQC supported or planned, and from which release?
+- No public PQC information found for ThinkSystem servers, Lenovo XClarity software, ThinkAgile, ThinkSystem storage (SANtricity-based DE series), ThinkSystem storage networking (Brocade-based FC SAN switch), ThinkSystem storage (ONTAP-based DM series, withdrawn) and ThinkSystem option (Fibre Channel adapter). Is PQC supported or planned, and from which release?
 - ThinkSystem option (Fibre Channel adapter), Root of trust: please confirm the first release that has it, whether it is on by default, how it behaves in FIPS mode, whether an update can change the algorithm and how installed gear gets it.
 - ThinkSystem option (Fibre Channel adapter), Other: please confirm the first release that has it, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm and how installed gear gets it.
 - ThinkSystem storage networking (Brocade-based FC SAN switch), Other: please confirm the first release that has it, which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm, whether ML-KEM sets the session keys and 2 more.
@@ -455,7 +455,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Microsoft
 
-- No public PQC information found for Windows crypto (CNG/SymCrypt), Windows Server, Windows crypto (client OS for Windows Server PQC), Azure Front Door, Azure Application Gateway, Azure Firewall, Azure VPN Gateway, Azure ExpressRoute, Azure Storage, Azure Backup, Azure Key Vault, Azure Key Vault Managed HSM and 13 more. Is PQC supported or planned, and from which release?
+- No public PQC information found for Windows crypto (CNG/SymCrypt), Windows Server, Windows crypto (client OS for Windows Server PQC), Azure Front Door, Azure Application Gateway, Azure Firewall, Azure VPN Gateway, Azure ExpressRoute, Azure Storage, Azure Backup, Azure Key Vault, Azure Key Vault Managed HSM and 16 more. Is PQC supported or planned, and from which release?
 - Windows crypto (CNG/SymCrypt), Other: please confirm how it behaves in FIPS mode, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
 - Windows Server, TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether ML-KEM sets the session keys, whether PQC runs in hardware or software, and its throughput cost and whether an update can change the algorithm.
 - Windows Server, Management plane: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
@@ -513,7 +513,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## NVIDIA
 
-- No public PQC information found for cuPQC SDK (cuPQC-Hash), BlueField DPU, ConnectX NIC, Spectrum Ethernet switches (Cumulus Linux), Quantum InfiniBand switches (NVOS), Quantum InfiniBand switches (ONYX), DGX systems, Quantum InfiniBand switches and Spectrum Ethernet switches. Is PQC supported or planned, and from which release?
+- No public PQC information found for cuPQC SDK (cuPQC-Hash), BlueField DPU, ConnectX NIC, Spectrum Ethernet switches (Cumulus Linux), Quantum InfiniBand switches (NVOS), Quantum InfiniBand switches (ONYX), DGX systems, cuPQC SDK (cuPQC-PK), Quantum InfiniBand switches and Spectrum Ethernet switches. Is PQC supported or planned, and from which release?
 - cuPQC SDK (cuPQC-PK), Other: please confirm how it behaves in FIPS mode, whether it runs hybrid and the first release that has it.
 - cuPQC SDK (OQS integration), TLS: please confirm the first release that has it, how it behaves in FIPS mode and whether it runs hybrid.
 - BlueField DPU (partner), IPsec / IKEv2: please confirm the first release that has it, which algorithms, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
@@ -527,6 +527,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## OpenSSH
 
+- No public PQC information found for OpenSSH ssh/sshd. Is PQC supported or planned, and from which release?
 - OpenSSH ssh/sshd, SSH: please confirm how it behaves in FIPS mode, which algorithms, whether it runs hybrid and whether it is on by default.
 
 ## OpenSSL
@@ -547,7 +548,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Palo Alto Networks
 
-- No public PQC information found for PAN-OS NGFW, PAN-OS hardware firewalls, Prisma SD-WAN, Strata Cloud Manager, NGFW cloud-delivered security services, Cortex XDR / XSIAM and Prisma Cloud. Is PQC supported or planned, and from which release?
+- No public PQC information found for PAN-OS NGFW, PAN-OS hardware firewalls, Prisma Access, Prisma SD-WAN, Strata Cloud Manager, NGFW cloud-delivered security services, Cortex XDR / XSIAM, Prisma Cloud, CN-Series and VM-Series. Is PQC supported or planned, and from which release?
 - PAN-OS NGFW, IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether PQC runs in hardware or software, and its throughput cost, the first release that has it, whether it is on by default, whether it runs hybrid and how installed gear gets it.
 - PAN-OS NGFW, TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - PAN-OS NGFW, Management plane: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
@@ -623,7 +624,7 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## SUSE
 
-- No public PQC information found for SUSE Linux Enterprise Server, SUSE Linux Enterprise High Performance (SLE HPC), SUSE Multi-Linux Manager (formerly SUSE Manager), Rancher Prime / SUSE Rancher Manager, SUSE Edge, SUSE Security (NeuVector) and SUSE Multi-Linux Support. Is PQC supported or planned, and from which release?
+- No public PQC information found for SUSE Linux Enterprise Server, SUSE Linux Enterprise High Performance (SLE HPC), SUSE Multi-Linux Manager (formerly SUSE Manager), Rancher Prime / SUSE Rancher Manager, SUSE Edge, SUSE Security (NeuVector), SUSE Multi-Linux Support and SUSE Linux Micro. Is PQC supported or planned, and from which release?
 - SUSE Linux Enterprise Server, TLS: please confirm whether it is on by default, how it behaves in FIPS mode and whether ML-KEM sets the session keys.
 - SUSE Linux Enterprise Server, SSH: please confirm how it behaves in FIPS mode.
 - SUSE Linux Enterprise Server, Other: please confirm whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid and whether ML-KEM sets the session keys.
@@ -639,11 +640,6 @@ For each vendor: the products where we found no public PQC information, details 
 - Cloud SWG (Web Security Service), TLS: please confirm how installed gear gets it.
 - Symantec CBX (XDR platform) with Cloud SWG Express, TLS: please confirm how installed gear gets it.
 - Symantec ZTNA, SSH: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid and whether ML-KEM sets the session keys.
-
-## Tanium
-
-- No public PQC information found for Tanium Platform, Tanium Comply, Tanium Discover, Tanium Patch, Tanium Deploy, Tanium Endpoint Management and Tanium Appliance. Is PQC supported or planned, and from which release?
-- Tanium Platform, TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
 
 ## Thales
 
@@ -758,10 +754,14 @@ For each vendor: the products where we found no public PQC information, details 
 
 ## Sectigo
 
-- No public PQC information found for Sectigo public TLS certificates (DV, OV, EV), Sectigo code signing certificates (OV, EV), Sectigo Cloud-Based Code Signing, Sectigo Quantum Labs / PQC Labs, Sectigo Certificate Manager (SCM) - Private CA, Sectigo IoT Manager, Sectigo Private PKI / PKI as a Service and Sectigo Quantum-Safe Certificate Toolkit (ISARA). Is PQC supported or planned, and from which release?
+- No public PQC information found for Sectigo Certificate Manager (SCM) - Private CA, Sectigo public TLS certificates (DV, OV, EV), Sectigo code signing certificates (OV, EV), Sectigo Cloud-Based Code Signing, Sectigo Quantum Labs / PQC Labs, Sectigo IoT Manager, Sectigo Private PKI / PKI as a Service and Sectigo Quantum-Safe Certificate Toolkit (ISARA). Is PQC supported or planned, and from which release?
 - Sectigo Certificate Manager (SCM) - Private CA, TLS: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Sectigo Certificate Manager (SCM) - Private CA, Other: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Sectigo Quantum Labs / PQC Labs, Other: please confirm the first release that has it, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm and how installed gear gets it.
+
+## Tanium
+
+- No public PQC information found for Tanium Platform, Tanium Comply, Tanium Discover, Tanium Patch, Tanium Deploy, Tanium Endpoint Management and Tanium Appliance. Is PQC supported or planned, and from which release?
 
 ## Trellix
 

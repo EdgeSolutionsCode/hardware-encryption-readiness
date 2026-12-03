@@ -88,7 +88,7 @@ AVAILABILITY = vocab(
     ("ga", "Generally available", "In a released, supported version."),
     ("preview", "Preview", "In a beta, preview, early-access or tech-preview release."),
     ("announced", "Announced", "A public statement of plans only. Put the date or target release in announced_date."),
-    ("not-supported", "Not supported", "The vendor states this product, model or generation will not get the feature. Name the models and cite the statement."),
+    ("not-supported", "Not supported", "Gear or a platform that cannot run the release that carries PQC, per the vendor's own statement or its end-of-life or end-of-sale notice. Name the models and cite the source. An older version that can update in place is none-found, and so is anything inferred from absence."),
     ("none-found", "None found", "Searched and found nothing public. This does not mean the vendor has no plan."),
 )
 NO_FEATURE = ("none-found", "not-supported")
@@ -132,17 +132,19 @@ UPGRADE_PATH = vocab(
     ("software-update", "Software update", "A software, OS or service update brings it."),
     ("firmware-update", "Firmware update", "A firmware update brings it to installed hardware."),
     ("replace-hardware", "New hardware needed", "Installed hardware will not get it; a newer model or generation is needed."),
-    ("end-of-life", "End of life", "The product or model is end-of-life or end-of-sale and will not get it."),
+    ("end-of-life", "End of life", "The product or model is end-of-life or end-of-sale and will not get it. "
+     "An older release of a product that is still supported is not end-of-life."),
     ("none-announced", "None announced", "The vendor has announced no way to get it."),
     ("unknown", "Unknown", "The sources do not say."),
 )
 NO_UPGRADE = ("replace-hardware", "end-of-life")
-# A not-supported row starts its notes with its basis. Anything inferred beyond
-# the vendor's own documents is none-found instead.
+# A not-supported row is gear or a platform that cannot run the release that carries
+# PQC. Its notes start with its basis and its upgrade_path is replace-hardware or
+# end-of-life. An older version that can update in place, or a row inferred from
+# absence (a model missing from a list, a blank table cell), is none-found instead.
 NOT_SUPPORTED_BASIS = (
     "Basis: the vendor states it.",
-    "Basis: the vendor's supported-models list for the PQC release leaves it out.",
-    "Basis: the vendor's end-of-support notice.",
+    "Basis: the vendor's end-of-life or end-of-sale notice.",
 )
 PQC_KEY_EXCHANGE = vocab(
     ("yes", "Post-quantum ready", "Session keys come from ML-KEM, alone or in a hybrid with a classical algorithm."),
@@ -608,8 +610,11 @@ def validate_row(where, row, vendor_name, problems):
     if availability in NO_FEATURE and path == "enable-setting":
         problems.add(where, "a %s row has nothing to turn on, so upgrade_path is not enable-setting" % availability)
     if availability == "not-supported" and not row["notes"].startswith(NOT_SUPPORTED_BASIS):
-        problems.add(where, "a not-supported row starts its notes with its basis, one of: %s Anything inferred beyond "
-                            "the vendor's documents is none-found." % " ".join(NOT_SUPPORTED_BASIS))
+        problems.add(where, "a not-supported row starts its notes with its basis, one of: %s Anything inferred from "
+                            "absence is none-found." % " ".join(NOT_SUPPORTED_BASIS))
+    if availability == "not-supported" and path not in NO_UPGRADE:
+        problems.add(where, "a not-supported row's upgrade_path is replace-hardware or end-of-life; an older version "
+                            "that can update in place is none-found, with software-update or none-announced")
     if availability == "announced" and path == "enable-setting":
         problems.add(where, "an announced feature is not released yet, so upgrade_path cannot be enable-setting")
 
@@ -688,8 +693,10 @@ def detection_rows(rows):
 
 
 def no_upgrade_rows(rows):
-    """Rows that installed gear cannot be upgraded to: hardware first, then end of life, then the rest."""
-    picked = [r for r in rows if r["availability"] == "not-supported" or r["upgrade_path"] in NO_UPGRADE]
+    """Rows that installed gear cannot be upgraded to: hardware first, then end of life, then the rest.
+    A release that already has PQC is left out even when it is end of life."""
+    picked = [r for r in rows if r["availability"] == "not-supported" or (
+        r["upgrade_path"] in NO_UPGRADE and not (r["upgrade_path"] == "end-of-life" and has_pqc_feature(r)))]
     rank = {"replace-hardware": 0, "end-of-life": 1}
     return sorted(picked, key=lambda r: rank.get(r["upgrade_path"], 2))
 
@@ -952,8 +959,7 @@ def row_links(row, prefix=""):
     return " · ".join(links)
 
 
-BASIS_PHRASES = ("the vendor's own documentation", "the vendor's supported-models list for the PQC release",
-                 "the vendor's end-of-support notice")
+BASIS_PHRASES = ("the vendor's own statement", "the vendor's end-of-life or end-of-sale notice")
 
 
 def no_upgrade_line(row):

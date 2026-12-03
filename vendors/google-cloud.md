@@ -134,10 +134,6 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
   Notes: Google's March 4, 2026 post says OpenTitan is shipping in commercially available Chromebooks and is the first commercially available open-source root of trust with SLH-DSA PQC secure boot. It says bring-up to deploy OpenTitan in Google's data centers is underway and expected later in 2026; the post does not name Google Cloud products. Hash-based, so not exposed to a lattice break. The post does not say whether first-generation silicon can change its algorithm after manufacture.
   [Source, vendor announcement](https://opensource.googleblog.com/2026/03/opentitan-shipping-in-production.html)
 
-## Can't be upgraded
-
-- **Cloud Load Balancing (Load balancer to backend (backend service TLS))**: Not supported, per the vendor's own documentation. Assume load balancer to backend HTTPS uses classical key exchange; protect backend hops with a private path or a PQC-capable tunnel of your own. [Source, vendor docs](https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls)
-
 ## Detection tooling
 
 These find where older cryptography is in use. They do not add PQC protection.
@@ -155,6 +151,7 @@ These find where older cryptography is in use. They do not add PQC protection.
 We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
 
 - **Cloud KMS (Hybrid classical + PQC signatures)**: The digital signatures page says that because there is no standard for hybridizing post-quantum and classical signatures, only the standalone implementations are supported. The October 30, 2025 blog says Google is not yet offering a native API for combined signatures. [Source, vendor docs](https://docs.cloud.google.com/kms/docs/digital-signatures) · [Announcement](https://cloud.google.com/blog/products/identity-security/how-were-helping-customers-prepare-for-a-quantum-safe-future)
+- **Cloud Load Balancing (Load balancer to backend (backend service TLS))**: The vendor says post-quantum key exchange is supported only for frontend TLS, between the client and the load balancer. The post-quantum TLS page says post-quantum key exchange is supported only for frontend TLS connections, that is, between the client and the load balancer. Google documents no post-quantum key exchange from the load balancer to backends. Key exchange: not post-quantum ready. [Source, vendor docs](https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls)
 - **Cloud Load Balancing (Passthrough Network Load Balancers)**: The post-quantum TLS page lists seven supported load balancer types (global and classic Application, regional external Application, cross-region and regional internal Application, global external and classic proxy Network). Passthrough Network Load Balancers are not on the list. [Source, vendor docs](https://docs.cloud.google.com/load-balancing/docs/post-quantum-tls)
 - **Cloud CDN (Cloud CDN)**: The Cloud CDN release notes have no post-quantum entry (the closest are TLS 1.3 entries from April 9, 2020 and February 18, 2025). The load balancer post-quantum page does not mention Cloud CDN, so whether CDN-served traffic through an external Application Load Balancer negotiates X25519MLKEM768 is not documented. [Source, vendor docs](https://docs.cloud.google.com/cdn/docs/release-notes)
 - **Cloud Armor (Cloud Armor)**: The Cloud Armor release notes have no post-quantum entry. Cloud Armor policies attach to the load balancer, whose frontend TLS is covered above, but Google does not document any Cloud Armor PQC behavior. [Source, vendor docs](https://docs.cloud.google.com/armor/docs/release-notes)

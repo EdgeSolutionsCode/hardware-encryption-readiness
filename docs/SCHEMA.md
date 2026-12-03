@@ -67,7 +67,7 @@ The header is these 29 columns in this order. The first 27 are the collector for
 
 - Every vocabulary column holds one of the values listed at the end of this file.
 - A row with no PQC feature (none found, not supported, or detection tooling) writes `n/a` in `algorithm_family`, `hybrid`, `crypto_agility`, `fips_interaction` and `implementation`, and lists no `pqc_algorithms`. A row with a feature writes `unknown`, not `n/a`, when the sources do not say.
-- A not-supported row starts its `notes` with one of three sentences: "Basis: the vendor states it.", "Basis: the vendor's supported-models list for the PQC release leaves it out." or "Basis: the vendor's end-of-support notice." Anything inferred beyond the vendor's own documents is `none-found`, with the reasoning kept in `notes`.
+- A not-supported row is gear or a platform that cannot run the release that carries PQC. Its `notes` start with one of two sentences, "Basis: the vendor states it." or "Basis: the vendor's end-of-life or end-of-sale notice.", and its `upgrade_path` is `replace-hardware` or `end-of-life`. An older version on gear that can update in place is `none-found` with `upgrade_path` `software-update`. A row inferred from absence, such as a model missing from a compatibility list or a blank table cell, is `none-found`, with a note saying so.
 - `pqc_key_exchange` is `yes` only when `pqc_algorithms` names ML-KEM, alone or in a hybrid. A row whose post-quantum key exchange is a draft Kyber group or another KEM, such as sntrup761x25519, is `non-standard-pqc`, and its `customer_action` says the key exchange is not ML-KEM. A generally available or preview row that names ML-KEM is never `no`.
 - A hybrid name in `pqc_algorithms`, such as `X25519MLKEM768`, means `hybrid` is `yes`.
 - A generally available, preview, announced or not-supported row needs a public source, unless a vendor or partner confirmed it in a public issue (`partner_confirmed`).
@@ -81,7 +81,7 @@ The header is these 29 columns in this order. The first 27 are the collector for
 
 - **Vendor status** comes from the rows. Shipping in part: at least one generally available PQC feature, not counting detection tooling. Planned or in preview: no generally available feature, but a preview or an announcement. Detection tooling only: tools that find classical cryptography, with no PQC in the vendor's own products. No public position found: none of these.
 - **Post-quantum ready** counts rows with `pqc_key_exchange` `yes`. **Not post-quantum ready** counts rows with `no` or `non-standard-pqc`: classical key exchange, or a post-quantum key exchange that is not ML-KEM.
-- **Can't be upgraded** counts not-supported rows plus rows whose `upgrade_path` is `replace-hardware` or `end-of-life`.
+- **Can't be upgraded** counts not-supported rows plus rows whose `upgrade_path` is `replace-hardware` or `end-of-life`, leaving out a release that already has a PQC feature and is only end of life.
 
 ## Vocabularies
 
@@ -132,7 +132,7 @@ Generated from `tools/build.py`. To add a value, change it there and run the bui
 | `ga` | Generally available | In a released, supported version. |
 | `preview` | Preview | In a beta, preview, early-access or tech-preview release. |
 | `announced` | Announced | A public statement of plans only. Put the date or target release in announced_date. |
-| `not-supported` | Not supported | The vendor states this product, model or generation will not get the feature. Name the models and cite the statement. |
+| `not-supported` | Not supported | Gear or a platform that cannot run the release that carries PQC, per the vendor's own statement or its end-of-life or end-of-sale notice. Name the models and cite the source. An older version that can update in place is none-found, and so is anything inferred from absence. |
 | `none-found` | None found | Searched and found nothing public. This does not mean the vendor has no plan. |
 
 ### source_access
@@ -192,7 +192,7 @@ Generated from `tools/build.py`. To add a value, change it there and run the bui
 | `software-update` | Software update | A software, OS or service update brings it. |
 | `firmware-update` | Firmware update | A firmware update brings it to installed hardware. |
 | `replace-hardware` | New hardware needed | Installed hardware will not get it; a newer model or generation is needed. |
-| `end-of-life` | End of life | The product or model is end-of-life or end-of-sale and will not get it. |
+| `end-of-life` | End of life | The product or model is end-of-life or end-of-sale and will not get it. An older release of a product that is still supported is not end-of-life. |
 | `none-announced` | None announced | The vendor has announced no way to get it. |
 | `unknown` | Unknown | The sources do not say. |
 
