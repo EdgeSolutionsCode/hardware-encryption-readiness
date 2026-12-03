@@ -9,6 +9,7 @@ Most of these dates bind federal agencies, federal contractors and national secu
 | Date | What happens | Who it binds | Source |
 |---|---|---|---|
 | January 1, 2027 | CNSA 2.0 algorithms required in all new national security system acquisitions | National security systems and their vendors | [NSA FAQ](#sources) |
+| January 2, 2030 | Agencies required to support TLS 1.3 | Federal agencies | [NIST IR 8547](#sources), citing OMB M-26-15 |
 | December 31, 2030 | Federal high value assets and high impact systems use post-quantum cryptography (PQC) for key establishment | Federal civilian agencies | [EO 14412](#sources) |
 | December 31, 2030 | National security system equipment that cannot support CNSA 2.0 must be phased out, unless excepted | National security systems | [NSA FAQ](#sources) |
 | December 31, 2030 | Proposed FAR requirement for covered contractors to comply with NIST FIPS, including PQC algorithms | Federal contractors, once a rule is final | [EO 14412](#sources) |
