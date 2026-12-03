@@ -48,7 +48,7 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 <!-- BEGIN GENERATED: part-numbers -->
 | Vendor | Models | Part numbers and models | Update | Replace | Unknown |
 |---|---|---|---|---|---|
-| [Fortinet](vendors/fortinet-part-numbers.md) | 240 | 380 | 160 | 75 | 5 |
+| [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
 
 Update, Replace and Unknown count models.
 <!-- END GENERATED: part-numbers -->

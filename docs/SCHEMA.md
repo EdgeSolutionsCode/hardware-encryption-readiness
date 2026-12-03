@@ -160,7 +160,7 @@ For each part number, the build finds its model's release rows and the vendor-fi
 
 - **Update:** a general release whose list names the model adds an ML-KEM key exchange. The answer gives the first such release for that model, which can be later than the vendor's first release with the feature, and the feature's source. A special build counts only for a model no general release lists, and the answer says so.
 - **Replace:** the model's newest general release is older than the vendor's first release with an ML-KEM key exchange. A supported-model list is the vendor's own statement of the models a release runs on; the answer gives the newest release and, where public, the end-of-support date. Otherwise it links the lifecycle page and names its gate.
-- **Unknown:** no general release lists the model, or the vendor has no released ML-KEM key exchange for its product line.
+- **Unknown:** no general release lists the model, or the vendor has no released ML-KEM key exchange for its product line. When the vendor has announced PQC for the product line, or has it in preview, the answer names that row and links its source.
 
 `tools/match_inventory.py` uses these answers for an inventory line whose part number or model is in a catalog, and then compares the line's version with the answer's release.
 

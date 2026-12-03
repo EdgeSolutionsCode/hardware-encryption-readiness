@@ -1564,7 +1564,7 @@ def reached_features(features, rows):
     return found
 
 
-def answer_part(part, rels, features, limits, vendor_name):
+def answer_part(part, rels, features, limits, vendor_name, planned=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier."""
     out = OrderedDict((c, "") for c in PARTS_COLUMNS)
@@ -1576,8 +1576,9 @@ def answer_part(part, rels, features, limits, vendor_name):
                 "Catalog source": part["source_url"], "Lifecycle source": part["lifecycle_url"]})
     general = [r for r in rels if r["build"] == "general"]
     special = [r for r in rels if r["build"] == "special"]
-    software = rels[0]["software"] if rels else ""
     newest = max(general or special, key=lambda r: version_key(r["last_release"])) if rels else None
+    # A model can run more than one software line (FortiAP and FortiAP-W2): name the line of the row in hand.
+    software = newest["software"] if newest else ""
     lines = {r["product_line"] for r in rels}
     features = [f for f in features if f["product_line"] in lines]
     if newest:
@@ -1597,6 +1598,7 @@ def answer_part(part, rels, features, limits, vendor_name):
     kem_special = [x for x in reached_special if x[1]["pqc_key_exchange"] == "yes"]
     if kem or kem_special:
         version, f, rel_row = (kem or kem_special)[0]
+        software = rel_row["software"]
         out["_feature"] = f
         area = label(FEATURE_AREA, f["feature_area"])
         state = {"opt-in": " It is opt-in: turn it on after the update.", "on": " It is on by default."}
@@ -1618,7 +1620,8 @@ def answer_part(part, rels, features, limits, vendor_name):
                    "list names this model is %s %s." % (software, f["min_version"], area, software, version))
             prefix = "This model needs %s %s or later. " % (software, version)
         if kem and kem_special and version_key(kem_special[0][0]) < version_key(version):
-            why += " The vendor also lists this model for a special build of %s %s." % (software, kem_special[0][0])
+            why += " The vendor also lists this model for a special build of %s %s." % (
+                kem_special[0][2]["software"], kem_special[0][0])
         out["Why"] = why + state.get(f["default_state"], "")
         out["What to do"] = prefix + f["customer_action"]
         return out
@@ -1652,6 +1655,11 @@ def answer_part(part, rels, features, limits, vendor_name):
         out["Why"] = "%s has no generally available ML-KEM key exchange for %s yet." % (
             vendor_name, name_list(unique(r["product_line"] for r in rels)))
         out["What to do"] = "Watch the vendor page; ask the vendor for a release and date."
+        planned = [f for f in planned if f["product_line"] in lines]
+        if planned:
+            out["Why"] += " Announced or in preview: %s." % name_list(
+                unique(f["model_or_series"] or f["product_line"] for f in planned))
+            out["PQC source"] = planned[0]["source_url"]
     return out
 
 
@@ -1677,8 +1685,9 @@ def part_answers(registry, data, catalog, releases):
             features = [r for r in general + mine if r["availability"] == "ga" and has_pqc_feature(r)
                         and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
+            planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"]))
+                                   registry[slug]["vendor"], planned))
     return out
 
 
