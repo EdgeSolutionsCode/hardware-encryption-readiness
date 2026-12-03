@@ -50,9 +50,12 @@ Part numbers come from the vendor's datasheets; a model with no public part numb
 |---|---|---|---|---|---|
 | [Check Point](vendors/check-point-part-numbers.md) | 78 | 231 | 55 | 14 | 9 |
 | [Cisco](vendors/cisco-part-numbers.md) | 52 | 225 |  |  | 52 |
+| [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |
+| [Thales](vendors/thales-part-numbers.md) | 38 | 56 | 22 |  | 16 |
+| [Utimaco](vendors/utimaco-part-numbers.md) | 14 | 14 |  |  | 14 |
 
 Update, Replace and Unknown count models.
 <!-- END GENERATED: part-numbers -->

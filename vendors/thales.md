@@ -6,6 +6,8 @@ Category: Key management. Scope: Thales Luna HSMs, CipherTrust Manager and High 
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/thales.csv](../data/vendors/thales.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Thales part numbers](thales-part-numbers.md).
+
 ## Available now
 
 ### Luna Network HSM 7

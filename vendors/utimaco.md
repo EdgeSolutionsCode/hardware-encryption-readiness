@@ -6,6 +6,8 @@ Category: Key management.
 
 Last checked December 3, 2026. Vendors change PQC support often, so the vendor's own documentation wins over this page. Generated from [data/vendors/utimaco.csv](../data/vendors/utimaco.csv); questions still open for the vendor are in [GAPS.md](../GAPS.md).
 
+Checking a specific model or part number? See [Utimaco part numbers](utimaco-part-numbers.md).
+
 ## Available now
 
 ### u.trust General Purpose HSM Se-Series
