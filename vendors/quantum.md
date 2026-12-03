@@ -12,13 +12,13 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Other**. Announced (October 28, 2025). Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. How to get it: not stated.
   What to do: No public PQC support or ship date; ask Quantum which products and releases will get post-quantum encryption, and do not assume any Quantum product has it today.
-  **Claim check:** Release says "post-quantum-ready AI infrastructure" and "post-quantum secure" but names no key-exchange algorithm or Quantum product, and it announces an MOU with demos planned for 2026, so nothing is available to deploy.
-  Notes: Memorandum of understanding (MOU) with Entanglement, Inc. (press release dated October 28, 2025) to integrate post-quantum encryption into Quantum's storage solutions. No product, algorithm, version or standard is named. Demonstrations and integrated post-quantum encryption capabilities are planned for 2026; no 2026 demo or release announcement was found as of the checked date. Entanglement describes itself as a quantum-inspired AI and advanced-computing company; the release gives no technical detail on its encryption.
+  **Claim check:** Quantum's release says "post-quantum-ready AI infrastructure" and "post-quantum secure". It names no key-exchange algorithm or Quantum product, and it announces an MOU with demos planned for 2026.
+  Notes: Memorandum of understanding (MOU) with Entanglement, Inc. (press release dated October 28, 2025) to integrate post-quantum encryption into Quantum's storage solutions. No product, algorithm, version or standard is named. Demonstrations and integrated post-quantum encryption capabilities are planned for 2026; no 2026 demo or release announcement was found. Entanglement describes itself as a quantum-inspired AI and advanced-computing company; the release gives no technical detail on its encryption.
   [Source, vendor announcement](https://investors.quantum.com/news-events/press-releases/detail/240/quantum-and-entanglement-forge-strategic-partnership-to)
 
 ## Nothing found
 
-We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
+No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
 - **Scalar tape libraries (Scalar i3, i6, i6H)**: Release notes for 350G.GS131 (June 2026) say browsers or applications connecting over https must support TLS v1.2 or higher. No post-quantum or hybrid key exchange is mentioned. Release notes list a Tenable Nessus scan but no crypto changes. [Source, vendor docs](https://downloads.quantum.com/firmware/i3-i6/350G/6-68531-46_RevA_Scalar_i3_i6_i6H_350G.GS131_Release_Notes.pdf)
 - **Scalar tape libraries (Scalar i3, i6, i6H)**: Release notes default-settings table lists Network Connectivity / SSH as Disabled. No post-quantum SSH key exchange or host-key algorithm is mentioned. [Source, vendor docs](https://downloads.quantum.com/firmware/i3-i6/350G/6-68531-46_RevA_Scalar_i3_i6_i6H_350G.GS131_Release_Notes.pdf)

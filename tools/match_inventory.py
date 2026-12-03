@@ -48,7 +48,7 @@ FIELDS = {
 # Names people use for a vendor that differ from the registry name.
 VENDOR_ALIASES = {
     "hewlettpackardenterprise": ["hpe"], "aruba": ["hpe"], "arubanetworks": ["hpe"], "hpearuba": ["hpe"],
-    "hp": ["hp-inc"], "hewlettpackard": ["hp-inc", "hpe"],
+    "hewlettpackard": ["hpe"],
     "vmware": ["broadcom"], "brocade": ["broadcom"], "emulex": ["broadcom"],
     "veritas": ["cohesity", "arctera"], "netbackup": ["cohesity"], "backupexec": ["arctera"],
     "purestorage": ["everpure"], "pure": ["everpure"],

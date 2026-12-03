@@ -141,7 +141,7 @@ For each vendor: the products with no public PQC information found, details behi
 ## Cohesity
 
 - No public PQC information found for NetBackup, NetBackup Appliance, NetBackup Flex, Cohesity Helios, Cohesity Data Cloud, Cohesity FortKnox, Cohesity appliances, Cohesity platform (FIPS modules), Veritas Backup Exec (now Arctera), Veritas Enterprise Vault (data compliance, now Arctera), Veritas Alta, NetBackup IT Analytics (formerly Veritas APTARE IT Analytics) and 11 more. Is PQC supported or planned, and from which release?
-- NetBackup, Backup transport: please confirm the first release that has it, whether PQC runs in hardware or software, and its throughput cost, which algorithms, how it behaves in FIPS mode and whether ML-KEM sets the session keys.
+- NetBackup, Backup transport: please confirm the first release that has it, whether PQC runs in hardware or software, and its throughput cost, which algorithms and whether ML-KEM sets the session keys.
 - Cohesity DataProtect, TLS: please confirm a target release or date and how installed gear gets it.
 - Cohesity platform (company strategy), Other: please confirm how installed gear gets it.
 - NetBackup use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?

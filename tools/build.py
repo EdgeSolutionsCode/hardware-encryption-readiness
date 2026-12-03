@@ -9,7 +9,7 @@ Standard library only; Python 3.8 or later.
                                              including the vendor pages in vendors/
     python3 tools/build.py check             validate, then fail if a generated file is stale
     python3 tools/build.py gaps SLUG         print one vendor's open questions
-    python3 tools/build.py import FILE...    convert collector CSVs into vendor files
+    python3 tools/build.py import FILE...    convert import CSVs into vendor files
 
 Contributors edit data/vendors/<slug>.csv and run validate. Maintainers run build
 after merging. Field rules: docs/SCHEMA.md. Collection steps: docs/COLLECTING.md.
@@ -18,6 +18,7 @@ after merging. Field rules: docs/SCHEMA.md. Collection steps: docs/COLLECTING.md
 import argparse
 import csv
 import datetime
+import hashlib
 import io
 import re
 import sys
@@ -34,9 +35,9 @@ GAPS_MD = ROOT / "GAPS.md"
 PAGES_DIR = ROOT / "vendors"
 SCHEMA_MD = ROOT / "docs" / "SCHEMA.md"
 
-# Columns of a vendor file. The first 27 are the collector format; the last two
+# Columns of a vendor file. The first 27 are the import format; the last two
 # are filled in the repo (pqc_algorithms by import or by hand). Import matches
-# collector files by header name, so their column order does not matter.
+# import files by header name, so their column order does not matter.
 COLUMNS = [
     "vendor", "product_line", "model_or_series", "part_number", "hardware_generation",
     "min_version", "feature_area", "algorithms", "default_state", "fips_interaction",
@@ -89,7 +90,7 @@ AVAILABILITY = vocab(
     ("preview", "Preview", "In a beta, preview, early-access or tech-preview release."),
     ("announced", "Announced", "A public statement of plans only. Put the date or target release in announced_date."),
     ("not-supported", "Not supported", "Gear or a platform that cannot run the release that carries PQC, per the vendor's own statement or its end-of-life or end-of-sale notice. Name the models and cite the source. An older version that can update in place is none-found, and so is anything inferred from absence."),
-    ("none-found", "None found", "Searched and found nothing public. This does not mean the vendor has no plan."),
+    ("none-found", "None found", "No public statement was found. This does not mean the vendor has no plan."),
 )
 NO_FEATURE = ("none-found", "not-supported")
 SOURCE_ACCESS = vocab(
@@ -285,22 +286,87 @@ URL_RE = re.compile(r"^https?://[^\s/$.?#][^\s]*$")
 PARTNER_RE = re.compile(r"^(?P<org>[^;]+); (?P<role>[^;]+); (?P<date>\d{4}-\d{2}-\d{2}); (?P<issue>https://\S+)$")
 PRICE_RE = re.compile(r"[$€£¥]\s?\d|\b(?:USD|EUR|GBP)\s?\d", re.I)
 LEAK_PHRASES = ("company confidential", "strictly confidential", "confidential and proprietary",
-                "internal use only", "do not distribute", "not for distribution", "under nda:",
-                "partner tier", "deal registration", "edge solutions", "edge-solutions")
-# Research notes and internal process never reach the public files; these words mark them. Matched as whole
-# words, case-insensitive, in every data value with its URLs left out, and in the README, docs, generated
-# pages and GitHub templates.
-PROCESS_RE = re.compile(
-    r"\b(?:architect|coordinator|herdr|unverified-fetch|per the brief|the brief says|partner list|round[- ][1-9]|"
-    r"this round|addendum|t-00\d\d|webfetch|firecrawl|playwright|fetch tool|as scraped|research host|"
-    r"http [1-5]\d\d|(?:returned|returns) (?:an? )?(?:http )?[45]\d\d|I've|I'd|I'm|"
-    r"I (?:could|couldn't|found|opened|checked|searched|read|tried|fetched|saw|did|didn't|treat|think|believe|"
-    r"marked|used|got|confirmed|looked))\b", re.I)
-# Vendor document titles that contain one of those words.
+                "internal use only", "do not distribute", "not for distribution", "under nda:")
+# Names and phrases that never appear in a public file. Each is stored as the first 16 hex digits of the
+# SHA-256 of the lowercased phrase (one to three words), so this list does not publish them.
+BLOCKED_PHRASES = frozenset((
+    "78193ef266c1e3c2", "f2e40fc1edb72ee9", "bf24385098410391", "4adbc04d486a9a51", "eeb42dbc4cb728cd",
+    "adeb6947975a1160", "b2a8da1e1bfadc73", "f78a05cdbf45fd86", "04fa65e837bde216", "16ed7009025b1583",
+    "55db4960be00f0c4", "a625159d18da5718", "7813670ff886c2f9", "9fbc2f5bed66bad3", "0ebfb5930f5fd720",
+    "dcb638cc2e546207", "a286a4f91749cdf5", "c81e6659fd0ec9f4", "bf83c5d97e9024ca", "fe9a4c74d6c64b47",
+    "f048d3a1db7ae4e1",
+))
+WORD_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+DATE_WORDS = (r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|"
+              r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? \d|20\d\d-\d\d-\d\d|\d{1,2}/\d{1,2}/20\d\d)")
+# A public file states what a source says, never how a page was found, opened or read. Each class below is
+# matched case-insensitively outside URLs and quotations. "everywhere" classes also apply to the README,
+# docs, generated pages and GitHub templates; "data" classes apply to the data values only.
+RESEARCH_CLASSES = (
+    ("page retrieval", "everywhere", re.compile(
+        r"\b(?:web ?fetch|firecrawl|playwright|headless|wget|scrap(?:e|ed|er|ers|ing)|crawl(?:ed|er|ers|ing)|"
+        r"(?:un)?fetch(?:ed|es|ing|able)?)\b"
+        r"|\b(?:bot|browser|cloudflare|captcha|waf|javascript|js) (?:challenge|check|checks|wall|interstitial|block|blocks|"
+        r"blocked|blocking)\b"
+        r"|\b(?:javascript|script|client)[- ](?:rendered|only)\b|\bsite shell\b|\bresearch (?:host|machine|tool|tools)\b"
+        r"|\bautomated (?:clients?|access|requests?|retrieval|browsers?|readers?)\b"
+        r"|\b(?:could not|couldn't|cannot|can't|did not|didn't|would not|wouldn't) (?:be )?(?:open|opened|load|loaded|"
+        r"render|rendered|retrieve|retrieved)\b"
+        r"|\b(?:could not|couldn't|cannot|can't) be (?:read|accessed)\b"
+        r"|\b(?:was|were|is|are|be|been|not) (?:not )?(?:readable|retrievable)\b|\btimed out\b|\bdid not respond\b"
+        r"|\b(?:returned|returns|showed|shows|gave|gives) no (?:readable )?(?:content|text|body)\b"
+        r"|\bdid not return (?:readable )?(?:content|text)\b", re.I)),
+    ("search-engine evidence", "everywhere", re.compile(
+        r"\bsearch(?:ed|es|ing)?\b|\bsnippets?\b|\bexcerpts?\b", re.I)),
+    ("research log", "data", re.compile(
+        r"\b(?:re-?)?opened\b|\b(?:re-?)?checked\b|\bre-?(?:read|verified)\b"
+        r"|\b(?:was|were|been|being|page|pages|source|sources|document|documents|nothing|copy|guide|guides|PDF|PDFs) read\b"
+        r"|(?<!do )(?<!Do )\bnot read\b|\bread (?:on|in full|at|from|by|via|again)\b|\(read\b"
+        r"|\b(?:confirmed|verified|seen|viewed|accessed|retrieved|reviewed)(?: again)? (?:on|in) (?:the )?(?:page|site)\b"
+        r"|\b(?:confirmed|verified|read|accessed|viewed|retrieved|reviewed)(?: again)? (?:on )?" + DATE_WORDS +
+        r"|\bnothing (?:found|read)\b|\bfound nothing\b|\bnot (?:signed in|citable)\b|\bper (?:the )?rules\b"
+        r"|\bcharacters (?:of|were)\b|\b(?:this|that|same|next|earlier|later|previous) (?:session|pass|sweep)\b"
+        r"|\bseen (?:only )?in\b|\bnot (?:individually|separately) (?:opened|read|checked)\b"
+        r"|\bprobed\b|\b(?:was|were) not tested\b|(?:^|[.;]\s+)not tested\b"
+        r"|\bsitemaps?\b|\bscanned (?:all|every|\d)|\b(?:docs?|pages|sources|documents|sites?|URLs?) scanned\b"
+        r"|\bgrep(?:ped|ping|s)?\b|\b(?:zero|no) hits\b|\bno matches\b|\blooked (?:at|for|through|up)\b"
+        r"|\btext-extract\w*|\b(?:text|PDF) extraction\b|\bextracted (?:page )?text\b|\btext (?:was|were) extracted\b"
+        r"|\bdownloaded (?:PDF|copy|file)\b", re.I)),
+    ("first person", "data", re.compile(r"\b(?:[Ww]e|[Oo]urs?|us)\b")),
+    ("process marker", "everywhere", re.compile(
+        r"\bround[- ][1-9]\b|\bthis round\b|\baddendum\b|\bwording (?:note|check)s?\b", re.I)),
+    ("status code", "everywhere", re.compile(
+        r"\bhttp (?:status |error |code )?[1-5]\d\d\b|\b(?:returned|returns|return|gave|gives|got|showed|shows) (?:an? )?(?:http )?[45]\d\d\b"
+        r"|\b[45]\d\d (?:error|response|status|redirect)\b|\berror [45]\d\d\b", re.I)),
+    ("first person", "everywhere", re.compile(
+        r"\bI(?:'m|'ve|'d|'ll)\b|\b(?:my|me|mine|myself)\b|\b(?:is|are) ours\b"
+        r"|\b(?:I|[Ww]e) (?:could|couldn't|can't|cannot|found|opened|checked|searched|read|tried|fetched|saw|did|"
+        r"didn't|treat|treated|think|believe|marked|used|got|confirmed|looked|infer|inferred|assume|assumed|counted|"
+        r"left|kept|recorded|graded|chose|picked|took|wrote|added|removed)\b"
+        r"|\b[Oo]ur (?:inference|assessment|reading|check|checks|view|judgment|interpretation|search|searches|"
+        r"research|count|grade|grading)\b")),
+    ("work item id", "everywhere", re.compile(r"\b[a-z]-0\d{3}\b")),
+)
+COLUMN_NAME_RE = re.compile(r"\bgate URL\b|\b(?:%s)\b" % "|".join(c for c in COLUMNS if "_" in c))
+QUOTE_RE = re.compile(r"\"[^\"]*\"|(?<![\w'])'[^']+'(?![\w'])")
+# A claim check quotes the claim and the vendor's documentation, then stops: no conclusion, instruction,
+# ruling or judgment outside the quotes.
+CLAIM_VERDICT_RE = re.compile(
+    r"[,;:]\s*so\b|\b(?:therefore|thus|hence)\b|\bwhich means\b"
+    r"|\b(?:do not|don't|never|should not|shouldn't) (?:read|assume|treat|rely|count|take|expect|consider|interpret)\b"
+    r"|\b(?:treat|read|count|take|consider|interpret|regard) (?:it|this|them|that|these|those|availability|support)"
+    r"(?: \w+)? as\b|\bshould (?:not )?be (?:read|treated|taken|counted|considered)\b"
+    r"|\b(?:this|it|that|which) is (?:only |just )?(?:a|an) (?:\w+ ){0,2}(?:statement|wording|claim|direction|plan|"
+    r"roadmap|status|label|promise|goal|intent)\b"
+    r"|,\s*not (?:a|an|the|verified|evidence|proof|availability|support|shipping|by)\b|\bis not (?:a|an|evidence|proof)\b"
+    r"|\bnot evidence\b|\b(?:overstat\w*|imply|implies|implying|markets|marketing|real feature|does nothing|"
+    r"mitigates nothing|protects? no|neutraliz\w*|only means|only holds|lags?|misleading|exaggerat\w*|hype|vague|"
+    r"stale|useless|pitch|gloss\w*|merely|unproven)\b", re.I)
+# Vendor names and titles that one of the classes above would match.
 PROCESS_ALLOWED = ("Information Security Addendum",)
-TEXT_URL_RE = re.compile(r"https?://\S+")
+TEXT_URL_RE = re.compile(r"https?://\S+|\b[\w.-]+\.(?:com|net|org|io|gov|edu|co|de|jp|uk)/\S*")
 PUBLIC_DOCS = ("README.md", "CONTRIBUTING.md", "GAPS.md", "docs", "vendors", ".github")
-MAINTAINER_LINE = "Maintained by Edge Solutions."
+MAINTAINER_RE = re.compile(r"^Maintained by [A-Z][A-Za-z ]+\.")
 EARLIEST_CHECK = datetime.date(2024, 1, 1)
 
 
@@ -492,24 +558,45 @@ def canonical_tokens(tokens):
 
 # ------------------------------------------------------------- validation
 
-def check_text(where, column, value, problems):
+def check_text(where, column, value, problems, data=True):
     if PRICE_RE.search(value):
         problems.add(where, "%s looks like it holds a price; prices never go in this repo" % column)
     lowered = value.lower()
     for phrase in LEAK_PHRASES:
         if phrase in lowered:
             problems.add(where, "%s contains %r; only public facts go in this repo" % (column, phrase))
-    for word in process_words(value):
-        problems.add(where, "%s contains %r, a research or process note; state the public fact instead"
-                     % (column, word))
+    for label, word in research_notes(value, data=data, claim_check=(column == "claim_check")):
+        problems.add(where, "%s contains %r (%s); state the public fact instead" % (column, word, label))
 
 
-def process_words(text):
-    """The research or process markers in text, with URLs and vendor document titles left out."""
+def blocked_phrases(text):
+    """The phrases in text that BLOCKED_PHRASES lists."""
+    words = WORD_RE.findall(text.lower())
+    found = set()
+    for size in (1, 2, 3):
+        for i in range(len(words) - size + 1):
+            phrase = " ".join(words[i:i + size])
+            if hashlib.sha256(phrase.encode()).hexdigest()[:16] in BLOCKED_PHRASES:
+                found.add(phrase)
+    return found
+
+
+def research_notes(text, data=True, claim_check=False):
+    """(class, matched text) for each research note or internal name in text. URLs, vendor titles and, for
+    the research classes, quotations are left out."""
     text = TEXT_URL_RE.sub(" ", text)
     for title in PROCESS_ALLOWED:
         text = text.replace(title, " ")
-    return sorted({m.group(0) for m in PROCESS_RE.finditer(text)})
+    found = {("internal name", phrase) for phrase in blocked_phrases(text)}
+    unquoted = QUOTE_RE.sub(" ", text)
+    for label, scope, pattern in RESEARCH_CLASSES:
+        if data or scope == "everywhere":
+            found |= {(label, m.group(0)) for m in pattern.finditer(unquoted)}
+    if data:
+        found |= {("column name in prose", m.group(0)) for m in COLUMN_NAME_RE.finditer(text)}
+    if claim_check:
+        found |= {("verdict in a claim check", m.group(0)) for m in CLAIM_VERDICT_RE.finditer(unquoted)}
+    return sorted(found)
 
 
 def check_docs(problems):
@@ -523,10 +610,11 @@ def check_docs(problems):
             paths.append(path)
     for path in paths:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            line = MAINTAINER_RE.sub(" ", line)
             where = "%s:%d" % (rel(path), number)
-            for word in process_words(line):
-                problems.add(where, "contains %r, a research or process note" % word)
-            lowered = line.replace(MAINTAINER_LINE, " ").lower()
+            for label, word in research_notes(line, data=False):
+                problems.add(where, "contains %r (%s)" % (word, label))
+            lowered = line.lower()
             for phrase in LEAK_PHRASES:
                 if phrase in lowered:
                     problems.add(where, "contains %r; only public facts go in this repo" % phrase)
@@ -1129,7 +1217,7 @@ def vendor_page(slug, entry, rows):
     nothing = [r for r in rows if r["availability"] == "none-found" and r not in blocked]
     if nothing:
         out += ["## Nothing found", "",
-                "We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.", ""]
+                "No public PQC statement was found for these vendors. That does not mean the vendor has no plan.", ""]
         out += [nothing_line(r) for r in nothing] + [""]
     return "\n".join(out)
 
@@ -1288,7 +1376,7 @@ def readme_blocks(registry, data):
     return {
         "vendor-count": str(len(data)),
         "status-counts": "\n".join(counts),
-        "how-built": "\n".join(built),
+        "method": "\n".join(built),
         "cannot-upgrade": "\n".join(blocked),
         "detection-tools": "\n".join(detection),
         "vendor-table": "\n".join(table),
@@ -1407,7 +1495,7 @@ def match_slug(path, vendor_names, registry):
 
 
 def import_rows(path, registry):
-    """Read one collector CSV by header name and return (slug, rows, notes)."""
+    """Read one import CSV by header name and return (slug, rows, notes)."""
     with open(path, newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
         header = [h.strip() for h in (reader.fieldnames or [])]
@@ -1416,7 +1504,7 @@ def import_rows(path, registry):
     notes = []
     missing_base = [c for c in BASE_COLUMNS if c not in header]
     if missing_base:
-        raise SystemExit("%s: missing collector columns: %s" % (path, ", ".join(missing_base)))
+        raise SystemExit("%s: missing import columns: %s" % (path, ", ".join(missing_base)))
     missing = [c for c in COLLECTOR_COLUMNS if c not in header]
     if missing:
         notes.append("missing columns filled: " + ", ".join(missing))

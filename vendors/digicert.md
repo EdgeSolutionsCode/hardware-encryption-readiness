@@ -52,7 +52,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Other · ML-DSA-44, ML-DSA-65, ML-DSA-87**. Models: Software Trust Manager, ML-DSA code-signing keypairs; PQC-enabled HSM in US data centers. Opt-in: has to be turned on. FIPS behavior not stated. PQC only, no classical algorithm. Runs in hardware. How to get it: turn on a setting.
   What to do: Enable PQC algorithms in your Software Trust Manager account, create an MLDSA keypair, and generate the certificate with a PQC certificate profile.
-  Notes: Admins enable PQC algorithms under account settings (needs Manage account settings permission or the Lead role); users then create PQC keypairs and certificates with an SMCTL or UI flow. The docs call these private PQC keypairs and do not say whether the resulting code-signing certificates chain to a public root. The platform support page lists sign and verify-hash commands with PQC algorithms for Software Trust. Release notes visible to us show no PQC entry, so a start date is not known.
+  Notes: Admins enable PQC algorithms under account settings (needs Manage account settings permission or the Lead role); users then create PQC keypairs and certificates with an SMCTL or UI flow. The docs call these private PQC keypairs and do not say whether the resulting code-signing certificates chain to a public root. The platform support page lists sign and verify-hash commands with PQC algorithms for Software Trust. The public release notes show no PQC entry, and DigiCert gives no start date.
   [Source, vendor docs](https://docs.digicert.com/en/software-trust-manager/get-started/overview/post-quantum-cryptography/enable-pqc-algorithms-for-keypairs.html) · [KB or guide](https://docs.digicert.com/en/software-trust-manager/get-started/overview/post-quantum-cryptography/generate-a-certificate-using-a-pqc-keypair.html)
 - **Other · SLH-DSA**. Models: Software Trust Manager, SLH-DSA code-signing keypairs; PQC-enabled HSM in US data centers. Opt-in: has to be turned on. FIPS behavior not stated. PQC only, no classical algorithm. Runs in hardware. How to get it: turn on a setting.
   What to do: Use SLH-DSA keypairs only for long-lived signing keys after confirming your account is on a US data center.
@@ -78,7 +78,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **TLS · ML-KEM-512, ML-KEM-768, ML-KEM-1024, ML-DSA-44, ML-DSA-65, ML-DSA-87, SLH-DSA**. Models: TrustCore SDK (open source, AGPL v3 or commercial). Opt-in: has to be turned on. Waiting on FIPS validation. Hybrid not stated. Key exchange not stated. Runs in software. How to get it: software update.
   What to do: Build device firmware against the TrustCore SDK with ML-KEM and ML-DSA enabled and check the TLS 1.3 handshake offers an ML-KEM group.
-  **Claim check:** The SDK page says it is quantum ready for ML-KEM TLS 1.3 but does not state which key-exchange group the handshake uses, so session-key protection is unconfirmed.
+  **Claim check:** The SDK page says it is quantum ready for ML-KEM TLS 1.3. It does not state which key-exchange group the handshake uses.
   Vendor's wording: ML-KEM-512/768/1024, ML-DSA-44/65/87, SLH-DSA; TLS 1.3 via NanoSSL
   Notes: DigiCert lists ML-KEM, ML-DSA and SLH-DSA in the SDK and says NanoSSL has PQC-ready handshake options without saying whether the key exchange is hybrid. The SDK page says it supports FIPS 140-2 and 140-3 Level 1 certification options, not a completed validation. ML-KEM public keys are up to 1568 bytes and private keys up to 3168 bytes. No performance figures are published.
   [Source, vendor docs](https://dev.digicert.com/en/trustcore-sdk/crypto-interface/post-quantum-cryptographic-algorithms.html) · [KB or guide](https://dev.digicert.com/trustcore-sdk/compliance-and-regulations/post-quantum-cryptography-support-in-trustcore-sdk.html)
@@ -154,7 +154,7 @@ These find where older cryptography is in use. They do not add PQC protection.
 
 ## Nothing found
 
-We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
+No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
 - **DigiCert Private CA (DigiCert ONE) (Private CA, Falcon (FN-DSA))**: DigiCert says Private CA does not currently support Falcon and points customers to DigiCert PQC Labs for testing. Release notes (May 14, 2025) say Composite and Falcon algorithms are hidden in CA Manager. Recorded as none-found because DigiCert does not say it will never add Falcon. [Source, vendor docs](https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html) · [KB or guide](https://docs.digicert.com/en/whats-new/release-notes/ca-manager.html)
 - **DigiCert Private CA (DigiCert ONE) (Private CA, OCSP for PQC certificates)**: DigiCert says ML-DSA and SLH-DSA certificates fully support CRL checking but do not yet support OCSP. The platform page adds that OCSP for ML-DSA is not defined in an RFC yet. Recorded as none-found because DigiCert does not say OCSP will never come. [Source, vendor docs](https://docs.digicert.com/en/digicert-private-ca/use-post-quantum-cryptography.html) · [KB or guide](https://docs.digicert.com/en/platform-overview/digicert-solutions-for-post-quantum-computing.html)

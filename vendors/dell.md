@@ -31,9 +31,9 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Other**. Models: PowerStore Gen 3 with 32/64 Gb Fibre Channel network cards (EDIF-capable); Gen 3. From PowerStoreOS 5.1. On by default. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. Runs in hardware. How to get it: software update.
   What to do: Upgrade PowerStore Gen 3 to PowerStoreOS 5.1 and use 32/64 Gb FC network cards plus EDIF-capable SecureHBA adapters on hosts; older generations are not covered.
-  **Claim check:** The WWT article contributed by Dell (November 24, 2026) says "post-quantum-ready" and "NIST-standardized post-quantum algorithms" without naming the key-exchange algorithm. ML-KEM-1024 appears in the ITWire article linked as the announcement; no Dell document reviewed names it.
+  **Claim check:** The WWT article contributed by Dell (November 24, 2026) says "post-quantum-ready" and "NIST-standardized post-quantum algorithms" without naming the key-exchange algorithm. ML-KEM-1024 appears in the ITWire article linked as the announcement.
   Vendor's wording: Hardware-encrypted FC sessions using AES-256; session keys negotiated with NIST-standardized post-quantum algorithms (names not given on this page)
-  Notes: Partner article contributed by Dell (November 24, 2026) says PowerStoreOS 5.1 is a non-disruptive update at no additional cost and encryption is always on with no external key manager. Footnotes: Gen 3 32/64 Gb FC network cards only; EDIF-capable FC adapters at both endpoints. Dell primary release notes not found, so GA is taken from this partner page. Performance: Dell-written text says encryption is hardware offloaded with 'no performance impact'; no figures given.
+  Notes: Partner article contributed by Dell (November 24, 2026) says PowerStoreOS 5.1 is a non-disruptive update at no additional cost and encryption is always on with no external key manager. Footnotes: Gen 3 32/64 Gb FC network cards only; EDIF-capable FC adapters at both endpoints. General availability is taken from this partner page. Performance: Dell-written text says encryption is hardware offloaded with 'no performance impact'; no figures given.
   [Source, third party](https://www.wwt.com/article/partner-pov-powerstore-advances-pqc-readiness-with-end-to-end-encryption) · [Announcement](https://itwire.com/business-it-news/security/dell-technologies-strengthens-cybersecurity-and-resilience-across-ai-environments-identity-and-infrastructure)
 - **Other**. Models: PowerStore Gen 3 (replication over Fibre Channel); Gen 3. From PowerStoreOS 5.1. Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. Runs in hardware. How to get it: software update.
   What to do: Run PowerStoreOS 5.1 on Gen 3 clusters with SecureHBA FC cards at both ends; IP-based replication is not covered.
@@ -62,7 +62,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Firmware signing · LMS**. Models: PowerEdge (Dell does not name models). Announced (May 18, 2026). Default not stated. FIPS behavior not stated. Hybrid not stated. How to get it: not stated.
   What to do: No PowerEdge model or firmware version is published for LMS-signed firmware; ask Dell which generations and BIOS/iDRAC versions carry it.
-  **Claim check:** Says quantum-resistant firmware validation is being delivered to production PowerEdge starting in 2026 but names no models, versions or release notes, so it cannot be read as a shipped feature on any specific PowerEdge.
+  **Claim check:** Dell's blog says quantum-resistant firmware validation is being delivered to production PowerEdge starting in 2026. It names no models, versions or release notes.
   Vendor's wording: LMS (NIST SP 800-208)
   Notes: Dell blog says platforms are adopting LMS for firmware signing and quantum-resistant firmware validation is being delivered to production PowerEdge platforms starting in 2026. No models, generations, BIOS or iDRAC versions, or release notes are named. Blog also mentions DC-SCM and TPM modules with PQC-aware key generation and attestation, again without models.
   [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
@@ -71,7 +71,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Root of trust**. Models: iDRAC (version not named by Dell). Announced (May 18, 2026). Default not stated. FIPS behavior not stated. Hybrid not stated. How to get it: not stated.
   What to do: No iDRAC version is documented as PQC-verified; check your iDRAC release notes on Dell Support and ask Dell.
-  **Claim check:** Says PQC-based verification 'at every link' of the iDRAC-to-BIOS chain with no algorithm, version or date; this is a direction, not a shipped feature.
+  **Claim check:** Dell's blog says PQC-based verification 'at every link' of the iDRAC-to-BIOS chain. It gives no algorithm, version or date.
   Notes: Dell blog says the firmware verification chain is evolving to support PQC-based verification at every link, from iDRAC firmware authentication to BIOS integrity validation. No algorithm, version or date given for iDRAC.
   [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
 
@@ -87,7 +87,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Firmware signing · ML-DSA**. Models: Dell software and code signing. Announced (May 18, 2026). Default not stated. FIPS behavior not stated. Hybrid not stated. How to get it: not stated.
   What to do: No product or version is named for ML-DSA signing; ask Dell before assuming it for your software.
-  **Claim check:** Says software and code signing is moving to ML-DSA with no products, versions or dates; this is a roadmap statement, not availability.
+  **Claim check:** Dell's blog says software and code signing is moving to ML-DSA. It names no products, versions or dates.
   Vendor's wording: ML-DSA (FIPS 204)
   Notes: Dell blog says software and code signing is moving to ML-DSA and cites OpenSSL 3.5 or later with PQC FIPS providers and BSAFE with ML-KEM and ML-DSA; no products, versions or dates are given.
   [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
@@ -109,13 +109,13 @@ These find where older cryptography is in use. They do not add PQC protection.
 
 ## Nothing found
 
-We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
+No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
 - **PowerEdge servers (iDRAC) (iDRAC10)**: Dell support article (last modified September 3, 2026) calls iDRAC10 AES-256 'quantum safe' and lists SHA-384/SHA-512 authentication. It does not mention PQC or LMS and lists no server models; Tolly report names Dell 17G PowerEdge with iDRAC 10. Claim check: Dell's iDRAC10 support article says iDRAC10 includes "quantum safe" AES-256 encryption and calls it "symmetric cryptography". The article names no key-exchange algorithm. [Source, vendor docs](https://www.dell.com/support/kbdoc/en-us/000348267)
-- **PowerEdge servers (iDRAC) (iDRAC10)**: iDRAC10 version table (newest 1.30.31.10, June 26, 2026; 1.30.33.10 also listed) links release notes only as PDFs, which were not read; the page text has no PQC, ML-KEM or LMS mention. [Source, vendor docs](https://www.dell.com/support/kbdoc/en-us/000305325/idrac10-versions-and-release-notes)
-- **PowerStore (PowerStore (management plane))**: Dell blog says PQC-capable TLS, LDAP, MFA and SSO support is being delivered in phases with no products or dates named. Claim check: Says PQC-capable TLS, LDAP, MFA and SSO are being delivered in phases with no products or dates; this is a roadmap statement, not availability. [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
-- **PowerScale (PowerScale OneFS)**: OneFS 9.15 (released August 11, 2026) page lists OpenSSL support for FIPS 140-3 and has no quantum, PQC or ML-KEM mention. OneFS 9.14 and 9.15 release notes are behind a Dell login (not opened). PowerProtect snapshot integration for PowerScale is not a cryptography feature. [Source, vendor docs](https://www.dell.com/en-us/infohub/articles/powerscale-onefs-9-15-release)
-- **PowerMax (PowerMax)**: No PowerMax statement found in Dell's PQC blogs or press coverage checked; the page cited is the Dell storage PQC blog, which makes no product-specific claim for PowerMax. [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
+- **PowerEdge servers (iDRAC) (iDRAC10)**: The iDRAC10 version table (newest 1.30.31.10, June 26, 2026; 1.30.33.10 also listed) links release notes only as PDFs. The page text has no PQC, ML-KEM or LMS mention. [Source, vendor docs](https://www.dell.com/support/kbdoc/en-us/000305325/idrac10-versions-and-release-notes)
+- **PowerStore (PowerStore (management plane))**: Dell blog says PQC-capable TLS, LDAP, MFA and SSO support is being delivered in phases with no products or dates named. Claim check: Dell's blog says PQC-capable TLS, LDAP, MFA and SSO are being delivered in phases. It names no products or dates. [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
+- **PowerScale (PowerScale OneFS)**: The OneFS 9.15 page (released August 11, 2026) lists OpenSSL support for FIPS 140-3 and has no quantum, PQC or ML-KEM mention. The OneFS 9.14 and 9.15 release notes are behind a Dell login. PowerProtect snapshot integration for PowerScale is not a cryptography feature. [Source, vendor docs](https://www.dell.com/en-us/infohub/articles/powerscale-onefs-9-15-release)
+- **PowerMax (PowerMax)**: No Dell statement on PQC for PowerMax was found in Dell's PQC blogs or press coverage; the cited Dell storage PQC blog makes no product-specific claim for PowerMax. [Source, vendor announcement](https://www.dell.com/en-us/blog/securing-storage-dell-s-layered-approach-to-pqc-readiness-is-the-pqc-blog2-one/)
 - **PowerProtect Data Domain (Data Domain (DDOS))**: March 23, 2026 press coverage says Data Domain OS adds TLS 1.3 support and a DD3410 appliance; no PQC or key exchange group is stated. TLS 1.3 alone is not post-quantum. [Source, third party](https://securitybrief.co.uk/story/dell-adds-quantum-ready-cyber-protection-across-products)
 - **PowerProtect Data Manager (PowerProtect Data Manager (PPDM))**: Press coverage (March 23, 2026) lists PPDM AI recovery assistant, anomaly detection and dashboard with no PQC claim. [Source, third party](https://securitybrief.co.uk/story/dell-adds-quantum-ready-cyber-protection-across-products)
 - **PowerSwitch (PowerSwitch (OS10 and Enterprise SONiC))**: No PowerSwitch, OS10 or SONiC PQC statement found in Dell PQC blogs, press coverage or the sources above; Dell blogs mention networking only in a generic component list.

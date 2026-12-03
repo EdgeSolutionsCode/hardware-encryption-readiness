@@ -23,17 +23,17 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
   [Source, vendor docs](https://docs.sectigo.com/scm/scm-enterprise-release-notes/scm-enterprise-release-notes) · [Announcement](https://www.sectigo.com/resource-library/private-pqc-in-sectigo-certificate-manager) · [KB or guide](https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq)
 - **Other · ML-DSA-44, ML-DSA-65, ML-DSA-87**. Models: Private PQC: code signing certificates; n/a (hosted service). From SCM Enterprise v26.3 (SCM-13582). Preview (April 14, 2026). Opt-in: has to be turned on. FIPS behavior not stated. PQC only, no classical algorithm. How to get it: turn on a setting.
   What to do: Do not plan PQC code signing on Sectigo until your account manager confirms it in writing; today use classical code signing.
-  **Claim check:** The datasheet lists code signing as supported; the FAQ and brief v3 limit Private PQC to SSL/TLS, so the claim is not corroborated.
-  Notes: Only the Private PQC datasheet lists 'Code Signing certificates' among supported certificate types. Brief v3, the FAQ ('SSL/TLS certificate use cases only') and SCM release notes v26.3 (SSL, client, device) do not list code signing, so treat this as unconfirmed. Private-only, one-year lifetimes; not valid for public code signing.
+  **Claim check:** Sectigo's Private PQC datasheet lists code signing as supported. The FAQ says 'SSL/TLS certificate use cases only' and brief v3 does not list code signing.
+  Notes: Only the Private PQC datasheet lists 'Code Signing certificates' among supported certificate types. Brief v3, the FAQ ('SSL/TLS certificate use cases only') and SCM release notes v26.3 (SSL, client, device) do not list code signing. Private-only, one-year lifetimes; not valid for public code signing.
   [Source, vendor docs](https://www.sectigo.com/uploads/resources/Sectigo-Private-PQC.pdf) · [Announcement](https://www.sectigo.com/resource-library/private-pqc-in-sectigo-certificate-manager) · [KB or guide](https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq)
 
 ### Sectigo Quantum Labs / PQC Labs
 
 - **Other · ML-KEM, ML-DSA, SLH-DSA**. Models: Sectigo PQC Labs sandbox (web portal, built with Crypto4A HSMs); n/a (hosted service). Preview (February 6, 2025). Opt-in: has to be turned on. FIPS behavior not stated. Hybrid not stated. Runs in hardware. How to get it: not stated.
   What to do: Use PQC Labs only to practice issuing and installing test PQC certificates, and ask Sectigo which algorithms it currently issues.
-  **Claim check:** Page markets 'NIST's full PQC standards' but never lists the algorithms the sandbox issues; hybrid is mentioned only under the SCM planning text.
+  **Claim check:** The PQC Labs page says 'NIST's full PQC standards' and does not list the algorithms the sandbox issues. Hybrid is mentioned only under the SCM planning text.
   Vendor's wording: Not listed. Page names ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205) as NIST standards but not which the sandbox issues
-  Notes: Sandbox 'isolated from live systems' for generating post-quantum certificates 'signed by the PQC private CA' in line with x509v3. The page says 'Create your PQC Labs account today!' (account at pqclabs.sectigo.com; not opened) and does not say whether it is free. The February 6, 2025 press release describes issuing pure PQC certificates and says production use is 'eventual'. Keys are stored with Crypto4A HSMs. No release notes or algorithm list were found.
+  Notes: Sandbox 'isolated from live systems' for generating post-quantum certificates 'signed by the PQC private CA' in line with x509v3. The page says 'Create your PQC Labs account today!' (account at pqclabs.sectigo.com; ) and does not say whether it is free. The February 6, 2025 press release describes issuing pure PQC certificates and says production use is 'eventual'. Keys are stored with Crypto4A HSMs. No release notes or algorithm list for PQC Labs were found.
   [Source, vendor docs](https://www.sectigo.com/quantum-labs-pqc) · [Announcement](https://www.sectigo.com/resource-library/sectigo-unveils-pqc-labs-first-postquantum-cryptographic-sandbox)
 
 ## Detection tooling
@@ -51,7 +51,7 @@ These find where older cryptography is in use. They do not add PQC protection.
 
 ## Nothing found
 
-We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
+No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
 - **Sectigo Certificate Manager (SCM) - Private CA (Private PQC: customer-managed HSM or customer-hosted PQC CA; n/a (hosted service))**: The vendor says Sectigo manages and operates the Private PQC CA, so CA keys cannot be held in a customer HSM. The FAQ answers the customer-HSM question 'No. Sectigo manages and operates the Private PQC CA infrastructure, including the virtual HSM.' CA private keys cannot be held in your own HSM during the experimental phase. No hardware vendor or validation level is named for the virtual HSM. [Source, vendor docs](https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq)
 - **Sectigo Certificate Manager (SCM) - Private CA (Private PQC: browser-trusted (public trust) issuance; n/a (hosted service))**: The vendor says Private PQC certificates are private only and not trusted by browsers. The FAQ lists Private PQC certificates as 'Private only' and 'Not trusted by browsers', not intended for public HTTPS deployment, and not a substitute for public trust use cases. It cites Google's stated lack of 'immediate plans to include traditional postquantum X.509 certificates' in browser root stores. Brief v3 says 'public trust environments are not positioned for traditional post-quantum X.509 deployment right now.' [Source, vendor docs](https://www.sectigo.com/enterprise-solutions/certificate-manager/private-pqc-faq) · [KB or guide](https://www.sectigo.com/uploads/resources/Private-PQC-brief-v3.pdf)

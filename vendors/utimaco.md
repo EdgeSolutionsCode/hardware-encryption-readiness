@@ -12,7 +12,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Root of trust · ML-KEM, ML-DSA**. Models: Se100, Se2k, Se5k, Se15k, Se40k; u.trust Se-Series (current generation). Opt-in: has to be turned on. FIPS behavior not stated. Hybrid not stated. Key exchange: post-quantum ready. Runs in hardware. How to get it: firmware update.
   What to do: On an existing u.trust GP HSM Se-Series, ask Utimaco for the Quantum Protect firmware package and activate it in the field; test first with the free simulator, and check the exact firmware release and FIPS mode with Utimaco before using it where FIPS validation is required.
-  **Claim check:** The Se-Series datasheet says all models are future-proof with post quantum cryptography readiness, but PQC works only after the separate Quantum Protect package is added. ML-KEM here is a key-encapsulation operation exposed to applications by the HSM, not a network protocol, and no hybrid mode is documented.
+  **Claim check:** The Se-Series datasheet says all models are future-proof with post quantum cryptography readiness. Utimaco's Quantum Protect page describes PQC as a separate add-on package and ML-KEM as a key-encapsulation operation exposed to applications by the HSM. No hybrid mode is documented.
   Vendor's wording: ML-KEM (FIPS 203), ML-DSA (FIPS 204)
   Notes: Quantum Protect is an add-on application package (firmware module) activated in the field on an existing Se-Series HSM; applications reach it through PKCS #11 vendor-defined mechanisms. The Quantum Protect page names the Se-Series as the supported platform and gives no firmware version or minimum version. The ML-KEM and ML-DSA implementations hold NIST CAVP certificate A7400 (Lattice Module - ML 1.1.3.1, validated September 17, 2025, environment: containerized HSM). The HSM's FIPS 140-3 Level 3 module certificate (CMVP #5223, listed as u.trust Anchor) does not list ML-KEM or ML-DSA among its approved algorithms, so PQC operations are not shown as inside the FIPS-validated boundary. Utimaco pages do not state whether a hybrid classical plus PQC mode exists. No throughput figures are published on these pages.
   [Source, vendor docs](https://utimaco.com/products/firmware/quantum-protect) · [Announcement](https://utimaco.com/news/press-releases/utimaco-launches-quantum-protect-solution-and-free-pqc-simulator)
@@ -43,7 +43,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 - **Other**. Models: ESKM L1 (vESKM virtual), L2, L3, L4 (1U appliances); n/a. Default not stated. FIPS behavior not stated. Hybrid not stated. How to get it: not stated.
   What to do: Ask Utimaco which ESKM release stores which PQC key types over KMIP before relying on it for PQC keys.
-  **Claim check:** The page asserts PQC key management capability without naming algorithms, an ESKM release or supported KMIP key types, so it cannot be verified from public documents.
+  **Claim check:** Utimaco's ESKM page says ESKM can manage keys created with post quantum cryptography algorithms recommended by NIST and BSI. It names no algorithms, ESKM release or supported KMIP key types.
   Vendor's wording: PQC keys (algorithms not named)
   Notes: The ESKM page says that through crypto-agility it can manage keys created with post quantum cryptography algorithms recommended by NIST and BSI, and it conforms with KMIP 1.0 through 3.0. It names no algorithms, ESKM release, or KMIP PQC key types, and gives no minimum software version. The page lists FIPS 140-2 Level 1 to 4 by model with FIPS 140-3 Level 2 pending for the L2 appliance. Whether the HSM embedded in L3 and L4 can take Quantum Protect is not stated. Utimaco's PQC readiness page says ESKM governs the PQC key lifecycle.
   [Source, vendor docs](https://utimaco.com/node/256)
@@ -74,7 +74,7 @@ Last checked December 3, 2026. Vendors change PQC support often, so the vendor's
 
 ## Nothing found
 
-We searched public sources and found nothing on PQC for these. That does not mean the vendor has no plan.
+No public PQC statement was found for these vendors. That does not mean the vendor has no plan.
 
 - **CryptoServer General Purpose HSM CSe-Series (CSe10, CSe100 (PCIe card and LAN appliance); CryptoServer CSe-Series (not the u.trust CSe-Series))**: The page lists only classical algorithms (RSA, ECDSA, EdDSA, DH/ECDH, AES) and states FIPS 140-3 Level 4 for physical security. The April 22, 2026 Utimaco blog names Quantum Protect only for the u.trust Se-Series and CSe-Series. No end-of-life notice for this line was found, and the CryptoServer CP5 name appears on Utimaco pages only in file names. Key exchange: not post-quantum ready. [Source, vendor docs](https://utimaco.com/data-protection/gp-hsm/cryptoserver-general-purpose-hsm-cse-series)
 - **Atalla AT1000 Payment HSM (Atalla AT1000; n/a)**: The AT1000 page states FIPS 140-3 Level 3 and PCI PTS HSM v4 and makes no post-quantum statement; quantum appears only in site navigation. Utimaco's Quantum Protect package is listed for the u.trust GP HSM lines, not for payment HSMs. Key exchange: not post-quantum ready. [Source, vendor docs](https://utimaco.com/secure-payments/payment-hsm/atalla-at-1000-payment-HSM)

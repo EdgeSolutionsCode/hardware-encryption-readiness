@@ -27,7 +27,7 @@ Everything else is generated from those files by `python3 tools/build.py build`.
 
 ## Vendor file columns
 
-The header is these 29 columns in this order. The first 27 are the collector format described in [COLLECTING.md](COLLECTING.md); `pqc_algorithms` and `partner_confirmed` are filled in the repository.
+The header is these 29 columns in this order. The first 27 are the import format described in [COLLECTING.md](COLLECTING.md); `pqc_algorithms` and `partner_confirmed` are filled in the repository.
 
 | Column | What goes in it |
 |---|---|
@@ -133,7 +133,7 @@ Generated from `tools/build.py`. To add a value, change it there and run the bui
 | `preview` | Preview | In a beta, preview, early-access or tech-preview release. |
 | `announced` | Announced | A public statement of plans only. Put the date or target release in announced_date. |
 | `not-supported` | Not supported | Gear or a platform that cannot run the release that carries PQC, per the vendor's own statement or its end-of-life or end-of-sale notice. Name the models and cite the source. An older version that can update in place is none-found, and so is anything inferred from absence. |
-| `none-found` | None found | Searched and found nothing public. This does not mean the vendor has no plan. |
+| `none-found` | None found | No public statement was found. This does not mean the vendor has no plan. |
 
 ### source_access
 

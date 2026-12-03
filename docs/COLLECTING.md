@@ -1,6 +1,6 @@
 # Collecting a vendor
 
-How to research one vendor and bring the results into the repository. It works for a person with a browser or for a research agent. The field rules are in [SCHEMA.md](SCHEMA.md).
+How to research one vendor and bring the results into the repository. The field rules are in [SCHEMA.md](SCHEMA.md).
 
 ## 1. Set the scope
 
@@ -15,7 +15,7 @@ For each product line, look for:
 - FIPS 140-3 certificates and security policies, to see whether PQC sits inside the validated module
 - end-of-life notices and supported-models lists for the release that adds PQC
 
-Search terms that find these pages: "post-quantum", "quantum-safe", "ML-KEM", "X25519MLKEM768", "FIPS 203", "ML-DSA", "LMS", "CNSA 2.0", plus the product name. Trade press and partner pages are useful leads. Cite them as `third-party` only when the vendor has published nothing on the point, and say so in `notes`.
+Terms that find these pages: "post-quantum", "quantum-safe", "ML-KEM", "X25519MLKEM768", "FIPS 203", "ML-DSA", "LMS", "CNSA 2.0", plus the product name. Trade press and partner pages are useful leads. Cite them as `third-party` only when the vendor has published nothing on the point, and say so in `notes`.
 
 ## 3. Write one row per product, feature area and state
 
@@ -30,9 +30,9 @@ Name models. "FortiGate models on the FortiOS 7.6 supported-model list" is a use
 
 Where the vendor's marketing says "quantum-safe", "quantum-ready" or "post-quantum" and its documentation shows something narrower, write one factual sentence in `claim_check` that says what each page shows. Common gaps: AES-256 described as quantum-resistant while key exchange stays classical, a feature that is opt-in or off in FIPS mode, and a draft Kyber group described as ML-KEM. Do not rewrite the vendor's wording; quote it.
 
-## 5. Fill in the collector file
+## 5. Fill in the import file
 
-A collector file is a CSV with the first 27 columns from SCHEMA.md. Import reads columns by header name, so their order does not matter. Name the file `<slug>.csv` to match `data/registry.csv`.
+An import file is a CSV with the first 27 columns from SCHEMA.md. Import reads columns by header name, so their order does not matter. Name the file `<slug>.csv` to match `data/registry.csv`.
 
 Before handing it over, check that:
 

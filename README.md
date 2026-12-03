@@ -56,7 +56,7 @@ More: [government guidance](docs/government-guidance.md), [where to start](docs/
 - [Buying checklist](docs/buying-checklist.md): what to ask before you buy, renew or extend support.
 - [Finding what you own](docs/inventory.md): how to list the model, part number and firmware version of each device, and find the cryptography it uses.
 
-## What we found
+## Findings
 
 <!-- BEGIN GENERATED: status-counts -->
 | Status | Vendors | Meaning |
@@ -71,7 +71,7 @@ A product row is post-quantum ready when its session keys come from ML-KEM, alon
 
 ### More PQC is opt-in than on by default
 
-Among generally available PQC product rows, opt-in outnumbers on by default, in network and security products as elsewhere. The counts are under [How this list was built](#how-this-list-was-built). Chrome, Firefox, OpenSSL 3.5 and OpenSSH 10 turn hybrid ML-KEM on by default. Fortinet's solution brief says that with FortiOS 7.6 or higher "DH combined with PQC is the default encryption mechanism" for IPsec; its administration guide describes turning on PQC by configuring additional key exchange (addke) groups ([Fortinet](vendors/fortinet.md)).
+Among generally available PQC product rows, opt-in outnumbers on by default, in network and security products as elsewhere. The counts are under [Sources and method](#sources-and-method). Chrome, Firefox, OpenSSL 3.5 and OpenSSH 10 turn hybrid ML-KEM on by default. Fortinet's solution brief says that with FortiOS 7.6 or higher "DH combined with PQC is the default encryption mechanism" for IPsec; its administration guide describes turning on PQC by configuring additional key exchange (addke) groups ([Fortinet](vendors/fortinet.md)).
 
 ### PQC and FIPS mode often don't mix
 
@@ -358,15 +358,15 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Zerto](vendors/zerto-hpe.md) | Backup | No public position found |  |  | 1 | [19 rows](data/vendors/zerto-hpe.csv) |
 <!-- END GENERATED: vendor-table -->
 
-## How this list was built
+## Sources and method
 
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
-<!-- BEGIN GENERATED: how-built -->
+<!-- BEGIN GENERATED: method -->
 Across the 573 generally available PQC product rows (detection tooling left out):
 
 - On by default or opt-in: on by default 141, opt-in 251, not applicable 52, not stated 129.
-- In FIPS mode: works in FIPS mode 42, off in FIPS mode 49, waiting on FIPS validation 26, not stated 456.
+- In FIPS mode: works in FIPS mode 42, off in FIPS mode 50, waiting on FIPS validation 26, not stated 455.
 - Algorithm family: lattice 393, hash-based 32, code-based 1, mixed 56, not applicable 26, not stated 65.
 - Hybrid with a classical algorithm: yes 294, PQC only 159, not stated 120.
 - How installed gear gets it: turn on a setting 78, software update 378, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
@@ -382,7 +382,7 @@ Key exchange across all 3039 product rows, including rows with no PQC feature:
 - Post-quantum, not ML-KEM: 28
 - Not applicable: 741
 - Not stated: 1595
-<!-- END GENERATED: how-built -->
+<!-- END GENERATED: method -->
 
 The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](docs/COLLECTING.md) is the recipe for adding or refreshing a vendor.
 
