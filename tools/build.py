@@ -1697,6 +1697,34 @@ def lead_sentence(text):
     return text[:end].rstrip(";").rstrip(".")
 
 
+def own_release_action(action, min_version, version):
+    """The vendor's action with this model's first release in place of the feature's: a model that first runs the
+    feature at 4.36.2F is not told to "Upgrade EOS to 4.35.1F or later". True when the action changed."""
+    floor = DOTTED_RELEASE_WORD.search(min_version or "")
+    need = DOTTED_RELEASE_WORD.search(version or "")
+    if not floor or not need:
+        return action, False
+    low, high = version_key(floor.group(0)), version_key(need.group(0))
+    width = max(len(low), len(high))
+    if high + (0,) * (width - len(high)) <= low + (0,) * (width - len(low)):
+        return action, False  # 11.2.0 is 11.2
+    floor, need = floor.group(0), need.group(0)
+    spot = re.compile(r"(?<![\d.])%s(?= or later)" % re.escape(floor))
+    if len(spot.findall(action)) != 1:
+        return action, False
+    # "Upgrade the firewall and its IKEv2 peer to PAN-OS 11.2 or later": the peer still needs only the feature's
+    # first release, so the model's own release goes on the device alone.
+    both = re.compile(r"\b(the [\w-]+) and its ([\w -]+?) to ((?:[\w-]+ )*?)%s(?= or later)" % re.escape(floor))
+    if both.search(action):
+        return both.sub(lambda m: "%s to %s%s or later and its %s to %s%s" % (
+            m.group(1), m.group(3), need, m.group(2), m.group(3), floor), action), True
+    return spot.sub(need, action), True
+
+
+# A dotted release with any letter suffix or hotfix, such as 4.35.1F or 12.1.4-h2.
+DOTTED_RELEASE_WORD = re.compile(r"\d+(?:\.\d+)+[A-Za-z]*(?:-h\d+)?")
+
+
 def full_sentence(text):
     """text with one full stop: none is added after a sentence that already ends, inside a quotation or not."""
     return text if re.search(r"[.!?]['\"\u2019\u201d]?$", text) else text + "."
@@ -1819,7 +1847,8 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
                                                    vendor_name)[0], newest["source_url"])
             elif note_text(newest) not in out["Why"]:
                 out["Why"] += " " + note_text(newest)
-        out["What to do"] = prefix + f["customer_action"]
+        action, own = own_release_action(f["customer_action"], f["min_version"], version)
+        out["What to do"] = ("" if own and prefix.startswith("This model needs") else prefix) + action
         if part["end_of_support"] and part["end_of_support"] < part["checked_date"]:
             out["Why"] += " Its end of support, %s, had passed when its catalog row was checked on %s." % (
                 part["end_of_support"], part["checked_date"])
@@ -2671,6 +2700,24 @@ def check_general_rows(data, catalog, releases, problems):
                                  ", ".join(map(str, family_rows)), line, area))
 
 
+# A dotted release number, such as 13.8.3 or 26.7 in 26.7.R1.
+DOTTED_RELEASE = re.compile(r"\d+(?:\.\d+)+")
+
+
+def check_min_versions(data, releases, problems):
+    """The build orders a min_version by every number in it, so "Firmware 13.8.3 and Security World 13.9.3" reads as
+    one release past 13.8.3. On a product line with release rows, a min_version holds one release; the rest go in
+    notes."""
+    for slug, rels in releases.items():
+        lines = {r["product_line"] for r in rels}
+        for i, f in enumerate(data.get(slug, []), start=2):
+            found = unique(DOTTED_RELEASE.findall(f["min_version"]))
+            if f["product_line"] in lines and len(found) > 1:
+                problems.add("%s:%d" % (rel(DATA_DIR / (slug + ".csv")), i),
+                             "min_version %r holds %d releases (%s); give the one the release rows are compared with "
+                             "and put the rest in notes" % (f["min_version"], len(found), ", ".join(found)))
+
+
 def cmd_validate(args):
     registry, data, problems = load_all()
     parts = load_parts(registry, data, problems)
@@ -2678,6 +2725,7 @@ def cmd_validate(args):
     if not problems.items:
         check_release_reach(data, parts[1], problems)
         check_general_rows(data, parts[0], parts[1], problems)
+        check_min_versions(data, parts[1], problems)
     lookups = 0 if problems.items else check_part_lookup(registry, data, parts, problems)
     if problems:
         print("\n".join(problems.items))

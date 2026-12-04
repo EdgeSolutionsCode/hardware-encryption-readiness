@@ -318,6 +318,19 @@ def part_index(catalog):
                 if bare:
                     # "FlashSystem 9500" as an inventory writes IBM FlashSystem 9500.
                     named.setdefault(build.part_key(bare), []).append(row)
+        # A name with a closing note ("IBM FlashSystem 5035 (model 3N2)") is also found without it, when no
+        # other name is written that way and the models it covers are one family.
+        loose = {}
+        for row in rows:
+            for name in [row["model_name"]] + build.split_list(row["aliases"]):
+                bare = re.sub(r"\s*\([^)]*\)\s*$", "", name)
+                if bare != name:
+                    for text in (bare, without_vendor(bare, row["vendor"])):
+                        if build.part_key(text):
+                            loose.setdefault(build.part_key(text), []).append(row)
+        for key, found in loose.items():
+            if key not in named and len({r["model_family"] for r in found}) == 1:
+                named[key] = found
         # The vendor's own order prefixes: a part number whose first word, set aside, leaves a model code of
         # the same catalog (PAN in PAN-PA-440).
         models = set(named)

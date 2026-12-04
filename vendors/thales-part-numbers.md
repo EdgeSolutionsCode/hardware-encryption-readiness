@@ -13,18 +13,18 @@ A release this model runs adds an ML-KEM key exchange. The Why column in part-nu
 | Luna Backup HSM 7 B700 | Luna Backup HSM 7 B700 | Luna HSM Firmware 7.9.3 | Luna HSM Firmware 7.9.3 |
 | Luna Backup HSM 7 B750 | Luna Backup HSM 7 B750 | Luna HSM Firmware 7.9.3 | Luna HSM Firmware 7.9.3 |
 | Luna Backup HSM 7 B790 | Luna Backup HSM 7 B790 | Luna HSM Firmware 7.9.3 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 A700 | Luna Network HSM 7 A700 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 S700 | Luna Network HSM 7 S700 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 A750 | Luna Network HSM 7 A750 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 S750 | Luna Network HSM 7 S750 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 A790 | Luna Network HSM 7 A790 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna Network HSM 7 S790 | Luna Network HSM 7 S790 | Luna HSM Firmware 7.9.0; Client 10.9.0; Appliance Software 7.9.0 | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 A700 | Luna PCIe HSM 7 A700 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 S700 | Luna PCIe HSM 7 S700 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 A750 | Luna PCIe HSM 7 A750 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 S750 | Luna PCIe HSM 7 S750 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 A790 | Luna PCIe HSM 7 A790 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
-| Luna PCIe HSM 7 S790 | Luna PCIe HSM 7 S790 | Luna HSM Firmware 7.9.0 with Luna HSM Client 10.9.0 or newer | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 A700 | Luna Network HSM 7 A700 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 S700 | Luna Network HSM 7 S700 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 A750 | Luna Network HSM 7 A750 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 S750 | Luna Network HSM 7 S750 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 A790 | Luna Network HSM 7 A790 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna Network HSM 7 S790 | Luna Network HSM 7 S790 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 A700 | Luna PCIe HSM 7 A700 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 S700 | Luna PCIe HSM 7 S700 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 A750 | Luna PCIe HSM 7 A750 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 S750 | Luna PCIe HSM 7 S750 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 A790 | Luna PCIe HSM 7 A790 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
+| Luna PCIe HSM 7 S790 | Luna PCIe HSM 7 S790 | Luna HSM Firmware 7.9.0 | Luna HSM Firmware 7.9.3 |
 | Luna Backup HSM T-30B | Luna Backup HSM T-30B | Luna HSM Firmware 7.15.1 | Luna HSM Firmware 7.15.1 |
 | Luna Tablet HSM T-300 | Luna Tablet HSM T-300 | Luna HSM Firmware 7.15.0 | Luna HSM Firmware 7.15.1 |
 | Luna Network HSM T-2000 | Luna Network HSM T-2000 | Luna HSM Firmware 7.15.0 | Luna HSM Firmware 7.15.1 |
