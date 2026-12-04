@@ -32,6 +32,15 @@ Checking a specific model or part number? See [Nokia part numbers](nokia-part-nu
   Notes: Config: configure ipsec ppk-list, reference it in tunnel-template or ipsec-tunnel key-exchange dynamic ppk, optional ppk-required under ike-policy ike-version-2. Doc states traffic before the first IKE\_SA rekey is not protected by the PPK and protection depends on the PPK having enough entropy. PPK is mixed with classical DH output, but it is a symmetric pre-shared secret, not a KEM; no ML-KEM. Doc says IPsec features are supported on the 7750 SR, 7450 ESS and VSR. The 24.7 IP tunnels page has no PPK text; 24.10 and later releases do.
   [Source, vendor docs](https://documentation.nokia.com/sr/26-10/7750-sr/books/ms-isa-esa/ip-tunnels.html) · [Announcement](https://www.nokia.com/asset/f/174280)
 
+### 7705 SAR (TLS)
+
+- **TLS**. Models: 7705 SAR-8; 7705 SAR-X; 7705 SAR-Ax; 7705 SAR-Hc; 7705 SAR-Wx. Default not stated. FIPS behavior not stated. Hybrid not stated. Key exchange not stated. How to get it: not stated.
+  What to do: Ask Nokia which 7705 SAR release and which TLS services carry the PQC the data sheet lists, and which key exchange it uses.
+  **Claim check:** The 7705 SAR Release 26 data sheet says 'TLS 1.3 with PQC' and 'PQC algorithms supported' without naming an algorithm, a service or a release.
+  Vendor's wording: not named; the data sheet says 'TLS 1.3 with PQC'
+  Notes: Nokia's 7705 SAR Release 26 data sheet (document code CID162833, October 2026) lists 'Transport layer security (TLS 1.2, TLS 1.3 with PQC)' and 'PQC algorithms supported' under Security, for the 7705 SAR-8, SAR-X, SAR-Ax, SAR-Hc and SAR-Wx it covers. It names no algorithm, no service that uses TLS and no minimum release, and no public page ties a 7705 SAR release to a model.
+  [Source, vendor docs](https://www.nokia.com/asset/162833/)
+
 ### SR OS ANYsec
 
 - **MACsec**. Models: 7750 SR-1; 7750 SR-1 (FP5); 7750 SR-12e; 7750 SR-s; Nokia FP5 chipset encryption engine. From 23.3.R1 (anysec mka-over-ip); anysec mpls context 26.3.R1. Opt-in: has to be turned on. FIPS behavior not stated. PQC only, no classical algorithm. Key exchange: not post-quantum ready. Runs in hardware. How to get it: not stated.

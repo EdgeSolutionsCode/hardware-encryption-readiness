@@ -6,7 +6,7 @@ Generated from [data/catalog/palo-alto-networks.csv](../data/catalog/palo-alto-n
 
 ## Can get it by a software update (75 models)
 
-A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
+A release this model runs adds an ML-KEM key exchange. The Why column in part-numbers.csv says what shows that the model runs it: a vendor list that names the model for each release, a vendor page quoted in its own words, or, where it starts "Inferred:", a minimum release the vendor states. Most such features are opt-in, so turn them on after the update.
 
 | Model | Model name | Part numbers | PQC release | Newest release | End of support |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (32 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
+The model's newest release is older than the vendor's first release with an ML-KEM key exchange, or a vendor page, quoted in the Why column, puts the model or its product line at end of life or says it needs new hardware; the models that page covers are this repository's reading of it.
 
 | Model | Model name | Part numbers | Newest release | End of support | Why |
 |---|---|---|---|---|---|

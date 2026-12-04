@@ -1254,16 +1254,30 @@ CATALOG_COLUMNS = [
 ]
 CATALOG_REQUIRED = ("product_line", "model", "part_number", "kind", "source_url", "source_access", "checked_date")
 RELEASE_COLUMNS = [
-    "vendor", "product_line", "software", "model", "branch", "build", "first_release", "last_release",
+    "vendor", "product_line", "software", "model", "branch", "build", "basis", "first_release", "last_release",
     "releases", "source_url", "source_access", "checked_date", "notes",
 ]
-RELEASE_REQUIRED = ("product_line", "software", "model", "branch", "build", "first_release", "last_release",
-                    "source_url", "source_access", "checked_date")
+RELEASE_REQUIRED = ("product_line", "software", "model", "branch", "build", "basis", "first_release",
+                    "last_release", "source_url", "source_access", "checked_date")
 RELEASE_BUILD = vocab(
     ("general", "General release", "The release's own supported-model list names the model."),
     ("special", "Special build", "The vendor lists the model apart from the general releases, for a special build "
                                  "of the release, such as one made for new hardware."),
 )
+
+RELEASE_BASIS = vocab(
+    ("list", "Listed", "A vendor page names the model for each release, or for the branch, that the row covers: "
+                       "a supported-model list, a hardware table, or a lifecycle page that names the last release."),
+    ("minimum", "Minimum only", "A vendor page gives only the model's minimum release, such as a data sheet's. The "
+                                "row is a floor, not the model's last release: it never answers replace, and an "
+                                "update that rests on it says it is inferred."),
+    ("inferred", "Inferred", "The releases are inferred from what a page does say: a first release and no "
+                             "discontinuation, a range or a minimum and maximum, release notes that cover a whole "
+                             "series or family, or a guide's software options. Answers quote the row's notes."),
+)
+# A note that gives only a range, a minimum or a first release reads as one of those, not as a list.
+BASIS_WORDING = re.compile(r"\bas the minimum\b|\bwith a minimum of\b|\bmaximum\b|\bsupported beginning in\b|"
+                           r"\bno longer supported from\b|\bsoftware options\b", re.I)
 
 PART_KIND = vocab(
     ("hardware", "Hardware", "The appliance's own orderable part number, including regional, power, high-availability "
@@ -1276,11 +1290,14 @@ PART_KIND = vocab(
                             "part number found in a public source. The model code stands in for the part number."),
 )
 PART_ANSWER = vocab(
-    ("update", "Update", "A release whose supported-model list names this model adds an ML-KEM key exchange. Most "
-                         "such features are opt-in, so turn them on after the update."),
-    ("replace", "Replace", "The newest release whose supported-model list names this model is older than the "
-                           "vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the "
-                           "model or its whole product line at end of life or says it needs new hardware for PQC."),
+    ("update", "Update", "A release this model runs adds an ML-KEM key exchange. The Why column in part-numbers.csv says "
+                         "what shows that the model runs it: a vendor list that names the model for each release, a vendor page quoted "
+                         "in its own words, or, where it starts \"Inferred:\", a minimum release the vendor states. "
+                         "Most such features are opt-in, so turn them on after the update."),
+    ("replace", "Replace", "The model's newest release is older than the vendor's first release with an ML-KEM key "
+                           "exchange, or a vendor page, quoted in the Why column, puts the model or its product line at end "
+                           "of life or says it needs new hardware; the models that page covers are this "
+                           "repository's reading of it."),
     ("unknown", "Unknown", "No general release list here names this model, the vendor names only other models for "
                            "its ML-KEM key exchange, or the vendor has not released one for this product line."),
 )
@@ -1407,6 +1424,11 @@ def validate_release_row(where, row, vendor_name, problems):
         problems.add(where, "first_release is after last_release")
     if row["build"] and row["build"] not in RELEASE_BUILD:
         problems.add(where, "build %r: use one of %s" % (row["build"], ", ".join(RELEASE_BUILD)))
+    if row["basis"] and row["basis"] not in RELEASE_BASIS:
+        problems.add(where, "basis %r: use one of %s" % (row["basis"], ", ".join(RELEASE_BASIS)))
+    elif row["basis"] == "list" and BASIS_WORDING.search(row["notes"]):
+        problems.add(where, "basis list, but the notes give a minimum, a range or a first release (%r); use minimum "
+                            "or inferred" % BASIS_WORDING.search(row["notes"]).group(0))
     if row["releases"]:
         listed = split_list(row["releases"])
         if row["releases"] != "; ".join(listed):
@@ -1607,6 +1629,14 @@ def release_name(software, version, vendor_name=""):
     for Cisco IOS XE), prints as it is."""
     if software in RELEASE_NAMES:
         return RELEASE_NAMES[software](bare_release(software, version, vendor_name))
+    last = software.split(" ")[-1] if software else ""
+    if last and version.lower().startswith(last.lower() + " "):
+        # "Firmware 13.8.0" on nShield Firmware prints once: nShield Firmware 13.8.0.
+        return "%s %s" % (software, version[len(last) + 1:])
+    first = re.match(r"([A-Z][A-Za-z]{2,}) \d", version)
+    if first and first.group(1).lower() not in software.lower().split():
+        # "Firmware 13.8.0" on nShield Connect Image is a firmware release, not an image: it prints as it is.
+        return version
     if not software or bare_release(software, version, vendor_name) != version or (
             version.lower() in [n.lower() for n in software_names(software, vendor_name)]):
         return version
@@ -1631,19 +1661,45 @@ def bare_release(software, version, vendor_name=""):
 
 
 def minimum_row(rel_row):
-    """A release row that rests only on a minimum release, such as a data sheet's: the model runs that release
-    and later, so the row is a floor, not the model's last release. The first sentence of its notes names a
-    data sheet or a minimum, and no maximum."""
-    first = first_sentence(rel_row["notes"]) if rel_row and rel_row["notes"] else ""
-    return bool(re.search(r"\bdata ?sheet\b|\bminimum\b", first, re.I)) and not re.search(r"\bmaximum\b", first, re.I)
+    """A release row whose basis is a minimum release only, such as a data sheet's: the model runs that release
+    and later, so the row is a floor, not the model's last release."""
+    return bool(rel_row) and rel_row["basis"] == "minimum"
 
 
 def quoted_row(rel_row):
-    """A release row whose source is not a list that names the model for each release: a minimum release, a
-    matrix's minimum and maximum, or release notes that cover a whole series. An answer that rests on it quotes
-    the row's notes rather than saying a supported-model list names the model."""
-    first = first_sentence(rel_row["notes"]) if rel_row and rel_row["notes"] else ""
-    return minimum_row(rel_row) or bool(re.search(r"\bminimum\b|\bcover the\b[^.;]*\bseries\b", first, re.I))
+    """A release row with no list that names the model for each release. An answer that rests on it quotes the
+    row's notes rather than saying a list names the model."""
+    return bool(rel_row) and rel_row["basis"] in ("minimum", "inferred")
+
+
+def page_statement(row):
+    """A vendor-file row's account of its page: the notes' first sentence after the Basis sentence, which
+    quotes or states what the page says."""
+    text = re.sub(r"^Basis:[^.]*\.\s*", "", row["notes"].strip())
+    return lead_sentence(text) if text else row["product_line"]
+
+
+def lead_sentence(text):
+    """The first sentence of text, without its full stop; a quotation inside it does not end it."""
+    quoted, end = False, len(text)
+    for i, ch in enumerate(text):
+        before, after = text[i - 1] if i else " ", text[i + 1] if i + 1 < len(text) else " "
+        if ch in "'\"\u2018\u201c" and not quoted and (before.isspace() or before in "(:") and not after.isspace():
+            quoted = True
+        elif ch in "'\"\u2019\u201d" and quoted and (after.isspace() or after in ".,;:)"):
+            quoted = False
+            if before in ".!?" and after.isspace():
+                end = i + 1  # 'A quoted sentence.' ends the sentence too
+                break
+        elif ch in ".;!?" and not quoted and after.isspace():
+            end = i + 1
+            break
+    return text[:end].rstrip(";").rstrip(".")
+
+
+def full_sentence(text):
+    """text with one full stop: none is added after a sentence that already ends, inside a quotation or not."""
+    return text if re.search(r"[.!?]['\"\u2019\u201d]?$", text) else text + "."
 
 
 def note_text(rel_row):
@@ -1651,12 +1707,14 @@ def note_text(rel_row):
 
 
 def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(), current=None, eol=(), tops=None,
-                unstated=()):
+                unstated=(), stated=()):
     """One row of part-numbers.csv. General releases decide the answer; special builds count only for a
     model that has no general release, and are mentioned when they add the feature earlier. current maps each
     product line and software to the newest branch any model runs on a general release, and that branch's
     newest list. eol holds vendor-file rows, from the vendor's own public pages, that mark this model or its
-    product line not supported and end of life or needing new hardware."""
+    product line not supported and end of life or needing new hardware. stated holds generally available
+    vendor-file rows that state a PQC key exchange for this model or its product line, with or without a
+    release; an answer with no release rows says what they state."""
     out = OrderedDict((c, "") for c in PARTS_COLUMNS)
     out.update({"Vendor": vendor_name, "Part number": part["part_number"], "Kind": label(PART_KIND, part["kind"]),
                 "Model": part["model"], "Model name": part["model_name"], "Model family": part["model_family"],
@@ -1675,8 +1733,12 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
 
     lines = {r["product_line"] for r in rels}
     features = [f for f in features if f["product_line"] in lines]
-    if newest:
-        out["Newest release"] = rn(newest["last_release"]) + ("" if general else " (special build)")
+    shown_newest = [r for r in (general or special) if not minimum_row(r)]
+    if shown_newest:
+        # A minimum release is a floor, not a release the vendor lists for the model: print none.
+        top = max(shown_newest, key=lambda r: version_key(r["last_release"]))
+        out["Newest release"] = release_name(top["software"], top["last_release"], vendor_name) + (
+            "" if general else " (special build)")
     reached, reached_special = reached_features(features, general), reached_features(features, special)
     shown = reached or reached_special
     if shown:
@@ -1707,7 +1769,16 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
                    "vendor lists it for a special build of %s." % (rn(f["min_version"], software), area,
                                                                   rn(version, software)))
             prefix = "This model runs only a special build of %s or later so far. " % rn(version, software)
-        elif rel_row["source_url"] == part["lifecycle_url"]:
+        elif minimum_row(rel_row):
+            # Only a minimum release is public: the model is taken to run the ML-KEM release.
+            why = ("Inferred: %s publishes no public list of the models each %s release runs. %s %s an ML-KEM key "
+                   "exchange for %s. %s" % (vendor_name, software_names(software, vendor_name)[-1],
+                                            rn(f["min_version"], software),
+                                            "adds" if version == f["min_version"] else "added", area,
+                                            note_text(rel_row)))
+            prefix = "" if version == f["min_version"] else "This model needs %s or later. " % rn(version, software)
+            out["_basis"] = "minimum"
+        elif rel_row["source_url"] == part["lifecycle_url"] and not quoted_row(rel_row):
             # The vendor's lifecycle page, not a supported-model list, names the release for this model.
             text, last = lifecycle_release(software, rel_row["last_release"], rel_row, current, vendor_name)
             why = ("%s %s an ML-KEM key exchange for %s, and the %s lifecycle page %s (%s)." % (
@@ -1732,13 +1803,22 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         if kem and kem_special and version_key(kem_special[0][0]) < version_key(version):
             why += " The vendor also lists this model for a special build of %s." % rn(
                 kem_special[0][0], kem_special[0][2]["software"])
+        if scope_text(f):
+            # The ML-KEM is in the drives, not in the release: the release is the first that takes them.
+            where = f["hardware_generation"].split(";")[0].strip() or "drives"
+            why = re.sub(r"^%s (adds|added) an ML-KEM key exchange for [^.;]*" % re.escape(rn(f["min_version"], software)),
+                         "%s is the first release that supports the %s, which carry an ML-KEM key exchange inside the "
+                         "drive" % (rn(f["min_version"], software), where), why)
         out["Why"] = why + state.get(f["default_state"], "")
         if f["fips_interaction"] == "not-in-fips-mode":
             out["Why"] += " It is off while FIPS mode is on."
         if kem and newest is not rel_row and newest["source_url"] == part["lifecycle_url"]:
-            out["Why"] += " The %s lifecycle page %s (%s)." % (
-                vendor_name, lifecycle_release(newest["software"], newest["last_release"], newest, current,
-                                               vendor_name)[0], newest["source_url"])
+            if not quoted_row(newest):
+                out["Why"] += " The %s lifecycle page %s (%s)." % (
+                    vendor_name, lifecycle_release(newest["software"], newest["last_release"], newest, current,
+                                                   vendor_name)[0], newest["source_url"])
+            elif note_text(newest) not in out["Why"]:
+                out["Why"] += " " + note_text(newest)
         out["What to do"] = prefix + f["customer_action"]
         if part["end_of_support"] and part["end_of_support"] < part["checked_date"]:
             out["Why"] += " Its end of support, %s, had passed when its catalog row was checked on %s." % (
@@ -1754,6 +1834,13 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
     # against the line's first ML-KEM release. It needs release data for the line that reaches that release, so
     # a feature newer than the release files never cuts a model off; validate reports that gap. A data sheet's
     # minimum release is a floor, not the model's last release, and never answers replace.
+    # A row with a min_version is a statement about hardware only for a model it names that already runs that
+    # release; otherwise the release rows decide.
+    eol = [r for r in eol if not r["min_version"] or (
+        r.get("_named") and any(reach(r["min_version"], x) for x in general if x["product_line"] == r["product_line"]))]
+    eol = [r for r in eol if r["product_line"] in lines | {part["product_line"]}] or [
+        r for r in eol if r.get("_named")]
+    eol.sort(key=lambda r: not r.get("_named"))  # a row that names this model before one for its whole line
     cut_off = []
     for line in unique(f["product_line"] for f in kem_lines):
         on_line = [r for r in general if r["product_line"] == line]
@@ -1767,16 +1854,18 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             cut_off = []
             break
         cut_off.append((mine, first_on))
-    if cut_off:
+    if cut_off and not any(r.get("_named") for r in eol):
+        # A vendor page about this very model, such as its end-of-life notice, speaks before the release lists.
         newest, first = min(cut_off, key=lambda x: version_key(x[1]["min_version"]))
         software = newest["software"]
         named = all(f.get("_names") for f in kem_lines)
-        names = first["model_or_series"].rstrip(".") if scope_text(first) else name_list(
-            unique(f["model_or_series"].rstrip(".") for f in kem_lines))
+        # Rows for another area (a management-plane row beside a root-of-trust row) name the same models again.
+        names = first["model_or_series"].rstrip(".") if scope_text(first) else name_list(unique(
+            f["model_or_series"].rstrip(".") for f in kem_lines if f["feature_area"] == first["feature_area"]))
         out.update({"Answer": "replace", "Release source": newest["source_url"], "PQC source": first["source_url"],
                     "PQC feature": "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
                                                 algorithm_text(first) or first["algorithms"])})
-        if newest["source_url"] == part["lifecycle_url"]:
+        if newest["source_url"] == part["lifecycle_url"] and not quoted_row(newest):
             # No supported-model list covers an older model; the vendor's lifecycle page names its last release.
             out["Why"] = ("The %s lifecycle page names %s as the last release for this model; ML-KEM key "
                           "exchange starts at %s." % (vendor_name, rn(newest["last_release"]),
@@ -1801,21 +1890,19 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             out["What to do"] = ("Replace it with a model that runs %s or later to get an ML-KEM key exchange.%s"
                                  % (rn(first["min_version"]), support))
         return out
-    # A row with a min_version is a statement about hardware only for a model it names that already runs that
-    # release; otherwise the release rows decide.
-    eol = [r for r in eol if not r["min_version"] or (
-        r.get("_named") and any(reach(r["min_version"], x) for x in general if x["product_line"] == r["product_line"]))]
-    eol = [r for r in eol if r["product_line"] in lines | {part["product_line"]}] or [
-        r for r in eol if r.get("_named")]
     if eol:
         row = eol[0]
-        state = {"end-of-life": "end of life, with no PQC", "replace-hardware": "needing new hardware for PQC"}
-        basis = first_sentence(row["notes"]) if row["notes"].startswith("Basis:") else ""
+        # The page's own words, with its source; which models it covers is this repository's reading of it.
+        reading = {"end-of-life": "which cannot run a release with an ML-KEM key exchange",
+                   "replace-hardware": "which need new hardware for an ML-KEM key exchange"}
         out.update({"Answer": "replace", "PQC source": row["source_url"],
                     "Release source": newest["source_url"] if newest else ""})
-        out["Why"] = "%s lists %s as %s.%s" % (
-            vendor_name, (row["model_or_series"] or row["product_line"]).rstrip("."), state[row["upgrade_path"]],
-            " " + basis if basis else "")
+        if first:
+            out["PQC feature"] = "%s (%s)" % (label(FEATURE_AREA, first["feature_area"]),
+                                              algorithm_text(first) or first["algorithms"])
+        out["Why"] = "%s (%s). This repository reads it as covering %s, %s." % (
+            page_statement(row), row["source_url"], (row["model_or_series"] or row["product_line"]).rstrip("."),
+            reading[row["upgrade_path"]])
         support = (" Its end of support is %s." % part["end_of_support"]) if part["end_of_support"] else (
             " Its end-of-support date is on the vendor's lifecycle page (%s)." % lifecycle_text(part)
             if lifecycle_text(part) else "")
@@ -1828,11 +1915,34 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         return out
     out["Answer"] = "unknown"
     if not rels:
-        out["Why"] = "No supported-release list in this repository names this model." + (
-            " Catalog note: " + part["notes"] if part["notes"] else "")
-        out["What to do"] = "Ask the vendor which releases this model runs and whether any adds an ML-KEM key exchange."
+        if stated:
+            # The vendor states the feature for this model or its line; only the release it runs is not public.
+            said, named_rows = [], [f for f in stated if f.get("_named")]
+            for f in stated:
+                said.append("%s states %s (%s) for %s%s (%s)." % (
+                    vendor_name, label(FEATURE_AREA, f["feature_area"]),
+                    algorithm_text(f) or f["algorithms"] or "algorithm not named",
+                    part["model"] if f in named_rows else f["model_or_series"].rstrip("."),
+                    " from " + f["min_version"] if f["min_version"] else "",
+                    f["source_url"]))
+            out["Why"] = " ".join(unique(said)) + (" No public release list names this model, so only the "
+                                                   "release it runs is not known here.")
+            out["PQC source"] = stated[0]["source_url"]
+            first_min = next((f["min_version"] for f in stated if f["min_version"]), "")
+            action = first_sentence(stated[0]["customer_action"]) if stated[0]["customer_action"] else ""
+            out["What to do"] = ("Ask the vendor whether this model runs %s or later." % first_min if first_min
+                                 else "Ask the vendor which release this model needs for it.") + (
+                " " + action if action else "")
+        else:
+            out["Why"] = "No supported-release list in this repository names this model." + (
+                " Catalog note: " + part["notes"] if part["notes"] else "")
+            out["What to do"] = ("Ask the vendor which releases this model runs and whether any adds an ML-KEM key "
+                                 "exchange.")
+        for f in [f for f in unstated if f["notes"]][:0 if stated else 1]:
+            out["Why"] += " " + full_sentence(lead_sentence(f["notes"]))
         return out
     out["Release source"] = newest["source_url"]
+    own = []
     if general and first:
         out["Why"] = ("%s has an ML-KEM key exchange for %s on the models the vendor names, and this model is not "
                       "among them, though its newest release is %s." % (
@@ -1846,12 +1956,12 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
         out["What to do"] = ("Ask the vendor which general release will support this model and whether it has "
                              "an ML-KEM key exchange.")
     else:
-        out["Why"] = "%s has no generally available ML-KEM key exchange for %s yet." % (
-            vendor_name, name_list(unique(r["product_line"] for r in rels)))
+        # A vendor-file row that names this model and finds no statement gives the reason in its own words.
+        own = [f for f in unstated if f["notes"] and f["product_line"] in lines | {part["product_line"]}][:1]
+        out["Why"] = full_sentence(lead_sentence(own[0]["notes"])) if own else (
+            "No %s page cited here names a generally available ML-KEM key exchange for %s." % (
+                vendor_name, name_list(unique(r["product_line"] for r in rels))))
         out["What to do"] = "Watch the vendor page; ask the vendor for a release and date."
-        # A vendor-file row that finds no statement for this line says what it does and does not rest on.
-        for f in [f for f in unstated if f["product_line"] in lines and f["notes"]][:1]:
-            out["Why"] += " " + first_sentence(f["notes"])
         planned = [f for f in planned if f["product_line"] in lines]
         if planned:
             # A row with a first release names it, with its feature areas; one without names what it covers.
@@ -1866,6 +1976,10 @@ def answer_part(part, rels, features, limits, vendor_name, planned=(), kem_all=(
             out["Why"] += " Announced or in preview: %s." % name_list(
                 ["%s (%s)" % (k, ", ".join(v)) if v else k for k, v in areas.items()])
             out["PQC source"] = planned[0]["source_url"]
+    # A vendor-file row that names this model and finds no statement says what it does and does not rest on.
+    for f in [f for f in unstated if f["notes"] and f["product_line"] in lines | {part["product_line"]}][:1]:
+        if f not in own:
+            out["Why"] += " " + full_sentence(lead_sentence(f["notes"]))
     current = current or {}
     # A data sheet's minimum release says nothing about the newest branch's list.
     listed = [r for r in general if not minimum_row(r)]
@@ -1928,14 +2042,22 @@ def part_answers(registry, data, catalog, releases):
                         if r["availability"] == "ga" and has_pqc_feature(r) and version_key(r["min_version"])]
             limits = [r for r in mine if r["availability"] in NO_FEATURE and version_key(r["min_version"])]
             planned = [r for r in general + mine if r["availability"] in ("announced", "preview")]
-            unstated = [r for r in mine if r["availability"] == "none-found"
-                        and r["pqc_key_exchange"] != "n/a"]
+            line_keys = {part_key(part["product_line"]), part_key(part["model_family"])}
+            # A none-found row speaks for a model it names, or for the model's series when it names exactly that.
+            unstated = [r for r in mine + general if r["availability"] == "none-found"
+                        and r["pqc_key_exchange"] != "n/a" and (r in mine or part_key(r["model_or_series"]) == part_key(
+                            part["model_family"]))]
+            stated = [dict(r, _named=r in mine) for r in mine + general if r["availability"] == "ga"
+                      and r["source_access"] == "public" and r["source_type"] in ("vendor-docs", "vendor-announcement")
+                      and r["pqc_key_exchange"] in ("yes", "unknown") and r["feature_area"] != "crypto-inventory"
+                      and (r in mine or line_keys & {
+                          part_key(t) for t in re.split(r"[,;/()]|\band\b", r["model_or_series"])})]
             eol = [dict(r, _named=r in mine) for r in general + mine
                    if r["availability"] == "not-supported" and r["upgrade_path"] in NO_UPGRADE
                    and r["source_access"] == "public"
                    and r["source_type"] in ("vendor-docs", "vendor-announcement")]
             out.append(answer_part(part, rel_by_model.get(part["model"], []), features, limits,
-                                   registry[slug]["vendor"], planned, kem_all, current, eol, tops, unstated))
+                                   registry[slug]["vendor"], planned, kem_all, current, eol, tops, unstated, stated))
     return out
 
 
@@ -1983,7 +2105,16 @@ def parts_page(slug, entry, answers):
         # A column with nothing in it for this vendor, such as gated end-of-support dates, is left out.
         columns = [c for c in columns if c == "Model" or any(r[c] for r in rows)]
         behind = sum(1 for g in groups if g[0].get("_not_current"))
-        meaning = PART_ANSWER[answer]["meaning"] + (
+        inferred = sum(1 for g in groups if g[0].get("_basis") == "minimum")
+        meaning = PART_ANSWER[answer]["meaning"]
+        if inferred:
+            # The vendor publishes only a minimum release per model: say so before anything else.
+            meaning = ("Inferred%s: %s publishes no public list of the models each release runs, so %s on a minimum "
+                       "release the vendor states for each model. %s" % (
+                           "" if inferred == len(groups) else " for %d of these models" % inferred,
+                           md(entry["vendor"]), "these answers rest" if inferred == len(groups) else "their answers rest",
+                           meaning))
+        meaning += (
             " %d of these models are not on a current branch: their newest release is on an older branch than "
             "the newest one for their software." % behind if behind else "")
         out += ["## %s (%d models)" % (title, model_counts[answer]), "", meaning, "",
@@ -2207,7 +2338,7 @@ def schema_text():
             "| Category | Covers |", "|---|---|"]
     out += ["| %s | %s |" % (c, d["meaning"]) for c, d in CATEGORY.items()]
     for title, values in (("kind (data/catalog)", PART_KIND), ("build (data/releases)", RELEASE_BUILD),
-                          ("Answer (part-numbers.csv)", PART_ANSWER)):
+                          ("basis (data/releases)", RELEASE_BASIS), ("Answer (part-numbers.csv)", PART_ANSWER)):
         out += ["", "### " + title, "", "| Value | Shown as | Meaning |", "|---|---|---|"]
         out += ["| `%s` | %s | %s |" % (v, d["label"], d["meaning"]) for v, d in values.items()]
     out += ["", "### Vendor status (derived)", "", "| Status | Rule |", "|---|---|"]
@@ -2514,12 +2645,39 @@ def check_release_reach(data, releases, problems):
                                  f["product_line"], f["min_version"], slug))
 
 
+def check_general_rows(data, catalog, releases, problems):
+    """A released ML-KEM row that names no catalog model applies to every model on its product line. When the
+    line has more than one such row for a feature and one of them names a model family, the families would
+    borrow each other's release and advice: such a row must name its catalog models."""
+    for slug, rows in catalog.items():
+        keys, all_models = model_keys(rows), unique(r["model"] for r in rows)
+        families = {}
+        for r in rows:
+            families.setdefault(r["product_line"], set()).add(part_key(r["model_family"]))
+        lines = {r["product_line"] for r in releases.get(slug, [])}
+        general = {}
+        for i, f in enumerate(data.get(slug, []), start=2):
+            if f["availability"] == "ga" and f["pqc_key_exchange"] == "yes" and version_key(f["min_version"]) \
+                    and f["product_line"] in lines and not named_models(f, keys, all_models):
+                text = part_key(f["model_or_series"])
+                general.setdefault((f["product_line"], f["feature_area"]), []).append(
+                    (i, any(k and k in text for k in families.get(f["product_line"], ()))))
+        for (line, area), found in general.items():
+            family_rows = [i for i, fam in found if fam]
+            if len(found) > 1 and family_rows:
+                problems.add(rel(DATA_DIR / (slug + ".csv")),
+                             "rows %s name a model family of %s but no catalog model, so each %s ML-KEM row applies "
+                             "to every model on the line; name the models in model_or_series" % (
+                                 ", ".join(map(str, family_rows)), line, area))
+
+
 def cmd_validate(args):
     registry, data, problems = load_all()
     parts = load_parts(registry, data, problems)
     check_docs(problems)
     if not problems.items:
         check_release_reach(data, parts[1], problems)
+        check_general_rows(data, parts[0], parts[1], problems)
     lookups = 0 if problems.items else check_part_lookup(registry, data, parts, problems)
     if problems:
         print("\n".join(problems.items))

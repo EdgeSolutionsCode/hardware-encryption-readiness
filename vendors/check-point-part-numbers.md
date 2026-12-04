@@ -1,15 +1,21 @@
 # Check Point part numbers
 
-Can each Check Point part number get a post-quantum (ML-KEM) key exchange? 231 part numbers and models from 78 models: update 152, replace 54, unknown 25.
+Can each Check Point part number get a post-quantum (ML-KEM) key exchange? 231 part numbers and models from 78 models: update 162, replace 54, unknown 15.
 
 Generated from [data/catalog/check-point.csv](../data/catalog/check-point.csv), [data/releases/check-point.csv](../data/releases/check-point.csv) and [data/vendors/check-point.csv](../data/vendors/check-point.csv); every part number with its sources is in [part-numbers.csv](../part-numbers.csv). The product page is [Check Point](check-point.md).
 
-## Can get it by a software update (49 models)
+## Can get it by a software update (55 models)
 
-A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
+A release this model runs adds an ML-KEM key exchange. The Why column in part-numbers.csv says what shows that the model runs it: a vendor list that names the model for each release, a vendor page quoted in its own words, or, where it starts "Inferred:", a minimum release the vendor states. Most such features are opt-in, so turn them on after the update.
 
 | Model | Model name | Part numbers | PQC release | Newest release | End of support |
 |---|---|---|---|---|---|
+| MLS200 | Quantum MLS200 Maestro Lightspeed | CPAP-SG-MLS200-MHS, CPAP-SG-MLS202-MHS and CPAP-SG-MLS203-MHS | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
+| QLS250 | Quantum QLS250 Lightspeed Firewall | CPAP-SG-QLS250 | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
+| MLS400 | Quantum MLS400 Maestro Lightspeed | CPAP-SG-MLS400-MHS, CPAP-SG-MLS402-MHS and CPAP-SG-MLS403-MHS | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
+| QLS450 | Quantum QLS450 Lightspeed Firewall | CPAP-SG-QLS450 | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
+| QLS650 | Quantum QLS650 Lightspeed Firewall | CPAP-SG-QLS650 | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
+| QLS800 | Quantum QLS800 Lightspeed Firewall | CPAP-SG-QLS800 | R82 with Jumbo Hotfix Take 41 | R82.20 | 2031-10-31 |
 | SGM400 | Security Gateway Module SGM400 | CPAP-SGM400 | R82 with Jumbo Hotfix Take 41 | R82 | 2029-01-31 |
 | SSM440 | Security Switch Module SSM440 | CPAP-SSM440 and CPAP-SSM440-100G | R82 with Jumbo Hotfix Take 41 | R82 | 2029-01-31 |
 | 44000 | Check Point 44000 Security System | CPAP-CHASSIS-44000 | R82 with Jumbo Hotfix Take 41 | R82 | 2029-01-31 |
@@ -62,7 +68,7 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (16 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
+The model's newest release is older than the vendor's first release with an ML-KEM key exchange, or a vendor page, quoted in the Why column, puts the model or its product line at end of life or says it needs new hardware; the models that page covers are this repository's reading of it.
 
 | Model | Model name | Part numbers | Newest release | End of support | Why |
 |---|---|---|---|---|---|
@@ -83,22 +89,16 @@ The newest release whose supported-model list names this model is older than the
 | 21700 | Check Point 21700 Appliance | CPAP-SG21700-NGFW, CPAP-SG21700-NGFW-SAM-BUN, CPAP-SWG21700 and 2 more | R80.40 | 2022-06-30 | The Check Point lifecycle page names R80.40 as the last release for this model; ML-KEM key exchange starts at R82 with Jumbo Hotfix Take 41. |
 | 21800 |  |  | R80.40 | 2022-06-30 | The Check Point lifecycle page names R80.40 as the last release for this model; ML-KEM key exchange starts at R82 with Jumbo Hotfix Take 41. |
 
-## Unknown (13 models)
+## Unknown (7 models)
 
 No general release list here names this model, the vendor names only other models for its ML-KEM key exchange, or the vendor has not released one for this product line.
 
 | Model | Model name | Part numbers | End of sale | Why |
 |---|---|---|---|---|
-| MHO-140 | Maestro Hyperscale Orchestrator 140 | CPAP-MHO-140 |  | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| MHO-170 | Maestro Hyperscale Orchestrator 170 | CPAP-MHO-170 | 2021-07-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| MHO-175 | Maestro Hyperscale Orchestrator 175 | CPAP-MHO-175 and CPAP-MHO-175-AC |  | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| MHO-200 | Maestro Hyperscale Orchestrator 200 | CPAP-MHO-200-AC and CPAP-MHO-200-DC |  | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| MLS200 | Quantum MLS200 Maestro Lightspeed | CPAP-SG-MLS200-MHS, CPAP-SG-MLS202-MHS and CPAP-SG-MLS203-MHS | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| QLS250 | Quantum QLS250 Lightspeed Firewall | CPAP-SG-QLS250 | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| MLS400 | Quantum MLS400 Maestro Lightspeed | CPAP-SG-MLS400-MHS, CPAP-SG-MLS402-MHS and CPAP-SG-MLS403-MHS | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| QLS450 | Quantum QLS450 Lightspeed Firewall | CPAP-SG-QLS450 | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| QLS650 | Quantum QLS650 Lightspeed Firewall | CPAP-SG-QLS650 | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
-| QLS800 | Quantum QLS800 Lightspeed Firewall | CPAP-SG-QLS800 | 2026-10-31 | Check Point has no generally available ML-KEM key exchange for Quantum Maestro and ElasticXL (Security Groups) yet. PQC on Maestro is only an inference: the VPN administration guides say Quantum Safe Key Exchange "is supported only for Security Gateways with version R82 and higher" and name no Maestro Security Group or orchestrator. |
+| MHO-140 | Maestro Hyperscale Orchestrator 140 | CPAP-MHO-140 |  | R82 with Jumbo Hotfix Take 41 has an ML-KEM key exchange for IPsec / IKEv2 on the models the vendor names, and this model is not among them, though its newest release is R82.20. No Check Point page settles whether Quantum Safe Key Exchange applies to the Maestro Hyperscale Orchestrators: the VPN administration guides say it "is supported only for Security Gateways with version R82 and higher", and the R82 release notes' Security Gateway table, which lists the Lightspeed MLS200, MLS400 and QLS250 to QLS800, does not list the orchestrators. |
+| MHO-170 | Maestro Hyperscale Orchestrator 170 | CPAP-MHO-170 | 2021-07-31 | R82 with Jumbo Hotfix Take 41 has an ML-KEM key exchange for IPsec / IKEv2 on the models the vendor names, and this model is not among them, though its newest release is R82.20. No Check Point page settles whether Quantum Safe Key Exchange applies to the Maestro Hyperscale Orchestrators: the VPN administration guides say it "is supported only for Security Gateways with version R82 and higher", and the R82 release notes' Security Gateway table, which lists the Lightspeed MLS200, MLS400 and QLS250 to QLS800, does not list the orchestrators. |
+| MHO-175 | Maestro Hyperscale Orchestrator 175 | CPAP-MHO-175 and CPAP-MHO-175-AC |  | R82 with Jumbo Hotfix Take 41 has an ML-KEM key exchange for IPsec / IKEv2 on the models the vendor names, and this model is not among them, though its newest release is R82.20. No Check Point page settles whether Quantum Safe Key Exchange applies to the Maestro Hyperscale Orchestrators: the VPN administration guides say it "is supported only for Security Gateways with version R82 and higher", and the R82 release notes' Security Gateway table, which lists the Lightspeed MLS200, MLS400 and QLS250 to QLS800, does not list the orchestrators. |
+| MHO-200 | Maestro Hyperscale Orchestrator 200 | CPAP-MHO-200-AC and CPAP-MHO-200-DC |  | R82 with Jumbo Hotfix Take 41 has an ML-KEM key exchange for IPsec / IKEv2 on the models the vendor names, and this model is not among them, though its newest release is R82.20. No Check Point page settles whether Quantum Safe Key Exchange applies to the Maestro Hyperscale Orchestrators: the VPN administration guides say it "is supported only for Security Gateways with version R82 and higher", and the R82 release notes' Security Gateway table, which lists the Lightspeed MLS200, MLS400 and QLS250 to QLS800, does not list the orchestrators. |
 | SSM160 | Security Switch Module SSM160 | CPAP-SSM160 | 2017-12-31 | No supported-release list in this repository names this model. Catalog note: Module shared by 41000 and 61000; listed once under 41000. Lifecycle dates are printed as month and year (or day, month and year) and a month-only date is read as the last day of the month. The lifecycle page lists no supported software version for this model. |
 | 41000 | Check Point 41000 Security System | CPAP-SG41005-BASE, CPAP-SG41005-BASE-DC, CPAC-CHASSIS-41000 and 1 more | 2017-12-31 | No supported-release list in this repository names this model. Catalog note: Lifecycle dates are printed as month and year (or day, month and year) and a month-only date is read as the last day of the month. The lifecycle page lists no supported software version for this model. |
 | 61000 | Check Point 61000 Security System | CPAP-SG61005-NG-BASE, CPAP-SG61005-BASE-NG-DC, CPAC-CHASSIS-61000-NG and 1 more | 2017-12-31 | No supported-release list in this repository names this model. Catalog note: Lifecycle dates are printed as month and year (or day, month and year) and a month-only date is read as the last day of the month. The lifecycle page lists no supported software version for this model. |

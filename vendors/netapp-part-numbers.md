@@ -8,7 +8,7 @@ End-of-sale and end-of-support dates are behind a free account login: https://hw
 
 ## Can get it by a software update (45 models)
 
-A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
+A release this model runs adds an ML-KEM key exchange. The Why column in part-numbers.csv says what shows that the model runs it: a vendor list that names the model for each release, a vendor page quoted in its own words, or, where it starts "Inferred:", a minimum release the vendor states. Most such features are opt-in, so turn them on after the update.
 
 | Model | Model name | PQC release | Newest release |
 |---|---|---|---|
@@ -60,28 +60,28 @@ A release whose supported-model list names this model adds an ML-KEM key exchang
 
 ## Needs replacement (18 models)
 
-The newest release whose supported-model list names this model is older than the vendor's first release with an ML-KEM key exchange, or the vendor's own page puts the model or its whole product line at end of life or says it needs new hardware for PQC.
+The model's newest release is older than the vendor's first release with an ML-KEM key exchange, or a vendor page, quoted in the Why column, puts the model or its product line at end of life or says it needs new hardware; the models that page covers are this repository's reading of it.
 
 | Model | Model name | Newest release | Why |
 |---|---|---|---|
-| AFF A200 | AFF A200 | ONTAP 9.11.1 | The NetApp lifecycle page names ONTAP 9.11.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF A300 | AFF A300 | ONTAP 9.16.1 | The NetApp lifecycle page names ONTAP 9.16.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF A320 | AFF A320 | ONTAP 9.14.1 | The NetApp lifecycle page names ONTAP 9.14.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF A700s | AFF A700s | ONTAP 9.14.1 | The NetApp lifecycle page names ONTAP 9.14.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF8020 | AFF8020 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF8040 | AFF8040 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF8060 | AFF8060 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| AFF8080 | AFF8080 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS2520 | FAS2520 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS2552 | FAS2552 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS2554 | FAS2554 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS2620 | FAS2620 | ONTAP 9.11.1 | The NetApp lifecycle page names ONTAP 9.11.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS2650 | FAS2650 | ONTAP 9.11.1 | The NetApp lifecycle page names ONTAP 9.11.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS8020 | FAS8020 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS8040 | FAS8040 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS8060 | FAS8060 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS8080 | FAS8080 | ONTAP 9.8 | The NetApp lifecycle page names ONTAP 9.8 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
-| FAS8200 | FAS8200 | ONTAP 9.16.1 | The NetApp lifecycle page names ONTAP 9.16.1 as the last release for this model; ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF A200 | AFF A200 | ONTAP 9.11.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.12.1, so ONTAP 9.11.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF A300 | AFF A300 | ONTAP 9.16.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.17.1, so ONTAP 9.16.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF A320 | AFF A320 | ONTAP 9.14.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.15.1, so ONTAP 9.14.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF A700s | AFF A700s | ONTAP 9.14.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.15.1, so ONTAP 9.14.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF8020 | AFF8020 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF8040 | AFF8040 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF8060 | AFF8060 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| AFF8080 | AFF8080 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS2520 | FAS2520 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS2552 | FAS2552 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS2554 | FAS2554 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS2620 | FAS2620 | ONTAP 9.11.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.12.1, so ONTAP 9.11.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS2650 | FAS2650 | ONTAP 9.11.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.12.1, so ONTAP 9.11.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS8020 | FAS8020 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS8040 | FAS8040 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS8060 | FAS8060 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS8080 | FAS8080 | ONTAP 9.8 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.9.1, so ONTAP 9.8 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
+| FAS8200 | FAS8200 | ONTAP 9.16.1 | NetApp's page of hardware no longer supported lists the model as no longer supported from ONTAP 9.17.1, so ONTAP 9.16.1 is the newest release that supports it. The page does not name the first release. ML-KEM key exchange starts at ONTAP 9.18.1. |
 
 ## Unknown (16 models)
 
@@ -92,16 +92,16 @@ No general release list here names this model, the vendor names only other model
 | AFF A220 | AFF A220 | No supported-release list in this repository names this model. Catalog note: NetApp's end-of-availability page lists it as no longer available for purchase but still supported. No public NetApp page names the ONTAP releases that support this model. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
 | AFF C190 | AFF C190 | No supported-release list in this repository names this model. Catalog note: NetApp's end-of-availability page lists it as no longer available for purchase but still supported. No public NetApp page names the ONTAP releases that support this model. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
 | E2700 | NetApp E2700 | No supported-release list in this repository names this model. Catalog note: NetApp's page of earlier E-Series versions names the E2700 series. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
-| E2800 | NetApp E2800 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| E4000 | NetApp E4000 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
+| E2800 | NetApp E2800 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| E4000 | NetApp E4000 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
 | E5600 | NetApp E5600 | No supported-release list in this repository names this model. Catalog note: NetApp's page of earlier E-Series versions names the E5600 series. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
-| E5700 | NetApp E5700 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| EF50 | NetApp EF50 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| EF80 | NetApp EF80 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| EF280 | NetApp EF280 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| EF300 | NetApp EF300 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
+| E5700 | NetApp E5700 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| EF50 | NetApp EF50 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| EF80 | NetApp EF80 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| EF280 | NetApp EF280 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| EF300 | NetApp EF300 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
 | EF300C | NetApp EF300C | No supported-release list in this repository names this model. Catalog note: NetApp's E-Series hardware overview lists the EF300C series. NetApp's What's new page says SANtricity OS 11.90R1 introduces the EF300C. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
 | EF560 | NetApp EF560 | No supported-release list in this repository names this model. Catalog note: NetApp's page of earlier E-Series versions names the EF560 series. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |
-| EF570 | NetApp EF570 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
-| EF600 | NetApp EF600 | NetApp has no generally available ML-KEM key exchange for SANtricity yet. |
+| EF570 | NetApp EF570 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
+| EF600 | NetApp EF600 | No NetApp page cited here names a generally available ML-KEM key exchange for SANtricity. |
 | EF600C | NetApp EF600C | No supported-release list in this repository names this model. Catalog note: NetApp's E-Series hardware overview lists the EF600C series. NetApp's What's new page says SANtricity OS 11.90R1 introduces the EF600C. Orderable part numbers and end-of-availability and end-of-support dates are in NetApp Hardware Universe (hwu.netapp.com), which needs a free NetApp login. |

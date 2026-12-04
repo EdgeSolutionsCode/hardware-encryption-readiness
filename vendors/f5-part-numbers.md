@@ -6,7 +6,7 @@ Generated from [data/catalog/f5.csv](../data/catalog/f5.csv), [data/releases/f5.
 
 ## Can get it by a software update (54 models)
 
-A release whose supported-model list names this model adds an ML-KEM key exchange. Most such features are opt-in, so turn them on after the update.
+A release this model runs adds an ML-KEM key exchange. The Why column in part-numbers.csv says what shows that the model runs it: a vendor list that names the model for each release, a vendor page quoted in its own words, or, where it starts "Inferred:", a minimum release the vendor states. Most such features are opt-in, so turn them on after the update.
 
 | Model | Model name | Part numbers | PQC release | Newest release | End of support |
 |---|---|---|---|---|---|

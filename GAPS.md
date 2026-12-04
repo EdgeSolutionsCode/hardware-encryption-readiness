@@ -76,9 +76,10 @@ For each vendor: the products with no public PQC information found, details behi
 - Quantum Security Gateway, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway on virtual machines and open servers, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Scalable Chassis, IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
+- Quantum Maestro and ElasticXL (Security Groups), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway (R82 release), IPsec / IKEv2: please confirm how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Quantum Security Gateway (HTTPS Inspection), TLS: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
-- Quantum Security Gateway, Quantum Security Gateway on virtual machines and open servers, Quantum Scalable Chassis and Quantum Security Gateway (R82 release) use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
+- Quantum Security Gateway, Quantum Security Gateway on virtual machines and open servers, Quantum Scalable Chassis, Quantum Maestro and ElasticXL (Security Groups) and 1 more use pre-standard algorithms. Will an update move them to ML-KEM, ML-DSA or SLH-DSA?
 
 ## Ciena
 
@@ -87,7 +88,7 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## Cisco
 
-- No public PQC information found for Catalyst 8000 Edge (IOS XE), Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight and 4 more. Is PQC supported or planned, and from which release?
+- No public PQC information found for Catalyst 8000 Edge (IOS XE), Catalyst 9000 switches (IOS XE), Catalyst 9800 wireless controllers (IOS XE), Cisco MDS 9000, Secure Firewall Management Center, Meraki MX, MS, MR, Catalyst Center, Umbrella and Secure Access, Unified Communications Manager, Web and network security appliances, Cisco UCS, Cisco Intersight and 5 more. Is PQC supported or planned, and from which release?
 - Cisco 8000 Series Secure Routers (IOS XE), IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether it runs hybrid and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), SSH: please confirm whether it is on by default, how it behaves in FIPS mode and whether PQC runs in hardware or software, and its throughput cost.
 - Cisco 8000 Series Secure Routers (IOS XE), MACsec: please confirm whether it is on by default and whether PQC runs in hardware or software, and its throughput cost.
@@ -373,7 +374,7 @@ For each vendor: the products with no public PQC information found, details behi
 
 ## IBM
 
-- No public PQC information found for IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11), IBM Z / LinuxONE, IBM Power: firmware, IBM FlashSystem: Storage Virtualize, IBM Storage: Scale, Ceph, DS8000, IBM Cloud and IBM WebSphere and integration. Is PQC supported or planned, and from which release?
+- No public PQC information found for IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11), IBM Z / LinuxONE, IBM Power: firmware, IBM SAN Volume Controller, IBM FlashSystem: Storage Virtualize, IBM Storage: Scale, Ceph, DS8000, IBM Cloud and IBM WebSphere and integration. Is PQC supported or planned, and from which release?
 - IBM Z / LinuxONE: Crypto Express HSM (CCA and EP11), Other: please confirm how it behaves in FIPS mode, whether it runs hybrid, whether ML-KEM sets the session keys and how installed gear gets it.
 - IBM Z / LinuxONE: Linux on IBM Z software, TLS: please confirm which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether ML-KEM sets the session keys and whether PQC runs in hardware or software, and its throughput cost.
 - IBM Z / LinuxONE: firmware, Secure boot: please confirm the first release that has it and how it behaves in FIPS mode.
@@ -511,6 +512,7 @@ For each vendor: the products with no public PQC information found, details behi
 - SR OS (IP routers), SSH: please confirm how it behaves in FIPS mode.
 - SR OS (IP routers), TLS: please confirm how it behaves in FIPS mode.
 - SR OS IPsec (ISA / VSR), IPsec / IKEv2: please confirm how it behaves in FIPS mode, whether an update can change the algorithm, whether PQC runs in hardware or software, and its throughput cost and how installed gear gets it.
+- 7705 SAR (TLS), TLS: please confirm the first release that has it, which algorithms, whether it is on by default, how it behaves in FIPS mode, whether it runs hybrid, whether an update can change the algorithm, whether ML-KEM sets the session keys and 2 more.
 - SR OS ANYsec, MACsec: please confirm which algorithms, how it behaves in FIPS mode and how installed gear gets it.
 - ANYsec on other Nokia routers, MACsec: please confirm the first release that has it, which algorithms, how it behaves in FIPS mode, whether an update can change the algorithm and how installed gear gets it.
 - Nokia Quantum-Safe Networks optical (1830), Other: please confirm the first release that has it, how it behaves in FIPS mode, how installed gear gets it, which algorithms, whether it is on by default and whether an update can change the algorithm.

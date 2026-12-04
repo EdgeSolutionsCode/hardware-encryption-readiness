@@ -49,13 +49,13 @@ Part numbers come from each vendor's public pages: its datasheets, ordering guid
 | Vendor | Models | Part numbers and models | Update | Replace | Unknown |
 |---|---|---|---|---|---|
 | [Arista Networks](vendors/arista-part-numbers.md) | 306 | 1027 | 116 | 54 | 136 |
-| [Check Point](vendors/check-point-part-numbers.md) | 78 | 231 | 49 | 16 | 13 |
-| [Cisco](vendors/cisco-part-numbers.md) | 408 | 752 | 56 | 208 | 144 |
-| [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 24 | 15 | 7 |
+| [Check Point](vendors/check-point-part-numbers.md) | 78 | 231 | 55 | 16 | 7 |
+| [Cisco](vendors/cisco-part-numbers.md) | 408 | 752 | 56 | 90 | 262 |
+| [Entrust](vendors/entrust-part-numbers.md) | 46 | 58 | 21 | 15 | 10 |
 | [F5](vendors/f5-part-numbers.md) | 133 | 897 | 54 |  | 79 |
 | [Fortinet](vendors/fortinet-part-numbers.md) | 369 | 509 | 160 | 75 | 134 |
 | [IBM](vendors/ibm-part-numbers.md) | 24 | 62 | 3 | 18 | 3 |
-| [Lenovo](vendors/lenovo-part-numbers.md) | 106 | 7671 | 7 |  | 99 |
+| [Lenovo](vendors/lenovo-part-numbers.md) | 106 | 7735 | 7 |  | 99 |
 | [NetApp](vendors/netapp-part-numbers.md) | 79 | 79 | 45 | 18 | 16 |
 | [Nokia](vendors/nokia-part-numbers.md) | 78 | 78 |  |  | 78 |
 | [Palo Alto Networks](vendors/palo-alto-networks-part-numbers.md) | 107 | 126 | 75 | 32 |  |
@@ -139,7 +139,7 @@ HPE ships LMS-signed firmware and ML-DSA certificates on ProLiant Gen12 servers 
 Models, platforms and releases that will not get PQC as installed. A row is listed here when the vendor says the model or platform cannot run the release that carries PQC, when the vendor's end-of-life or end-of-sale notice covers it, or when the vendor's sources say PQC needs newer hardware. Each vendor page says which applies and what to do.
 
 <!-- BEGIN GENERATED: cannot-upgrade -->
-215 product rows from 65 vendors. Each vendor's page lists every model, what to do and the source.
+219 product rows from 65 vendors. Each vendor's page lists every model, what to do and the source.
 
 - **APCON**: IntellaFlex blades (3000 series) (IntellaFlex blades incl. EdgeSwitch and more); HyperEngine bundles (3000 series); Packet Controller blades; and 6 more. [Every model and its source](vendors/apcon.md#cant-be-upgraded)
 - **Arcserve**: Arcserve OneXafe (OneXafe 4500 Series). [Every model and its source](vendors/arcserve.md#cant-be-upgraded)
@@ -150,7 +150,7 @@ Models, platforms and releases that will not get PQC as installed. A row is list
 - **Barracuda**: CloudGen Firewall (F18 Rev. A); CloudGen Firewall (F400 Rev. A, F400 Rev. B); CloudGen Firewall (F600 Rev. A, F600 Rev. B, F600 Rev. C); and 11 more. [Every model and its source](vendors/barracuda.md#cant-be-upgraded)
 - **Broadcom**: Brocade Fibre Channel (Brocade X6-4/X6-8 Director chassis and G620 Switch). [Every model and its source](vendors/broadcom.md#cant-be-upgraded)
 - **Cato Networks**: Cato Socket (X1500A); Cato Socket (X1700A). [Every model and its source](vendors/cato-networks.md#cant-be-upgraded)
-- **Cisco**: Catalyst 8000 Edge (IOS XE) (C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T and more); Cisco ISR 900 (IOS) (Cisco 900 Series Integrated Services Routers); Catalyst 8000 Edge and ISR 1000 (IOS XE) (Cisco 1000 Series Integrated Services Routers and ISR1100 Series Routers); and 1 more. [Every model and its source](vendors/cisco.md#cant-be-upgraded)
+- **Cisco**: Catalyst 8000 Edge (IOS XE) (C8200-1N-4T, C8200L-1N-4T, C8300-1N1S-4T2X, C8300-1N1S-6T and more); Catalyst 8000 Edge and ISR 1000 (IOS XE) (C1112-8P, C1113-8P, C1113-8PM, C1116-4P, C1117-4P, C1117-4PM and more); Cisco ISR 900 (IOS) (Cisco 900 Series Integrated Services Routers); and 4 more. [Every model and its source](vendors/cisco.md#cant-be-upgraded)
 - **Citrix**: NetScaler MPX (NetScaler MPX 9700). [Every model and its source](vendors/citrix.md#cant-be-upgraded)
 - **Cohesity**: NetBackup Access Appliance (formerly Veritas Access Appliance) (Access Appliance 3340 and 3350). [Every model and its source](vendors/cohesity.md#cant-be-upgraded)
 - **Commvault**: Commvault HyperScale X (HyperScale 1.5 Appliance); Commvault HyperScale X (HyperScale 1.5 Reference Architecture). [Every model and its source](vendors/commvault.md#cant-be-upgraded)
@@ -196,7 +196,7 @@ Models, platforms and releases that will not get PQC as installed. A row is list
 - **Synology**: RackStation XS series (DSM) (RS18016xs+, RS18017xs+, RS3617xs, RS3617RPxs, RS3617xs+ and more); RackStation Plus series (DSM) (RS2416+, RS2416RP+, RS2418+, RS2418RP+, RS2818RP+, RS818+ and more); RackStation Value series (DSM) (RS816, RS217); and 3 more. [Every model and its source](vendors/synology.md#cant-be-upgraded)
 - **Tanium**: Tanium Platform (Tanium Client on Oracle Solaris 10 U8, U9, U10 (SPARC, x86)); Tanium Platform (Tanium Client on Windows Server 2008 and Windows Vista). [Every model and its source](vendors/tanium.md#cant-be-upgraded)
 - **Tenable**: Nessus (Nessus on Windows 32-bit and macOS 13); Nessus Agent (Tenable Agent on Windows 32-bit and macOS 13); Tenable Core (Tenable Core with CentOS 7). [Every model and its source](vendors/tenable.md#cant-be-upgraded)
-- **Thales**: Luna Network HSM and PCIe HSM (Luna 5 and 6) (Luna SA / Luna Network HSM 5 and 6, Luna PCIe HSM 5 and 6); Luna G5 HSM for Government (Thales TCT) (Luna G5 HSMs for Government, Luna Remote Backup HSM (G5)). [Every model and its source](vendors/thales.md#cant-be-upgraded)
+- **Thales**: Luna Network HSM and PCIe HSM (Luna 5 and 6) (SafeNet Network HSM 1700, SafeNet Network HSM 7000 and more); Luna Network HSM and PCIe HSM (Luna 5 and 6) (Luna SA 1700 for Government, Luna SA 7000 for Government and more); Luna G5 HSM for Government (Thales TCT) (Luna G5 HSMs for Government, Luna Remote Backup HSM (G5)). [Every model and its source](vendors/thales.md#cant-be-upgraded)
 - **Tintri**: Tintri VMstore (VMstore EC6000 series: EC6090, EC6075, EC6055, EC6030). [Every model and its source](vendors/tintri.md#cant-be-upgraded)
 - **Trellix**: Network Security (NX) (x400 series (4th generation appliances) and NX 10550). [Every model and its source](vendors/trellix.md#cant-be-upgraded)
 - **Trend Micro**: TrendAI TippingPoint Security Management System (SMS) (TippingPoint SMS H3 XL HW); TrendAI TippingPoint TPS T-Series (TippingPoint 440T HW, TippingPoint 2200T HW). [Every model and its source](vendors/trend-micro.md#cant-be-upgraded)
@@ -263,9 +263,9 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [AWS](vendors/aws.md) | Cloud, Key management, Certificates | Shipping in part | 20 | 10 |  | [45 rows](data/vendors/aws.csv) |
 | [Broadcom](vendors/broadcom.md) | Virtualization, Networking | Shipping in part | 4 | 7 | 1 | [22 rows](data/vendors/broadcom.csv) |
 | [Cato Networks](vendors/cato-networks.md) | Network security | Shipping in part |  |  | 2 | [14 rows](data/vendors/cato-networks.csv) |
-| [Check Point](vendors/check-point.md) | Network security | Shipping in part | 10 | 5 |  | [18 rows](data/vendors/check-point.csv) |
+| [Check Point](vendors/check-point.md) | Network security | Shipping in part | 11 | 5 |  | [19 rows](data/vendors/check-point.csv) |
 | [Ciena](vendors/ciena.md) | Networking | Shipping in part | 2 | 3 |  | [10 rows](data/vendors/ciena.csv) |
-| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 15 | 15 | 4 | [72 rows](data/vendors/cisco.csv) |
+| [Cisco](vendors/cisco.md) | Network security, Networking | Shipping in part | 15 | 20 | 7 | [77 rows](data/vendors/cisco.csv) |
 | [Citrix](vendors/citrix.md) | Application delivery, Virtualization | Shipping in part | 2 | 12 | 1 | [21 rows](data/vendors/citrix.csv) |
 | [Cloudflare](vendors/cloudflare.md) | Application delivery, Network security | Shipping in part | 13 | 3 |  | [25 rows](data/vendors/cloudflare.csv) |
 | [Cohesity](vendors/cohesity.md) | Backup | Shipping in part |  | 12 | 1 | [45 rows](data/vendors/cohesity.csv) |
@@ -275,7 +275,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Dell](vendors/dell.md) | Servers, Storage | Shipping in part | 2 | 1 | 1 | [22 rows](data/vendors/dell.csv) |
 | [DigiCert](vendors/digicert.md) | Certificates | Shipping in part | 1 |  |  | [31 rows](data/vendors/digicert.csv) |
 | [Elisity](vendors/elisity.md) | Network security | Shipping in part |  |  |  | [16 rows](data/vendors/elisity.csv) |
-| [Entrust](vendors/entrust.md) | Key management, Certificates | Shipping in part | 5 | 4 | 1 | [29 rows](data/vendors/entrust.csv) |
+| [Entrust](vendors/entrust.md) | Key management, Certificates | Shipping in part | 5 | 5 | 1 | [30 rows](data/vendors/entrust.csv) |
 | [Ericsson Cradlepoint](vendors/ericsson-cradlepoint.md) | Networking | Shipping in part | 2 |  | 6 | [27 rows](data/vendors/ericsson-cradlepoint.csv) |
 | [Everpure (formerly Pure Storage)](vendors/everpure.md) | Storage | Shipping in part | 1 |  |  | [13 rows](data/vendors/everpure.csv) |
 | [ExtraHop](vendors/extrahop.md) | Security operations | Shipping in part |  | 1 |  | [24 rows](data/vendors/extrahop.csv) |
@@ -293,18 +293,18 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Google Cloud](vendors/google-cloud.md) | Cloud, Key management | Shipping in part | 11 | 5 |  | [26 rows](data/vendors/google-cloud.csv) |
 | [HashiCorp Vault](vendors/hashicorp-vault.md) | Key management | Shipping in part | 4 | 2 |  | [20 rows](data/vendors/hashicorp-vault.csv) |
 | [HPE](vendors/hpe.md) | Servers, Networking, Storage | Shipping in part |  |  |  | [13 rows](data/vendors/hpe.csv) |
-| [IBM](vendors/ibm.md) | Servers, Storage, Security tools | Shipping in part | 8 | 7 | 4 | [40 rows](data/vendors/ibm.csv) |
+| [IBM](vendors/ibm.md) | Servers, Storage, Security tools | Shipping in part | 8 | 8 | 4 | [41 rows](data/vendors/ibm.csv) |
 | [Imperva](vendors/imperva.md) | Application delivery, Data security | Shipping in part | 5 | 3 | 3 | [30 rows](data/vendors/imperva.csv) |
 | [Island](vendors/island.md) | Libraries and clients | Shipping in part |  |  |  | [12 rows](data/vendors/island.csv) |
 | [Ivanti](vendors/ivanti.md) | Endpoint management, Network security | Shipping in part | 2 |  |  | [18 rows](data/vendors/ivanti.csv) |
 | [Juniper Networks](vendors/juniper.md) | Networking, Network security | Shipping in part |  | 44 | 9 | [55 rows](data/vendors/juniper.csv) |
 | [Keyfactor](vendors/keyfactor.md) | Certificates | Shipping in part | 3 |  | 1 | [44 rows](data/vendors/keyfactor.csv) |
-| [Lenovo](vendors/lenovo.md) | Servers, Storage | Shipping in part | 6 | 6 |  | [26 rows](data/vendors/lenovo.csv) |
+| [Lenovo](vendors/lenovo.md) | Servers, Storage | Shipping in part | 6 | 6 |  | [27 rows](data/vendors/lenovo.csv) |
 | [Microsoft](vendors/microsoft.md) | Operating systems, Cloud | Shipping in part | 12 | 9 | 7 | [115 rows](data/vendors/microsoft.csv) |
 | [Mozilla Firefox and NSS](vendors/mozilla-firefox-nss.md) | Libraries and clients | Shipping in part | 9 | 5 | 2 | [23 rows](data/vendors/mozilla-firefox-nss.csv) |
 | [NetApp](vendors/netapp.md) | Storage | Shipping in part | 2 | 6 | 4 | [24 rows](data/vendors/netapp.csv) |
 | [Netwrix](vendors/netwrix.md) | Identity, Data security | Shipping in part |  |  | 1 | [22 rows](data/vendors/netwrix.csv) |
-| [Nokia](vendors/nokia.md) | Networking | Shipping in part | 2 | 19 |  | [23 rows](data/vendors/nokia.csv) |
+| [Nokia](vendors/nokia.md) | Networking | Shipping in part | 2 | 19 |  | [24 rows](data/vendors/nokia.csv) |
 | [NVIDIA](vendors/nvidia.md) | Networking, Servers | Shipping in part |  | 2 | 6 | [28 rows](data/vendors/nvidia.csv) |
 | [OpenJDK](vendors/openjdk.md) | Libraries and clients | Shipping in part | 5 | 10 |  | [25 rows](data/vendors/openjdk.csv) |
 | [OpenSSH](vendors/openssh.md) | Libraries and clients | Shipping in part | 4 | 4 |  | [15 rows](data/vendors/openssh.csv) |
@@ -318,7 +318,7 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 | [Supermicro](vendors/supermicro.md) | Servers | Shipping in part |  |  |  | [19 rows](data/vendors/supermicro.csv) |
 | [SUSE](vendors/suse.md) | Operating systems | Shipping in part | 5 | 4 | 3 | [40 rows](data/vendors/suse.csv) |
 | [Symantec](vendors/symantec-enterprise.md) | Endpoint security, Network security, Email security | Shipping in part | 5 |  |  | [37 rows](data/vendors/symantec-enterprise.csv) |
-| [Thales](vendors/thales.md) | Key management | Shipping in part | 13 | 4 | 2 | [30 rows](data/vendors/thales.csv) |
+| [Thales](vendors/thales.md) | Key management | Shipping in part | 13 | 5 | 3 | [31 rows](data/vendors/thales.csv) |
 | [Utimaco](vendors/utimaco.md) | Key management | Shipping in part | 2 | 5 | 1 | [12 rows](data/vendors/utimaco.csv) |
 | [Varonis](vendors/varonis.md) | Data security | Shipping in part |  | 3 | 2 | [11 rows](data/vendors/varonis.csv) |
 | [Veeam](vendors/veeam.md) | Backup | Shipping in part | 1 | 4 |  | [20 rows](data/vendors/veeam.csv) |
@@ -402,25 +402,25 @@ Post-quantum ready counts a vendor's product rows whose session keys come from M
 Each row covers one product, model or version, and feature. The sources are the vendor's public documentation, release notes, datasheets, FIPS certificates and end-of-life notices; where a row relies on trade press or another third party, its source type says so. Sources behind a login are recorded with the URL of the login page and were never opened with an account. A model or platform is marked not supported only when the vendor says it cannot run the release that carries PQC, or when the vendor's end-of-life or end-of-sale notice covers it. An older version that can update in place is marked none found and is not listed under "What can't be upgraded"; its vendor page names the update. Anything inferred from absence, such as a model missing from a compatibility list, is marked none found, with a note saying so. Each vendor page shows when its sources were last checked.
 
 <!-- BEGIN GENERATED: method -->
-Across the 584 generally available PQC product rows (detection tooling left out):
+Across the 586 generally available PQC product rows (detection tooling left out):
 
-- On by default or opt-in: on by default 144, opt-in 255, not applicable 52, not stated 133.
-- In FIPS mode: works in FIPS mode 43, off in FIPS mode 54, waiting on FIPS validation 26, not stated 461.
-- Algorithm family: lattice 401, hash-based 33, code-based 1, mixed 58, not applicable 26, not stated 65.
-- Hybrid with a classical algorithm: yes 300, PQC only 160, not stated 124.
-- How installed gear gets it: turn on a setting 79, software update 388, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 46.
-- Whether a later update can change the algorithm: by update 507, new hardware needed 15, not stated 62.
-- Where the PQC runs: hardware 64, software 324, not stated 196.
+- On by default or opt-in: on by default 144, opt-in 256, not applicable 52, not stated 134.
+- In FIPS mode: works in FIPS mode 43, off in FIPS mode 54, waiting on FIPS validation 26, not stated 463.
+- Algorithm family: lattice 402, hash-based 33, code-based 1, mixed 58, not applicable 26, not stated 66.
+- Hybrid with a classical algorithm: yes 301, PQC only 160, not stated 125.
+- How installed gear gets it: turn on a setting 79, software update 389, firmware update 50, new hardware needed 1, end of life 7, none announced 13, not stated 47.
+- Whether a later update can change the algorithm: by update 508, new hardware needed 15, not stated 63.
+- Where the PQC runs: hardware 64, software 324, not stated 198.
 
-Claim checks, where a claim about a product and the vendor's documentation differ: 399 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
+Claim checks, where a claim about a product and the vendor's documentation differ: 402 rows from 86 vendors. On 37 of them the claim is on a third-party page, such as a reseller listing or a news report, and the claim check names it.
 
-Key exchange across all 3046 product rows, including rows with no PQC feature:
+Key exchange across all 3057 product rows, including rows with no PQC feature:
 
-- Post-quantum ready: 292
-- Classical only: 390
+- Post-quantum ready: 293
+- Classical only: 398
 - Post-quantum, not ML-KEM: 30
 - Not applicable: 742
-- Not stated: 1592
+- Not stated: 1594
 <!-- END GENERATED: method -->
 
 The field rules are in [docs/SCHEMA.md](docs/SCHEMA.md). [docs/COLLECTING.md](docs/COLLECTING.md) is the recipe for adding or refreshing a vendor.

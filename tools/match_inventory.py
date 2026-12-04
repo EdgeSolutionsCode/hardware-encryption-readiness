@@ -290,6 +290,17 @@ def feature_verdict(row, version, pqc_lines=frozenset()):
     return "unknown", "Available, but how to get it is not stated."
 
 
+def without_vendor(name, vendor):
+    """name without the vendor's own leading words ("IBM FlashSystem 9500" is FlashSystem 9500), or "" when it
+    does not start with them or nothing with a digit is left."""
+    words, lead = name.split(), vendor.split()
+    k = 0
+    while k < min(len(words) - 1, len(lead)) and build.part_key(words[k]) == build.part_key(lead[k]):
+        k += 1
+    rest = " ".join(words[k:])
+    return rest if k and any(c.isdigit() for c in rest) else ""
+
+
 def part_index(catalog):
     """For each vendor with a catalog: every way it writes a part number or model, folded, to catalog rows.
     An exact part number comes first; a model or model name points at the model's own rows."""
@@ -303,6 +314,10 @@ def part_index(catalog):
             aliases = [a for a in build.split_list(row["aliases"]) if not build.part_key(a).isdigit()]
             for name in [row["model"], row["model_name"]] + aliases:
                 named.setdefault(build.part_key(name), []).append(row)
+                bare = without_vendor(name, row["vendor"])
+                if bare:
+                    # "FlashSystem 9500" as an inventory writes IBM FlashSystem 9500.
+                    named.setdefault(build.part_key(bare), []).append(row)
         # The vendor's own order prefixes: a part number whose first word, set aside, leaves a model code of
         # the same catalog (PAN in PAN-PA-440).
         models = set(named)
@@ -343,6 +358,7 @@ def find_part(text, slug, vendor_name, index):
     for w in list(tries):
         if len(w) > 1 and build.part_key(w[0]) in prefixes:
             tries.append(w[1:])
+    best = None
     for words in tries:
         for n in range(len(words), 0, -1):
             key = build.part_key("".join(words[:n]))
@@ -351,17 +367,24 @@ def find_part(text, slug, vendor_name, index):
                 continue
             row = lookup(key)
             if row:
-                if key == build.part_key(row["part_number"]):
-                    how = "the part number"
-                elif key == build.part_key(row["model"]):
-                    how = "the model code"
-                elif key == build.part_key(row["model_name"]):
-                    how = "the model name"
-                else:
-                    how = "another name for the model"
-                rest = "-".join(words[n:]).upper()
-                return row, "by %s%s" % (how, ", with the suffix -%s set aside" % rest if rest else "")
-    return None
+                # PAN-PA-415-5G is the PA-415-5G under its order prefix, not the PA-415 with -5G set aside: the
+                # match that sets aside the fewest words wins.
+                if best is None or len(words) - n < len(best[2]) - best[3]:
+                    best = (row, key, words, n)
+                break
+    if best is None:
+        return None
+    row, key, words, n = best
+    if key == build.part_key(row["part_number"]):
+        how = "the part number"
+    elif key == build.part_key(row["model"]):
+        how = "the model code"
+    elif key == build.part_key(row["model_name"]):
+        how = "the model name"
+    else:
+        how = "another name for the model"
+    rest = "-".join(words[n:]).upper()
+    return row, "by %s%s" % (how, ", with the suffix -%s set aside" % rest if rest else "")
 
 
 def part_match(line, slugs, registry, catalog, answers, index):
@@ -470,6 +493,13 @@ def vendor_page(m):
     return "vendors/%s%s.md" % (m["slug"], "-part-numbers" if m.get("part") else "")
 
 
+def lifecycle_note(a):
+    """Where a part's end-of-support date would be: a public page that states none, or a gated one."""
+    if a["Lifecycle access"] == build.label(build.SOURCE_ACCESS, "public"):
+        return "not stated on %s" % a["Lifecycle source"]
+    return "behind a %s (%s)" % (a["Lifecycle access"].lower(), a["Lifecycle source"])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("inventory", help="your inventory CSV, in the columns of templates/inventory-template.csv")
@@ -501,8 +531,7 @@ def main(argv=None):
                           a["PQC feature"] if a else (describe(row) if row else ""),
                           a["What to do"] if a else (row["customer_action"] if row else ""),
                           a["PQC release"] if a else "", a["Newest release"] if a else "",
-                          (a["End of support"] or (a["Lifecycle access"] and "%s: %s" % (
-                              a["Lifecycle access"], a["Lifecycle source"]))) if a else "",
+                          (a["End of support"] or (a["Lifecycle access"] and lifecycle_note(a))) if a else "",
                           row["claim_check"] if row else "", m["also"], " ".join(sources(m)), vendor_page(m)])
     else:
         for number, line, m in results:
@@ -521,7 +550,7 @@ def main(argv=None):
                 if a["End of support"]:
                     print("  End of support: " + a["End of support"])
                 elif a["Lifecycle access"] and a["Lifecycle source"]:
-                    print("  End of support: behind a %s (%s)" % (a["Lifecycle access"].lower(), a["Lifecycle source"]))
+                    print("  End of support: " + lifecycle_note(a))
                 if m["also"]:
                     print("  Limits on this model: " + m["also"])
             elif row:
